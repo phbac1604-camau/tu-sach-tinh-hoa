@@ -326,6 +326,8 @@ def summarize_books(force: bool = False, limit: Optional[int] = None) -> List[Di
             merged["author"] = existing["author"]
         if existing.get("title"):
             merged["title"] = existing["title"]
+        if existing.get("flipbook_url") and not raw_book.get("flipbook_url"):
+            merged["flipbook_url"] = existing["flipbook_url"]
 
         if not force and is_valid_card(existing):
             merged["category"] = existing.get("category") or classify_by_keywords(

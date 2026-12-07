@@ -324,9 +324,11 @@ def normalize_book_records(raw_items: List[Dict[str, Any]], folder_name: str) ->
             "folder_path": normalize_nfc(item.get("folder_path") or folder_name),
             "audio_file": f"audio/{slug}.mp3",
         }
-        # Giữ lại chủ đề hoặc thông tin gợi ý nếu file nguồn đã có sẵn
+        # Giữ lại chủ đề hoặc link sách lật 3D Heyzine nếu file nguồn đã có sẵn
         if item.get("category"):
             record["category"] = normalize_nfc(item["category"])
+        if item.get("flipbook_url"):
+            record["flipbook_url"] = item["flipbook_url"].strip()
         normalized.append(record)
 
     normalized.sort(key=lambda x: x["title"].lower())

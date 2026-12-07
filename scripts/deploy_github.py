@@ -41,6 +41,7 @@ REQUIRED_IGNORE_ENTRIES = [
     "credentials.json",
     "token.json",
     "backup/",
+    "temp_pdfs/",
 ]
 
 FORBIDDEN_STAGE_PATTERNS = [
@@ -50,6 +51,7 @@ FORBIDDEN_STAGE_PATTERNS = [
     r"(^|/)token\.(json|pickle)$",
     r"^\.venv/",
     r"^backup/",
+    r"^temp_pdfs/",
 ]
 
 

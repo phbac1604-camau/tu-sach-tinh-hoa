@@ -10,7 +10,7 @@ window.TUSACH_META = {
     "Phát triển bản thân & Năng suất",
     "Tâm hồn & Lẽ sống"
   ],
-  "built_at": "2026-12-07T14:41:33.269352+00:00",
+  "built_at": "2026-12-07T15:27:51.666482+00:00",
   "total_books": 5
 };
 
@@ -62,7 +62,8 @@ window.BOOKS_DATA = [
     },
     "has_audio": true,
     "audio_voice": "vi-VN-HoaiMyNeural",
-    "audio_size_kb": 907.6
+    "audio_size_kb": 907.6,
+    "flipbook_url": ""
   },
   {
     "order": 2,
@@ -111,7 +112,8 @@ window.BOOKS_DATA = [
     },
     "has_audio": true,
     "audio_voice": "vi-VN-Standard (gTTS)",
-    "audio_size_kb": 1524.2
+    "audio_size_kb": 1524.2,
+    "flipbook_url": ""
   },
   {
     "order": 3,
@@ -160,7 +162,8 @@ window.BOOKS_DATA = [
     },
     "has_audio": true,
     "audio_voice": "vi-VN-Standard (gTTS)",
-    "audio_size_kb": 1494.0
+    "audio_size_kb": 1494.0,
+    "flipbook_url": ""
   },
   {
     "order": 4,
@@ -209,7 +212,8 @@ window.BOOKS_DATA = [
     },
     "has_audio": true,
     "audio_voice": "vi-VN-Standard (gTTS)",
-    "audio_size_kb": 1508.1
+    "audio_size_kb": 1508.1,
+    "flipbook_url": ""
   },
   {
     "order": 5,
@@ -258,6 +262,7 @@ window.BOOKS_DATA = [
     },
     "has_audio": true,
     "audio_voice": "vi-VN-Standard (gTTS)",
-    "audio_size_kb": 1591.3
+    "audio_size_kb": 1591.3,
+    "flipbook_url": ""
   }
 ];
