@@ -1,0 +1,16 @@
+.venv/
+.env
+.env.*
+credentials.json
+*credentials*.json
+client_secret*.json
+token.json
+token.pickle
+backup/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+books_raw.json
+data/books_raw.json
