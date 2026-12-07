@@ -10,7 +10,7 @@ window.TUSACH_META = {
     "Phát triển bản thân & Năng suất",
     "Tâm hồn & Lẽ sống"
   ],
-  "built_at": "2026-12-07T14:38:32.905963+00:00",
+  "built_at": "2026-12-07T14:41:33.269352+00:00",
   "total_books": 5
 };
 
