@@ -328,6 +328,9 @@ def summarize_books(force: bool = False, limit: Optional[int] = None) -> List[Di
             merged["title"] = existing["title"]
         if existing.get("flipbook_url") and not raw_book.get("flipbook_url"):
             merged["flipbook_url"] = existing["flipbook_url"]
+        if existing.get("local_pdf") and not raw_book.get("local_pdf"):
+            merged["local_pdf"] = existing["local_pdf"]
+            merged["has_local_pdf"] = existing.get("has_local_pdf", True)
 
         if not force and is_valid_card(existing):
             merged["category"] = existing.get("category") or classify_by_keywords(

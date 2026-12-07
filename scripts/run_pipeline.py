@@ -24,11 +24,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = BASE_DIR / "scripts"
 
 STEPS = [
-    ("1/5", "Đồng bộ danh sách sách từ Google Drive / books_raw.json", "sync_drive.py"),
-    ("2/5", "Phân loại 5 chủ đề & biên soạn Thẻ tri thức 5 phút (Gemini AI)", "ai_summarizer.py"),
-    ("3/5", "Tạo giọng đọc tiếng Việt Neural MP3 (Edge-TTS)", "tts_generator.py"),
-    ("4/5", "Đóng gói Website tĩnh index.html & books_data.js (Zero-CORS)", "build_web.py"),
-    ("5/5", "Kiểm tra bảo mật & Xuất bản tự động lên GitHub Pages", "deploy_github.py"),
+    ("1/6", "Đồng bộ danh sách sách từ Google Drive / books_raw.json", "sync_drive.py"),
+    ("2/6", "Phân loại 5 chủ đề & biên soạn Thẻ tri thức 5 phút (Gemini AI)", "ai_summarizer.py"),
+    ("3/6", "Tạo giọng đọc tiếng Việt Neural MP3 (Edge-TTS)", "tts_generator.py"),
+    ("4/6", "Liên kết PDF & chuyển đổi Sách Lật 3D (Flipbook)", "flipbook_converter.py"),
+    ("5/6", "Đóng gói Website tĩnh index.html & books_data.js (Zero-CORS)", "build_web.py"),
+    ("6/6", "Kiểm tra bảo mật & Xuất bản tự động lên GitHub Pages", "deploy_github.py"),
 ]
 
 

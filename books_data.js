@@ -10,7 +10,7 @@ window.TUSACH_META = {
     "Phát triển bản thân & Năng suất",
     "Tâm hồn & Lẽ sống"
   ],
-  "built_at": "2026-12-07T15:31:16.789833+00:00",
+  "built_at": "2026-12-07T15:41:57.525519+00:00",
   "total_books": 5
 };
 
@@ -63,7 +63,10 @@ window.BOOKS_DATA = [
     "has_audio": true,
     "audio_voice": "vi-VN-HoaiMyNeural",
     "audio_size_kb": 907.6,
-    "flipbook_url": ""
+    "flipbook_url": "",
+    "local_pdf": "",
+    "has_local_pdf": false,
+    "flipbook_3d_ready": true
   },
   {
     "order": 2,
@@ -113,7 +116,10 @@ window.BOOKS_DATA = [
     "has_audio": true,
     "audio_voice": "vi-VN-Standard (gTTS)",
     "audio_size_kb": 1524.2,
-    "flipbook_url": ""
+    "flipbook_url": "",
+    "local_pdf": "",
+    "has_local_pdf": false,
+    "flipbook_3d_ready": true
   },
   {
     "order": 3,
@@ -163,7 +169,10 @@ window.BOOKS_DATA = [
     "has_audio": true,
     "audio_voice": "vi-VN-Standard (gTTS)",
     "audio_size_kb": 1494.0,
-    "flipbook_url": ""
+    "flipbook_url": "",
+    "local_pdf": "",
+    "has_local_pdf": false,
+    "flipbook_3d_ready": true
   },
   {
     "order": 4,
@@ -213,7 +222,11 @@ window.BOOKS_DATA = [
     "has_audio": true,
     "audio_voice": "vi-VN-Standard (gTTS)",
     "audio_size_kb": 1508.1,
-    "flipbook_url": ""
+    "flipbook_url": "",
+    "local_pdf": "pdfs/thoi-mien-bang-ngon-tu.pdf",
+    "has_local_pdf": true,
+    "local_pdf_size_mb": 10.34,
+    "flipbook_3d_ready": true
   },
   {
     "order": 5,
@@ -263,6 +276,9 @@ window.BOOKS_DATA = [
     "has_audio": true,
     "audio_voice": "vi-VN-Standard (gTTS)",
     "audio_size_kb": 1591.3,
-    "flipbook_url": ""
+    "flipbook_url": "",
+    "local_pdf": "",
+    "has_local_pdf": false,
+    "flipbook_3d_ready": true
   }
 ];
