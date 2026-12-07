@@ -1,18 +1,17 @@
 {
-  "project_name": "Tủ Sách Tinh Hoa - Phạm Hoàng",
-  "drive_folder_name": "Sách quý PTBT_THAY TUAN TU TE TU TAM",
-  "github_repo_name": "tu-sach-tinh-hoa",
-  "default_tts_voice": "vi-VN-HoaiMyNeural",
-  "tts_voice_female": "vi-VN-HoaiMyNeural",
-  "tts_voice_male": "vi-VN-NamMinhNeural",
-  "gemini_model": "gemini-3.8-flash",
-  "categories": [
-    "Tư duy & Tâm lý hành vi",
-    "Kinh doanh & Chiến lược",
-    "Bán hàng & Nghệ thuật thuyết phục",
-    "Phát triển bản thân & Năng suất",
-    "Tâm hồn & Lẽ sống"
-  ],
-  "github_repo_url": "https://github.com/phbac1604-camau/tu-sach-tinh-hoa",
-  "github_pages_url": "https://phbac1604-camau.github.io/tu-sach-tinh-hoa/"
+    "project_name":  "Tủ Sách Tinh Hoa - Phạm Hoàng",
+    "drive_folder_name":  "Sách quý PTBT_THAY TUAN TU TE TU TAM",
+    "github_repo_name":  "tu-sach-tinh-hoa",
+    "flipbook_engine":  "self_hosted_pdfjs_stpageflip",
+    "books_per_page":  12,
+    "tts_voice_female":  "vi-VN-HoaiMyNeural",
+    "tts_voice_male":  "vi-VN-NamMinhNeural",
+    "categories":  [
+                       "Tư duy \u0026 Tâm lý hành vi",
+                       "Kinh doanh \u0026 Chiến lược",
+                       "Bán hàng \u0026 Nghệ thuật thuyết phục",
+                       "Phát triển bản thân \u0026 Năng suất",
+                       "Tâm hồn \u0026 Lẽ sống",
+                       "Kỹ năng \u0026 Giao tiếp"
+                   ]
 }

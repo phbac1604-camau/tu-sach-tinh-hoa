@@ -8,6 +8,8 @@ token.json
 token.pickle
 backup/
 temp_pdfs/
+pdfs/
+*.pdf
 __pycache__/
 *.pyc
 *.pyo

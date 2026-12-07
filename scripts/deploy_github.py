@@ -42,6 +42,8 @@ REQUIRED_IGNORE_ENTRIES = [
     "token.json",
     "backup/",
     "temp_pdfs/",
+    "pdfs/",
+    "*.pdf",
 ]
 
 FORBIDDEN_STAGE_PATTERNS = [
@@ -52,6 +54,8 @@ FORBIDDEN_STAGE_PATTERNS = [
     r"^\.venv/",
     r"^backup/",
     r"^temp_pdfs/",
+    r"^pdfs/",
+    r"\.pdf$",
 ]
 
 
@@ -99,11 +103,23 @@ def verify_gitignore_and_nojekyll() -> None:
 
 
 def assert_no_sensitive_files_staged() -> List[str]:
-    res = run_cmd(["git", "diff", "--cached", "--name-only"])
-    staged_files = [line.strip() for line in res.stdout.splitlines() if line.strip()]
-
+    res = run_cmd(["git", "diff", "--cached", "--name-status"])
+    staged_files: List[str] = []
     violations: List[str] = []
-    for fpath in staged_files:
+
+    for line in res.stdout.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        parts = line.split("\t")
+        status_code = parts[0].strip()
+        fpath = parts[-1].strip()
+        staged_files.append(fpath)
+
+        # Cho phép xóa (D) khỏi Git index đối với các tệp vừa được đưa vào .gitignore
+        if status_code.startswith("D"):
+            continue
+
         norm = fpath.replace("\\", "/")
         for pat in FORBIDDEN_STAGE_PATTERNS:
             if re.search(pat, norm, flags=re.IGNORECASE):
@@ -113,7 +129,7 @@ def assert_no_sensitive_files_staged() -> List[str]:
     if violations:
         run_cmd(["git", "reset"], check=False)
         raise RuntimeError(
-            f"[BẢO MẬT] Phát hiện file nhạy cảm trong danh sách chuẩn bị commit: {violations}. "
+            f"[BẢO MẬT] Phát hiện file nhạy cảm/nặng trong danh sách chuẩn bị commit: {violations}. "
             "Đã tự động hủy git stage để bảo vệ dữ liệu!"
         )
     return staged_files
