@@ -350,29 +350,369 @@
     .pg-btn:disabled { opacity: 0.42; cursor: not-allowed; }
     .pg-ellipsis { color: var(--text-muted); padding: 0 4px; font-weight: 700; }
 
-    /* Book Grid */
-    .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+    /* Book Grid & Designer 3D Book Covers */
+    .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px; }
     @media (max-width: 420px) { .books-grid { grid-template-columns: 1fr; } }
 
     .book-card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 19px;
+      padding: 0;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
-    .book-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--accent-border); }
+    .book-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--accent-border); }
     .book-card.is-playing { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-md); }
+
+    /* Showcase Stage + 3D Hardcover Book Mockup */
+    .book-cover-stage {
+      position: relative;
+      height: 256px;
+      padding: 18px 18px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(255, 224, 174, 0.22) 0%, transparent 68%),
+        linear-gradient(180deg, #efe7d8 0%, #e4d8c3 100%);
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      overflow: hidden;
+      perspective: 1000px;
+    }
+
+    html[data-theme="dark"] .book-cover-stage {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(217, 155, 78, 0.2) 0%, transparent 68%),
+        linear-gradient(180deg, #1b1d24 0%, #14161b 100%);
+    }
+
+    .cover-stage-shelf {
+      position: absolute;
+      bottom: 10px;
+      width: 170px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(20, 14, 6, 0.42) 0%, rgba(20, 14, 6, 0) 74%);
+      pointer-events: none;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+    }
+
+    .book-cover-stage:hover .cover-stage-shelf {
+      transform: scaleX(1.12);
+      opacity: 0.72;
+    }
+
+    .stage-pill {
+      position: absolute;
+      top: 10px;
+      z-index: 4;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+    .stage-pill-left { left: 10px; background: rgba(255, 250, 240, 0.88); color: #6e4516; border: 1px solid rgba(156, 102, 40, 0.28); }
+    .stage-pill-right { right: 10px; background: rgba(24, 21, 18, 0.78); color: #ffd99e; border: 1px solid rgba(255, 217, 158, 0.35); }
+    html[data-theme="dark"] .stage-pill-left { background: rgba(30, 33, 41, 0.86); color: #ffd596; border-color: rgba(217, 155, 78, 0.35); }
+
+    .book-3d-cover {
+      position: relative;
+      width: 158px;
+      height: 222px;
+      border-radius: 4px 10px 10px 4px;
+      transform-style: preserve-3d;
+      transform: rotateY(-13deg) rotateX(2deg);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease;
+      box-shadow:
+        -4px 6px 14px rgba(18, 12, 6, 0.28),
+        10px 14px 24px rgba(18, 12, 6, 0.34);
+      z-index: 2;
+    }
+
+    .book-cover-stage:hover .book-3d-cover {
+      transform: rotateY(-2deg) rotateX(0deg) translateY(-6px) scale(1.045);
+      box-shadow:
+        -2px 10px 22px rgba(18, 12, 6, 0.25),
+        14px 20px 32px rgba(18, 12, 6, 0.42);
+    }
+
+    /* Khối gáy giấy dày 3D bên cạnh phải bìa sách */
+    .book-3d-cover::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      right: -10px;
+      width: 11px;
+      background: repeating-linear-gradient(180deg, #faf3e4 0px, #faf3e4 2px, #d8cab1 3px);
+      border-top: 1px solid #d5c3a3;
+      border-bottom: 1px solid #b59f79;
+      border-right: 1px solid #baa57f;
+      border-radius: 0 3px 3px 0;
+      transform: skewY(4deg);
+      box-shadow: inset 2px 0 4px rgba(0, 0, 0, 0.14);
+      z-index: 1;
+    }
+
+    .book-cover-face {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 3px 9px 9px 3px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 12px 10px 16px;
+      color: var(--cover-ink, #fff7e6);
+      background: var(--cover-bg, linear-gradient(145deg, #2b1d12 0%, #5a381d 55%, #342113 100%));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+      z-index: 2;
+    }
+
+    /* Đường nếp gáy sách 3D bên trái */
+    .book-spine-crease {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 13px;
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.44) 0%,
+        rgba(255, 255, 255, 0.22) 28%,
+        rgba(0, 0, 0, 0.34) 58%,
+        rgba(255, 255, 255, 0.12) 82%,
+        transparent 100%
+      );
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Ánh lướt bóng bẩy trên bìa cứng */
+    .cover-gloss {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(118deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 34%, transparent 56%, rgba(0, 0, 0, 0.24) 100%);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .cover-pattern-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* 4 Bố cục nghệ thuật bìa sách tinh hoa */
+    .cover-arch-imperial .cover-inner-frame {
+      position: absolute;
+      inset: 7px 7px 7px 14px;
+      border: 1px solid var(--cover-foil, rgba(244, 204, 142, 0.55));
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .cover-arch-imperial .cover-inner-frame::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 1px solid var(--cover-foil-soft, rgba(244, 204, 142, 0.25));
+      pointer-events: none;
+    }
+
+    .cover-arch-swiss::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 11px;
+      right: 0;
+      height: 46%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent);
+      border-bottom: 2px solid var(--cover-foil, rgba(244, 204, 142, 0.5));
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cover-arch-atelier .cover-inner-frame {
+      position: absolute;
+      width: 124px;
+      height: 124px;
+      top: 50%;
+      left: 53%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1.5px dashed var(--cover-foil-soft, rgba(244, 204, 142, 0.35));
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cover-arch-modernist::before {
+      content: "";
+      position: absolute;
+      top: -25%;
+      right: -18%;
+      width: 140%;
+      height: 62%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), transparent);
+      transform: rotate(-16deg);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cover-monogram-wm {
+      position: absolute;
+      right: 8px;
+      bottom: 24px;
+      font-family: "Segoe UI", system-ui, Arial, sans-serif;
+      font-size: 5.2rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--cover-foil, #f4cc8e);
+      opacity: 0.09;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cover-top-line {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 0.56rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--cover-foil, #f4cc8e);
+      white-space: nowrap;
+    }
+
+    .cover-emblem-wrap {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px auto 2px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid var(--cover-foil-soft, rgba(244, 204, 142, 0.38));
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.26);
+    }
+
+    .cover-emblem-wrap svg { width: 30px; height: 30px; }
+
+    .cover-title-block {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      margin: auto 0;
+      padding: 2px 2px;
+    }
+
+    .cover-title-text {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 800;
+      line-height: 1.24;
+      color: #fffaf0;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    .cover-divider {
+      width: 34px;
+      height: 1.5px;
+      background: var(--cover-foil, #f4cc8e);
+      margin: 6px auto 0;
+      border-radius: 2px;
+      opacity: 0.85;
+    }
+
+    .cover-footer-block {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      border-top: 1px solid var(--cover-foil-soft, rgba(244, 204, 142, 0.26));
+      padding-top: 5px;
+    }
+
+    .cover-author-text {
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--cover-foil, #f6dfb8);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cover-hover-cue {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      transform: translateY(6px);
+      z-index: 6;
+      background: rgba(20, 15, 10, 0.88);
+      color: #ffe3b3;
+      border: 1px solid rgba(235, 177, 103, 0.65);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .book-cover-stage:hover .cover-hover-cue { opacity: 1; transform: translateY(0); }
+
+    /* Biến thể bìa khổ lớn trong trang 1 của Sách Lật 3D */
+    .fb-cover-designer { width: 100%; height: 100%; border-radius: 0; padding: 26px 24px 22px 28px; }
+    .fb-cover-designer .cover-top-line { font-size: 0.74rem; }
+    .fb-cover-designer .cover-emblem-wrap { width: 82px; height: 82px; margin: 14px auto 10px; }
+    .fb-cover-designer .cover-emblem-wrap svg { width: 52px; height: 52px; }
+    .fb-cover-designer .cover-title-text { font-size: clamp(1.32rem, 2.2vw, 1.86rem); -webkit-line-clamp: 5; }
+    .fb-cover-designer .cover-divider { width: 64px; height: 2px; margin: 12px auto 0; }
+    .fb-cover-designer .cover-author-text { font-size: 0.92rem; }
+    .fb-cover-designer .cover-footer-block { padding-top: 10px; }
+    .fb-cover-designer .cover-monogram-wm { font-size: 9rem; right: 16px; bottom: 44px; }
+
+    .book-card-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 12px;
+    }
 
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 
-    .cat-badge { font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; display: inline-block; }
+    .cat-badge { font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; display: inline-block; }
     .cat-idx-0 { background: var(--badge-0-bg); color: var(--badge-0-fg); }
     .cat-idx-1 { background: var(--badge-1-bg); color: var(--badge-1-fg); }
     .cat-idx-2 { background: var(--badge-2-bg); color: var(--badge-2-fg); }
@@ -386,7 +726,7 @@
       color: var(--text-secondary);
       border-radius: 8px;
       padding: 4px 8px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -394,26 +734,30 @@
     .status-select.st-favorite { border-color: #e11d48; color: #e11d48; background: rgba(225, 29, 72, 0.08); }
     .status-select.st-listening { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
-    .book-title { font-size: 1.16rem; font-weight: 800; line-height: 1.32; color: var(--text-primary); margin-top: 8px; cursor: pointer; }
+    .book-title { font-size: 1.1rem; font-weight: 800; line-height: 1.32; color: var(--text-primary); margin-top: 8px; cursor: pointer; }
     .book-title:hover { color: var(--accent); }
 
-    .book-meta { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .audio-ready-tag { font-size: 0.74rem; padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-    .flipbook-ready-tag { font-size: 0.74rem; padding: 2px 8px; border-radius: 6px; background: rgba(16, 185, 129, 0.14); color: #059669; font-weight: 700; }
+    .book-meta { font-size: 0.82rem; color: var(--text-muted); margin-top: 5px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .audio-ready-tag { font-size: 0.72rem; padding: 2px 7px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .flipbook-ready-tag { font-size: 0.72rem; padding: 2px 7px; border-radius: 6px; background: rgba(16, 185, 129, 0.14); color: #059669; font-weight: 700; }
     html[data-theme="dark"] .flipbook-ready-tag { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
 
     .core-quote {
       background: var(--bg-elevated);
       border-left: 3px solid var(--accent);
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: 0 10px 10px 0;
-      font-size: 0.9rem;
+      font-size: 0.87rem;
       color: var(--text-secondary);
-      margin-top: 10px;
+      margin-top: 9px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
-    .tags-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
-    .tag-item { font-size: 0.74rem; color: var(--text-muted); background: var(--bg-elevated); border: 1px solid var(--border); padding: 2px 8px; border-radius: 6px; }
+    .tags-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+    .tag-item { font-size: 0.72rem; color: var(--text-muted); background: var(--bg-elevated); border: 1px solid var(--border); padding: 2px 7px; border-radius: 6px; }
 
     .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
 
@@ -421,16 +765,16 @@
       border: 1px solid var(--border);
       background: var(--bg-elevated);
       color: var(--text-primary);
-      padding: 8px 11px;
+      padding: 8px 10px;
       border-radius: 10px;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       transition: all 0.15s ease;
       text-align: center;
     }
@@ -441,7 +785,7 @@
 
     .btn-pdf {
       grid-column: 1 / -1;
-      background: linear-gradient(135deg, rgba(156, 102, 40, 0.1), rgba(217, 155, 78, 0.18));
+      background: linear-gradient(135deg, rgba(156, 102, 40, 0.12), rgba(217, 155, 78, 0.22));
       border-color: var(--accent-border);
       color: var(--accent);
     }
@@ -578,41 +922,41 @@
     }
 
     .flipbook-header {
-      padding: 10px 16px;
+      padding: 8px 14px;
       background: linear-gradient(180deg, #22252d 0%, #191b21 100%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       flex-shrink: 0;
     }
 
-    .flipbook-title-group { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 250px; flex-wrap: wrap; }
+    .flipbook-title-group { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 220px; }
     .flipbook-book-info { min-width: 0; }
 
-    .flipbook-book-title { font-size: 1rem; font-weight: 800; color: #fff9f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 38vw; }
-    .flipbook-book-author { font-size: 0.78rem; color: #b7b0a6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .flipbook-book-title { font-size: 0.95rem; font-weight: 800; color: #fff9f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 24vw; }
+    .flipbook-book-author { font-size: 0.75rem; color: #b7b0a6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .flipbook-mode-badge { font-size: 0.75rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; white-space: nowrap; }
+    .flipbook-mode-badge { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
     .flipbook-mode-badge.mode-full { background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(52, 211, 153, 0.45); color: #a7f3d0; }
     .flipbook-mode-badge.mode-3d { background: rgba(217, 155, 78, 0.22); border: 1px solid rgba(235, 177, 103, 0.52); color: #ffd596; }
 
-    .flipbook-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .flipbook-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .fb-btn {
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(255, 255, 255, 0.07);
       color: #f3efe9;
-      padding: 6px 11px;
-      border-radius: 10px;
-      font-size: 0.81rem;
+      padding: 5px 9px;
+      border-radius: 9px;
+      font-size: 0.77rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       transition: all 0.15s ease;
       white-space: nowrap;
     }
@@ -779,17 +1123,101 @@
     .fb-cover-ribbon { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #f4cc8e; border-bottom: 1px solid rgba(244, 204, 142, 0.35); padding-bottom: 8px; }
     .fb-cover-main { text-align: center; padding: 14px 8px; }
     .fb-cover-cat { display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(244, 204, 142, 0.16); border: 1px solid rgba(244, 204, 142, 0.42); color: #ffe0ae; font-size: 0.74rem; font-weight: 700; margin-bottom: 14px; }
-    .fb-cover-title { font-family: "Segoe UI", Georgia, serif; font-size: clamp(1.28rem, 2.2vw, 1.85rem); font-weight: 800; line-height: 1.28; color: #fff5df; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4); margin-bottom: 10px; }
-    .fb-cover-author { font-size: 0.94rem; color: #ebd0a3; }
+    .fb-cover-title { font-family: "Segoe UI", system-ui, sans-serif; font-size: clamp(1.24rem, 2.1vw, 1.75rem); font-weight: 800; line-height: 1.28; color: #fff5df; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4); margin-bottom: 10px; }
+    .fb-cover-author { font-size: 0.92rem; color: #ebd0a3; }
     .fb-cover-footer { border-top: 1px solid rgba(244, 204, 142, 0.28); padding-top: 10px; font-size: 0.76rem; color: rgba(255, 243, 222, 0.8); display: flex; justify-content: space-between; align-items: center; }
 
-    .fb-sheet { width: 100%; height: 100%; padding: 22px 24px 18px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(180deg, #fcf9f2 0%, #f6efe0 100%); color: #261e16; overflow-y: auto; }
-    .fb-sheet-header { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #8f5c23; border-bottom: 1px solid #e4d6be; padding-bottom: 6px; margin-bottom: 12px; display: flex; justify-content: space-between; gap: 8px; }
-    .fb-sheet-content { flex: 1; font-size: 0.91rem; line-height: 1.6; }
-    .fb-sheet-content h4 { font-size: 1.05rem; font-weight: 800; color: #5e3811; margin-bottom: 9px; }
-    .fb-quote-box { background: #f2e7d2; border-left: 4px solid #9c6628; padding: 11px 13px; border-radius: 0 10px 10px 0; font-size: 0.95rem; font-weight: 600; color: #2f2316; margin-bottom: 14px; }
-    .fb-bullet-list { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .fb-sheet {
+      width: 100%;
+      height: 100%;
+      padding: 15px 18px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.45), transparent 55%),
+        linear-gradient(180deg, #fdfaf3 0%, #f4ebd9 100%);
+      color: #261e16;
+      overflow-y: auto;
+    }
+    .fb-sheet-header { font-size: 0.69rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #8f5c23; border-bottom: 1px solid #e4d6be; padding-bottom: 5px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .fb-sheet-header span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fb-sheet-header span:last-child { white-space: nowrap; flex-shrink: 0; }
+    .fb-sheet-content { flex: 1; font-size: 0.85rem; line-height: 1.56; }
+    .fb-sheet-content h4 { font-family: "Segoe UI", system-ui, sans-serif; font-size: 0.98rem; font-weight: 800; color: #5e3811; margin-bottom: 7px; }
+    .fb-quote-box { background: #f2e7d2; border-left: 4px solid #9c6628; padding: 9px 12px; border-radius: 0 10px 10px 0; font-size: 0.88rem; font-weight: 600; color: #2f2316; margin-bottom: 11px; }
+    .fb-dropcap::first-letter { float: left; font-family: "Segoe UI", system-ui, sans-serif; font-size: 2.3rem; line-height: 0.88; font-weight: 800; color: #8f5c23; padding: 3px 7px 0 0; }
+    .fb-prose-para { margin-bottom: 9px; color: #2f261c; text-align: justify; }
+    .fb-bullet-list { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .fb-toc-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 5px; margin: 7px 0 8px; }
+    .fb-toc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: rgba(156, 102, 40, 0.08);
+      border: 1px solid rgba(156, 102, 40, 0.18);
+      color: #4f2f0d;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .fb-toc-item span:last-child { white-space: nowrap; flex-shrink: 0; }
+    .fb-toc-item:hover { background: rgba(156, 102, 40, 0.18); }
+    .fb-cta-card {
+      background: linear-gradient(135deg, #2d1d10 0%, #4d3017 100%);
+      color: #fff6e6;
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 1px solid rgba(235, 177, 103, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .fb-inline-btn {
+      border: 1px solid rgba(235, 177, 103, 0.65);
+      background: rgba(235, 177, 103, 0.22);
+      color: #ffe5b8;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .fb-inline-btn:hover { background: #c58435; color: #fff; }
     .fb-sheet-footer { border-top: 1px solid #e4d6be; padding-top: 8px; margin-top: 10px; font-size: 0.74rem; color: #7d6d5a; display: flex; justify-content: space-between; align-items: center; }
+
+    /* Bảng cấu hình kết nối Apps Script PDF 3D ngay trong Modal */
+    .apps-script-drawer {
+      display: none;
+      width: 100%;
+      background: #1d2028;
+      border-bottom: 1px solid rgba(235, 177, 103, 0.3);
+      padding: 12px 16px;
+      font-size: 0.82rem;
+      color: #dfd8cd;
+      gap: 10px;
+      flex-direction: column;
+    }
+    .apps-script-drawer.open { display: flex; }
+    .apps-script-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .apps-script-input {
+      flex: 1 1 320px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.32);
+      color: #fff;
+      font-size: 0.82rem;
+      outline: none;
+    }
+    .apps-script-input:focus { border-color: #ebb167; }
 
     .native-3d-bar {
       width: 100%;
@@ -857,6 +1285,8 @@
       .book-casing-3d { padding: 4px; box-shadow: none; }
       .native-3d-workspace { padding: 6px; }
       .fb-sheet { padding: 14px 16px; }
+      .book-cover-stage { height: 230px; }
+      .book-3d-cover { width: 142px; height: 200px; }
     }
 
     /* Sticky Bottom Audio Player */
@@ -977,47 +1407,63 @@
     </div>
   </div>
 
-  <!-- Trình Đọc Sách Lật Toàn Văn & Sách Lật 3D Tích Hợp (Không cho phép mở trực tiếp Drive) -->
+  <!-- Trình Đọc Sách Lật 3D Toàn Văn & Toàn Bộ Nội Dung (Không cho phép mở trực tiếp Drive) -->
   <div class="flipbook-backdrop" id="flipbookModal" role="dialog" aria-modal="true" aria-labelledby="flipbookTitle">
     <div class="flipbook-dialog" id="flipbookDialog">
       <div class="flipbook-header">
         <div class="flipbook-title-group">
-          <span class="flipbook-mode-badge mode-full" id="flipbookModeBadge">📖 Toàn văn sách (Từ Drive)</span>
+          <span class="flipbook-mode-badge mode-3d" id="flipbookModeBadge">✨ Sách Lật 3D</span>
           <div class="flipbook-book-info">
             <div class="flipbook-book-title" id="flipbookTitle">Đang mở sách...</div>
             <div class="flipbook-book-author" id="flipbookAuthor"></div>
           </div>
         </div>
         <div class="flipbook-controls">
-          <button type="button" class="fb-btn active-mode" id="modeFullBookBtn" title="Đọc toàn bộ nội dung quyển sách ngay trong khung sách">
-            <span aria-hidden="true">📚</span>
-            <span>Đọc toàn văn sách</span>
-          </button>
-          <button type="button" class="fb-btn" id="modeFlip3DBtn" title="Chuyển sang chế độ lật trang 3D StPageFlip">
+          <button type="button" class="fb-btn active-mode" id="modeFlip3DBtn" title="Đọc toàn bộ nội dung sách ở chế độ Sách Lật 3D StPageFlip">
             <span aria-hidden="true">✨</span>
-            <span>Lật trang 3D</span>
+            <span>Lật 3D</span>
+          </button>
+          <button type="button" class="fb-btn" id="modeFullBookBtn" title="Xem bản PDF gốc từ Google Drive ngay trong khung bảo vệ">
+            <span aria-hidden="true">📚</span>
+            <span>PDF Drive</span>
+          </button>
+          <button type="button" class="fb-btn" id="configAppsScriptBtn" title="Kết nối Google Apps Script để tự động chuyển 100% file PDF trên Drive sang Lật Trang 3D">
+            <span aria-hidden="true">🔗</span>
+            <span class="hide-mobile">Luồng 3D</span>
           </button>
           <button type="button" class="fb-btn" id="pickLocalPdfBtn" title="Chọn hoặc kéo thả file PDF từ máy tính để lật trang 3D">
             <span aria-hidden="true">📂</span>
-            <span class="hide-mobile">Nạp PDF 3D</span>
+            <span class="hide-mobile">Nạp PDF</span>
           </button>
           <input type="file" id="localPdfFileInput" accept=".pdf,application/pdf" style="display:none;" />
 
           <button type="button" class="fb-btn" id="flipbookFullscreenBtn" title="Chế độ đọc Toàn màn hình">
             <span aria-hidden="true">⛶</span>
-            <span id="flipbookFullscreenLabel" class="hide-mobile">Toàn màn hình</span>
+            <span id="flipbookFullscreenLabel" class="hide-mobile">Toàn MH</span>
           </button>
           <button type="button" class="fb-btn fb-btn-close" id="closeFlipbookBtn" title="Đóng khung đọc sách (Phím ESC)">
             <span aria-hidden="true">✕</span>
-            <span>Đóng (ESC)</span>
+            <span>Đóng</span>
           </button>
+        </div>
+      </div>
+
+      <div class="apps-script-drawer" id="appsScriptDrawer">
+        <div>
+          <strong style="color:#ffd596;">🔗 Tự động chuyển 100% PDF từ Google Drive thành Sách Lật 3D (Apps Script Bridge):</strong>
+          Dán URL Web App <code>/exec</code> được triển khai từ <code>scripts/apps_script_export.gs</code> (<em>Execute as: Me • Access: Anyone</em>) để trình đọc tự động nạp toàn bộ số trang PDF gốc vào StPageFlip 3D cho cả 241 cuốn.
+        </div>
+        <div class="apps-script-row">
+          <input type="url" id="appsScriptUrlInput" class="apps-script-input" placeholder="https://script.google.com/macros/s/.../exec" />
+          <button type="button" class="fb-btn active-mode" id="saveAppsScriptUrlBtn">💾 Lưu & Tải PDF 3D Ngay</button>
+          <button type="button" class="fb-btn" id="closeAppsScriptDrawerBtn">Đóng</button>
         </div>
       </div>
 
       <div class="flipbook-stage" id="flipbookStage">
         <div class="flipbook-loader hidden" id="flipbookLoader">
           <div class="spinner-3d" aria-hidden="true"></div>
-          <div id="flipbookLoaderText" style="font-size:0.92rem;font-weight:600;">Đang tải toàn bộ nội dung sách...</div>
+          <div id="flipbookLoaderText" style="font-size:0.92rem;font-weight:600;">Đang dựng không gian Sách Lật 3D...</div>
         </div>
 
         <div class="drop-hint-banner" id="dropPdfHint">
@@ -1025,14 +1471,14 @@
           <div>Thả file PDF vào đây để chuyển đổi thành Sách Lật 3D ngay lập tức!</div>
         </div>
 
-        <!-- Khung đọc toàn văn sách từ link Google Drive (chế độ mặc định, bị khóa mở tab Drive ngoài) -->
+        <!-- Khung đọc bản gốc PDF từ link Google Drive (bị khóa mở tab Drive ngoài) -->
         <div class="fullbook-3d-frame" id="fullbook3dFrame">
           <div class="book-casing-3d">
             <div class="drive-popout-shield" title="Chế độ đọc bảo vệ ngay trong trang — đã tắt mở trực tiếp sang Google Drive">🔒</div>
             <iframe
               id="flipbookIframe"
               class="flipbook-iframe"
-              title="Trình đọc toàn văn sách lật"
+              title="Trình đọc bản gốc PDF"
               src="about:blank"
               sandbox="allow-scripts allow-same-origin allow-forms"
               allowfullscreen="allowfullscreen"
@@ -1040,8 +1486,8 @@
             ></iframe>
           </div>
           <div class="fullbook-status-bar">
-            <span>🔒 Chế độ đọc toàn văn khép kín ngay trong trang — đã tắt chức năng mở trực tiếp Google Drive</span>
-            <span>Cuộn trang hoặc dùng thanh công cụ bên trên để chuyển sang <strong>✨ Lật trang 3D</strong></span>
+            <span>🔒 Chế độ đọc khép kín ngay trong trang — đã tắt chức năng mở trực tiếp Google Drive</span>
+            <span>Dùng <strong>✨ Sách Lật 3D</strong> hoặc kết nối <strong>🔗 Luồng PDF 3D</strong> để lật từng trang hiệu ứng 3D</span>
           </div>
         </div>
 
@@ -1133,8 +1579,6 @@
             "Tâm hồn & Lẽ sống",
             "Kỹ năng & Giao tiếp"
           ];
-      const APPS_SCRIPT_READER_URL = String(META.apps_script_reader_url || "").trim();
-
       if (window.pdfjsLib && window.location.protocol !== "file:") {
         window.pdfjsLib.GlobalWorkerOptions.workerSrc = "./vendor/pdf.worker.min.js";
       }
@@ -1146,6 +1590,7 @@
       const LS_AUTONEXT = "tusach_autonext_v1";
       const LS_FLIP_SOUND = "tusach_flip_sound_v1";
       const LS_PER_PAGE = "tusach_per_page_v1";
+      const LS_APPS_SCRIPT = "tusach_apps_script_url_v1";
 
       function safeGetStorage(key, fallback) {
         try { const v = localStorage.getItem(key); return v !== null ? v : fallback; }
@@ -1154,6 +1599,12 @@
       function safeSetStorage(key, val) {
         try { localStorage.setItem(key, val); } catch (_) {}
       }
+
+      function getAppsScriptReaderUrl() {
+        return String(safeGetStorage(LS_APPS_SCRIPT, "") || META.apps_script_reader_url || "").trim();
+      }
+
+      const PDF_BYTES_CACHE = new Map();
 
       let statusMap = {};
       try { statusMap = JSON.parse(safeGetStorage(LS_STATUS, "{}")) || {}; } catch (_) { statusMap = {}; }
@@ -1178,7 +1629,7 @@
         flipbookOpen: false,
         flipbookLoadTimer: null,
         activeFlipSlug: null,
-        activeViewMode: "full", // "full" | "3d"
+        activeViewMode: "3d", // "3d" (mặc định) | "full"
         pageFlipInstance: null,
         pdfDoc: null,
         renderedPdfPages: new Set(),
@@ -1255,6 +1706,11 @@
       const flipbookAuthorEl = document.getElementById("flipbookAuthor");
       const modeFullBookBtnEl = document.getElementById("modeFullBookBtn");
       const modeFlip3DBtnEl = document.getElementById("modeFlip3DBtn");
+      const configAppsScriptBtnEl = document.getElementById("configAppsScriptBtn");
+      const appsScriptDrawerEl = document.getElementById("appsScriptDrawer");
+      const appsScriptUrlInputEl = document.getElementById("appsScriptUrlInput");
+      const saveAppsScriptUrlBtnEl = document.getElementById("saveAppsScriptUrlBtn");
+      const closeAppsScriptDrawerBtnEl = document.getElementById("closeAppsScriptDrawerBtn");
       const pickLocalPdfBtnEl = document.getElementById("pickLocalPdfBtn");
       const localPdfFileInputEl = document.getElementById("localPdfFileInput");
       const flipbookFullscreenBtnEl = document.getElementById("flipbookFullscreenBtn");
@@ -1510,6 +1966,129 @@
       handlePaginationInteraction(paginationTopEl);
       handlePaginationInteraction(paginationBottomEl);
 
+      /* ==========================================================================
+         Bespoke 3D Hardcover Designer Art Engine (Hiển thị bìa sách thu hút)
+         ========================================================================== */
+      const COVER_PALETTES_BY_CAT = [
+        [
+          { bg: "linear-gradient(148deg, #0b162a 0%, #1a335a 54%, #0f213d 100%)", foil: "#f6cf7f", foilSoft: "rgba(246, 207, 127, 0.34)" },
+          { bg: "linear-gradient(148deg, #0a232b 0%, #164957 54%, #0d2f3a 100%)", foil: "#ffd790", foilSoft: "rgba(255, 215, 144, 0.34)" },
+          { bg: "linear-gradient(148deg, #1b1736 0%, #342b68 54%, #201a44 100%)", foil: "#f4cb87", foilSoft: "rgba(244, 203, 135, 0.34)" }
+        ],
+        [
+          { bg: "linear-gradient(148deg, #09221a 0%, #134a39 54%, #0b2d23 100%)", foil: "#edd084", foilSoft: "rgba(237, 208, 132, 0.35)" },
+          { bg: "linear-gradient(148deg, #1a1612 0%, #3e3124 54%, #221b14 100%)", foil: "#f5c678", foilSoft: "rgba(245, 198, 120, 0.36)" },
+          { bg: "linear-gradient(148deg, #13222b 0%, #244354 54%, #162934 100%)", foil: "#e8c882", foilSoft: "rgba(232, 200, 130, 0.34)" }
+        ],
+        [
+          { bg: "linear-gradient(148deg, #390a14 0%, #73162a 54%, #490d1b 100%)", foil: "#ffd68a", foilSoft: "rgba(255, 214, 138, 0.36)" },
+          { bg: "linear-gradient(148deg, #3c140e 0%, #7c2c1d 54%, #4f1a11 100%)", foil: "#f8ce8a", foilSoft: "rgba(248, 206, 138, 0.36)" }
+        ],
+        [
+          { bg: "linear-gradient(148deg, #331907 0%, #743912 54%, #49230b 100%)", foil: "#ffdc95", foilSoft: "rgba(255, 220, 149, 0.36)" },
+          { bg: "linear-gradient(148deg, #27182b 0%, #523059 54%, #331d38 100%)", foil: "#f6cf8a", foilSoft: "rgba(246, 207, 138, 0.35)" }
+        ],
+        [
+          { bg: "linear-gradient(148deg, #261b33 0%, #4a3363 54%, #302141 100%)", foil: "#f7dfb6", foilSoft: "rgba(247, 223, 182, 0.35)" },
+          { bg: "linear-gradient(148deg, #152b23 0%, #2b5446 54%, #1b382e 100%)", foil: "#f4d7a0", foilSoft: "rgba(244, 215, 160, 0.35)" }
+        ],
+        [
+          { bg: "linear-gradient(148deg, #0d1f3a 0%, #1a4173 54%, #102a4e 100%)", foil: "#dbeafe", foilSoft: "rgba(219, 234, 254, 0.34)" },
+          { bg: "linear-gradient(148deg, #102a36 0%, #1d5066 54%, #143646 100%)", foil: "#f5d79b", foilSoft: "rgba(245, 215, 155, 0.34)" }
+        ]
+      ];
+
+      const COVER_ARCHETYPES = ["imperial", "swiss", "atelier", "modernist"];
+
+      function hashBookKey(str) {
+        let h = 2166136261;
+        const s = String(str || "book");
+        for (let i = 0; i < s.length; i++) {
+          h ^= s.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      }
+
+      function pickBookEmblemSvg(book, catIdx, foil) {
+        const hay = normalizeSearch((book.title || "") + " " + (book.tags || []).join(" "));
+        const stroke = escapeHtml(foil || "#f6cf7f");
+        if (/(thien |an lac|hanh phuc|le song|dao duc|tinh lang|minh niem|\btam\b|\bphat\b|\bdao\b)/.test(hay) || catIdx === 4) {
+          return '<svg viewBox="0 0 64 64" fill="none" stroke="' + stroke + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 10c7 9 7 21 0 30-7-9-7-21 0-30z"/><path d="M32 40C20 35 12 25 14 15c10 3 16 12 18 25z"/><path d="M32 40c12-5 20-15 18-25-10 3-16 12-18 25z"/><path d="M12 46c7 4 14 5 20 5s13-1 20-5"/><circle cx="32" cy="54" r="2.2" fill="' + stroke + '"/></svg>';
+        }
+        if (/(tien|giau|trieu phu|ty phu|kinh doanh|tai chinh|dau tu|khoi nghiep|bi ngo)/.test(hay) || catIdx === 1) {
+          return '<svg viewBox="0 0 64 64" fill="none" stroke="' + stroke + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 46h40M16 40l4-20 12 10 12-10 4 20H16z"/><circle cx="20" cy="16" r="2.4" fill="' + stroke + '"/><circle cx="32" cy="12" r="2.8" fill="' + stroke + '"/><circle cx="44" cy="16" r="2.4" fill="' + stroke + '"/><path d="M20 52h24"/></svg>';
+        }
+        if (/(ban hang|thuyet phuc|thoi mien|giao tiep|ngon tu|noi truoc|khach hang|\bnoi\b)/.test(hay) || catIdx === 2 || catIdx === 5) {
+          return '<svg viewBox="0 0 64 64" fill="none" stroke="' + stroke + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="32" r="10"/><path d="M38 22a16 16 0 0 1 0 20M45 16a24 24 0 0 1 0 32"/><path d="M16 48c4-5 12-5 16 0"/><circle cx="24" cy="32" r="3" fill="' + stroke + '"/></svg>';
+        }
+        if (/(tu duy|tam ly|nao|phi ly tri|tri tue|xuc cam)/.test(hay) || catIdx === 0) {
+          return '<svg viewBox="0 0 64 64" fill="none" stroke="' + stroke + '" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="19"/><polygon points="32,12 38,26 52,32 38,38 32,52 26,38 12,32 26,26"/><circle cx="32" cy="32" r="3.5" fill="' + stroke + '"/></svg>';
+        }
+        if (/(thoi quen|hanh dong|nang suat|lanh dao|vi dai|vuot|thanh cong|binh minh|tai nang)/.test(hay) || catIdx === 3) {
+          return '<svg viewBox="0 0 64 64" fill="none" stroke="' + stroke + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 48L26 22l9 13 7-9 12 22H10z"/><path d="M32 10v6M20 14l4 4M44 14l-4 4"/><circle cx="32" cy="20" r="2.5" fill="' + stroke + '"/></svg>';
+        }
+        return '<svg viewBox="0 0 64 64" fill="none" stroke="' + stroke + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18c8-3 15-1 20 4 5-5 12-7 20-4v28c-8-3-15-1-20 4-5-5-12-7-20-4V18z"/><path d="M32 22v28M20 26h6M38 26h6M20 33h6M38 33h6"/></svg>';
+      }
+
+      const SHORT_CAT_LABELS = [
+        "TƯ DUY",
+        "KINH DOANH",
+        "BÁN HÀNG",
+        "NĂNG SUẤT",
+        "TÂM HỒN",
+        "GIAO TIẾP"
+      ];
+
+      function buildCoverArtworkHtml(book, mode) {
+        const catIdx = getCategoryIndex(book.category);
+        const h = hashBookKey((book.slug || "") + "|" + (book.title || ""));
+        const paletteList = COVER_PALETTES_BY_CAT[catIdx] || COVER_PALETTES_BY_CAT[0];
+        const pal = paletteList[h % paletteList.length];
+        const arch = COVER_ARCHETYPES[(h >> 3) % COVER_ARCHETYPES.length];
+        const emblemSvg = pickBookEmblemSvg(book, catIdx, pal.foil);
+        const titleStr = String(book.title || "Sách Tinh Hoa").trim();
+        const monogram = escapeHtml(titleStr.charAt(0).toUpperCase() || "T");
+        const shortCat = SHORT_CAT_LABELS[catIdx] || "TINH HOA";
+        const authorTxt = (book.author && book.author !== "Đang cập nhật") ? book.author : "Tủ Sách Tinh Hoa";
+
+        let titlePx = "0.94rem";
+        if (mode !== "flip") {
+          if (titleStr.length <= 18) titlePx = "1.06rem";
+          else if (titleStr.length <= 34) titlePx = "0.92rem";
+          else titlePx = "0.8rem";
+        }
+
+        const extraCls = mode === "flip" ? " fb-cover-designer" : "";
+        const styleVar = "--cover-bg:" + pal.bg + ";--cover-foil:" + pal.foil + ";--cover-foil-soft:" + pal.foilSoft + ";";
+        const patternId = "pat_" + (h % 99999) + "_" + (mode === "flip" ? "f" : "c");
+
+        return (
+          '<div class="book-cover-face cover-arch-' + arch + extraCls + '" style="' + styleVar + '">' +
+            '<div class="book-spine-crease"></div>' +
+            '<div class="cover-gloss"></div>' +
+            '<div class="cover-inner-frame"></div>' +
+            '<div class="cover-monogram-wm">' + monogram + '</div>' +
+            '<svg class="cover-pattern-svg" viewBox="0 0 160 220" preserveAspectRatio="none" aria-hidden="true">' +
+              '<defs><pattern id="' + patternId + '" width="24" height="24" patternUnits="userSpaceOnUse">' +
+                '<circle cx="12" cy="12" r="1.2" fill="' + escapeHtml(pal.foil) + '"/>' +
+                '<path d="M0 12H24M12 0V24" stroke="' + escapeHtml(pal.foil) + '" stroke-width="0.3" opacity="0.5"/>' +
+              '</pattern></defs>' +
+              '<rect width="160" height="220" fill="url(#' + patternId + ')"/>' +
+            '</svg>' +
+            '<div class="cover-top-line"><span>' + escapeHtml(shortCat) + '</span><span>TINH HOA</span></div>' +
+            '<div class="cover-emblem-wrap">' + emblemSvg + '</div>' +
+            '<div class="cover-title-block">' +
+              '<div class="cover-title-text" style="' + (mode !== "flip" ? ("font-size:" + titlePx + ";") : "") + '">' + escapeHtml(titleStr) + '</div>' +
+              '<div class="cover-divider"></div>' +
+            '</div>' +
+            '<div class="cover-footer-block">' +
+              '<div class="cover-author-text">' + escapeHtml(authorTxt) + '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
       function renderBooksGrid() {
         const total = state.filteredBooks.length;
         if (!total) {
@@ -1535,41 +2114,49 @@
             const tagsHtml = (book.tags || []).slice(0, 3).map((t) => '<span class="tag-item">#' + escapeHtml(t) + "</span>").join("");
 
             const audioBadge = book.has_audio
-              ? '<span class="audio-ready-tag">🎙️ MP3 Đồng Bộ</span>'
+              ? '<span class="audio-ready-tag">🎙️ MP3 Hoài My</span>'
               : '<span class="audio-ready-tag">🔊 Giọng Việt</span>';
 
             return (
               '<article class="book-card ' + (isCurrentPlaying ? "is-playing" : "") + '" data-slug="' + escapeHtml(slug) + '">' +
-                '<div>' +
-                  '<div class="card-top">' +
-                    '<span class="cat-badge cat-idx-' + catIdx + '">' + escapeHtml(book.category) + '</span>' +
-                    '<select class="status-select ' + statusClass + '" data-action="status" data-slug="' + escapeHtml(slug) + '" aria-label="Trạng thái đọc">' +
-                      '<option value="unread" ' + (st === "unread" ? "selected" : "") + '>⚪ Chưa đọc</option>' +
-                      '<option value="listening" ' + (st === "listening" ? "selected" : "") + '>🎧 Đang nghe</option>' +
-                      '<option value="favorite" ' + (st === "favorite" ? "selected" : "") + '>❤️ Tâm đắc</option>' +
-                    '</select>' +
-                  '</div>' +
-                  '<h2 class="book-title" data-action="read-card" data-slug="' + escapeHtml(slug) + '">' + escapeHtml(book.title) + '</h2>' +
-                  '<div class="book-meta">' +
-                    '<span>✍️ ' + escapeHtml(book.author || "Tủ Sách Tinh Hoa") + '</span>' +
-                    '<span>•</span>' +
-                    '<span>📄 ' + escapeHtml(book.size_display || "Sách PDF") + '</span>' +
-                    audioBadge +
-                    '<span class="flipbook-ready-tag">📖 Sách Lật Toàn Văn</span>' +
-                  '</div>' +
-                  '<p class="core-quote">' + escapeHtml(book.core_message || card.core_message || "") + '</p>' +
-                  '<div class="tags-list">' + tagsHtml + '</div>' +
+                '<div class="book-cover-stage" data-action="open-flipbook" data-slug="' + escapeHtml(slug) + '" title="Bấm để mở Sách Lật 3D">' +
+                  '<span class="stage-pill stage-pill-left">' + (book.has_audio ? "🎙️ MP3" : "🔊 Audio") + '</span>' +
+                  '<span class="stage-pill stage-pill-right">✨ Sách 3D</span>' +
+                  '<div class="book-3d-cover">' + buildCoverArtworkHtml(book, "card") + '</div>' +
+                  '<div class="cover-stage-shelf"></div>' +
+                  '<span class="cover-hover-cue">✨ Bấm để Lật Sách 3D</span>' +
                 '</div>' +
-                '<div class="card-actions">' +
-                  '<button type="button" class="btn btn-primary" data-action="play-audio" data-slug="' + escapeHtml(slug) + '">' +
-                    (isCurrentPlaying ? "⏸ Tạm dừng" : "▶ Nghe tóm tắt") +
-                  '</button>' +
-                  '<button type="button" class="btn" data-action="read-card" data-slug="' + escapeHtml(slug) + '">' +
-                    '📑 Đọc thẻ tri thức' +
-                  '</button>' +
-                  '<button type="button" class="btn btn-pdf" data-action="open-flipbook" data-slug="' + escapeHtml(slug) + '">' +
-                    '📖 Đọc sách lật toàn văn' +
-                  '</button>' +
+                '<div class="book-card-body">' +
+                  '<div>' +
+                    '<div class="card-top">' +
+                      '<span class="cat-badge cat-idx-' + catIdx + '">' + escapeHtml(book.category) + '</span>' +
+                      '<select class="status-select ' + statusClass + '" data-action="status" data-slug="' + escapeHtml(slug) + '" aria-label="Trạng thái đọc">' +
+                        '<option value="unread" ' + (st === "unread" ? "selected" : "") + '>⚪ Chưa đọc</option>' +
+                        '<option value="listening" ' + (st === "listening" ? "selected" : "") + '>🎧 Đang nghe</option>' +
+                        '<option value="favorite" ' + (st === "favorite" ? "selected" : "") + '>❤️ Tâm đắc</option>' +
+                      '</select>' +
+                    '</div>' +
+                    '<h2 class="book-title" data-action="read-card" data-slug="' + escapeHtml(slug) + '">' + escapeHtml(book.title) + '</h2>' +
+                    '<div class="book-meta">' +
+                      '<span>✍️ ' + escapeHtml(book.author || "Tủ Sách Tinh Hoa") + '</span>' +
+                      '<span>•</span>' +
+                      '<span>📄 ' + escapeHtml(book.size_display || "Sách PDF") + '</span>' +
+                      audioBadge +
+                    '</div>' +
+                    '<p class="core-quote">' + escapeHtml(book.core_message || card.core_message || "") + '</p>' +
+                    '<div class="tags-list">' + tagsHtml + '</div>' +
+                  '</div>' +
+                  '<div class="card-actions">' +
+                    '<button type="button" class="btn btn-primary" data-action="play-audio" data-slug="' + escapeHtml(slug) + '">' +
+                      (isCurrentPlaying ? "⏸ Tạm dừng" : "▶ Nghe tóm tắt") +
+                    '</button>' +
+                    '<button type="button" class="btn" data-action="read-card" data-slug="' + escapeHtml(slug) + '">' +
+                      '📑 Thẻ tri thức' +
+                    '</button>' +
+                    '<button type="button" class="btn btn-pdf" data-action="open-flipbook" data-slug="' + escapeHtml(slug) + '">' +
+                      '✨ Đọc Sách Lật 3D Toàn Văn' +
+                    '</button>' +
+                  '</div>' +
                 '</div>' +
               '</article>'
             );
@@ -1771,6 +2358,43 @@
         flipbookLoaderEl.classList.add("hidden");
       }
 
+      function splitProseFor3DPages(text, maxChars) {
+        const clean = String(text || "").trim();
+        if (!clean) return [];
+        const chunks = [];
+        const paras = clean.split(/\n+/).map((p) => p.trim()).filter(Boolean);
+        let current = "";
+        for (const para of paras) {
+          const sentences = para.split(/(?<=[.!?…])\s+/);
+          for (const s of sentences) {
+            if (!s) continue;
+            if ((current + " " + s).trim().length <= maxChars) {
+              current = current ? (current + " " + s) : s;
+            } else {
+              if (current) chunks.push(current.trim());
+              current = s;
+            }
+          }
+          if (current) {
+            chunks.push(current.trim());
+            current = "";
+          }
+        }
+        if (current) chunks.push(current.trim());
+        const merged = [];
+        let buf = "";
+        for (const c of chunks) {
+          if (buf && (buf.length + c.length + 2) <= maxChars) {
+            buf = buf + "\n" + c;
+          } else {
+            if (buf) merged.push(buf);
+            buf = c;
+          }
+        }
+        if (buf) merged.push(buf);
+        return merged.length ? merged : [clean];
+      }
+
       function buildKnowledge3DFlipbook(book) {
         destroyNative3DInstance();
         fullbook3dFrameEl.classList.remove("active");
@@ -1782,107 +2406,246 @@
         const summaryArr = card.three_line_summary || (book.summary_short ? [book.summary_short] : []);
         const pillars = book.key_points || card.key_pillars || [];
         const actions = book.action_steps || card.immediate_actions || [];
-        const scriptExcerpt = String(book.audio_script || card.audio_script || "").trim();
+        const scriptFull = String(book.audio_script || card.audio_script || "").trim();
 
-        const mid = Math.ceil(pillars.length / 2);
-        const pillarsPart1 = pillars.slice(0, mid);
-        const pillarsPart2 = pillars.slice(mid);
+        const pillarChunks = [];
+        for (let i = 0; i < pillars.length; i += 3) {
+          pillarChunks.push({ startNum: i + 1, items: pillars.slice(i, i + 3) });
+        }
+        if (!pillarChunks.length) {
+          pillarChunks.push({ startNum: 1, items: ["Mỗi chương là một mảnh ghép giúp chuyển hóa nhận thức thành hành động thực tế."] });
+        }
 
-        const pagesHtml = [
+        const scriptPages = splitProseFor3DPages(scriptFull, 490);
+        const tocCh1 = 3;
+        const tocCh2 = 4;
+        const tocCh3 = tocCh2 + pillarChunks.length;
+        const tocCh4 = tocCh3 + 1;
+        const tocFullIdx = tocCh4 + Math.max(1, scriptPages.length);
+
+        const tocRows = [
+          { label: "Chương I • Thông điệp cốt lõi & Tinh túy", page: tocCh1 },
+          { label: "Chương II • Hệ thống Luận điểm Xương sống", page: tocCh2 },
+          { label: "Chương III • 3 Hành động Áp dụng Ngay", page: tocCh3 },
+          { label: "Chương IV • Toàn văn Kịch bản Dẫn đọc (" + Math.max(1, scriptPages.length) + " trang)", page: tocCh4 },
+          { label: "Phụ lục • Mở Bản PDF Toàn Văn Từ Drive", page: tocFullIdx }
+        ];
+
+        const pagesHtml = [];
+
+        // Trang 1: Bìa cứng thiết kế đồng bộ với ảnh bìa ngoài trang chủ
+        pagesHtml.push(
           '<div class="fb-page" data-density="hard">' +
-            '<div class="fb-cover">' +
-              '<div class="fb-cover-ribbon">Tủ Sách Tinh Hoa • Phạm Hoàng</div>' +
-              '<div class="fb-cover-main">' +
-                '<div class="fb-cover-cat">' + escapeHtml(book.category) + '</div>' +
-                '<div class="fb-cover-title">' + escapeHtml(book.title) + '</div>' +
-                '<div class="fb-cover-author">Tác giả: ' + escapeHtml(book.author || "Tủ Sách Tinh Hoa") + '</div>' +
-              '</div>' +
-              '<div class="fb-cover-footer"><span>Ấn bản Lật Trang 3D</span><span>Lật trang để đọc →</span></div>' +
-            '</div>' +
-          '</div>',
+            buildCoverArtworkHtml(book, "flip") +
+          '</div>'
+        );
 
+        // Trang 2: Trang Lót & Mục Lục Tương Tác
+        const tagsStr = (book.tags || []).slice(0, 4).map((t) => "#" + t).join("  ");
+        pagesHtml.push(
           '<div class="fb-page">' +
             '<div class="fb-sheet">' +
-              '<div class="fb-sheet-header"><span>' + escapeHtml(book.title) + '</span><span>Phần I</span></div>' +
+              '<div class="fb-sheet-header"><span>Ấn Bản Sách Lật 3D</span><span>Mục Lục</span></div>' +
+              '<div class="fb-sheet-content">' +
+                '<h4>📑 ' + escapeHtml(book.title) + '</h4>' +
+                '<p style="font-size:0.82rem;color:#6c5c49;margin-bottom:10px;">' +
+                  'Tác giả: <strong>' + escapeHtml(book.author || "Tủ Sách Tinh Hoa") + '</strong> • ' +
+                  escapeHtml(book.category || "") + ' • ' + escapeHtml(book.size_display || "PDF") +
+                '</p>' +
+                '<ul class="fb-toc-list">' +
+                  tocRows.map((row) =>
+                    '<li class="fb-toc-item" data-jump-page="' + row.page + '">' +
+                      '<span>' + escapeHtml(row.label) + '</span>' +
+                      '<span>Trang ' + row.page + ' →</span>' +
+                    '</li>'
+                  ).join("") +
+                '</ul>' +
+                (tagsStr ? '<p style="font-size:0.76rem;color:#8f5c23;margin-top:6px;">' + escapeHtml(tagsStr) + '</p>' : '') +
+              '</div>' +
+              '<div class="fb-sheet-footer"><span>Tủ Sách Tinh Hoa - Phạm Hoàng</span><span>Trang 2</span></div>' +
+            '</div>' +
+          '</div>'
+        );
+
+        // Trang 3: Chương I
+        pagesHtml.push(
+          '<div class="fb-page">' +
+            '<div class="fb-sheet">' +
+              '<div class="fb-sheet-header"><span>' + escapeHtml(book.title) + '</span><span>Chương I</span></div>' +
               '<div class="fb-sheet-content">' +
                 '<h4>💎 Thông điệp cốt lõi</h4>' +
                 '<div class="fb-quote-box">' + escapeHtml(coreMsg) + '</div>' +
                 '<h4>⚡ Tóm tắt tinh túy</h4>' +
                 '<ul class="fb-bullet-list">' + summaryArr.map((s) => "<li>" + escapeHtml(s) + "</li>").join("") + '</ul>' +
               '</div>' +
-              '<div class="fb-sheet-footer"><span>Tủ Sách Tinh Hoa</span><span>Trang 2</span></div>' +
-            '</div>' +
-          '</div>',
-
-          '<div class="fb-page">' +
-            '<div class="fb-sheet">' +
-              '<div class="fb-sheet-header"><span>Luận điểm xương sống</span><span>Phần II</span></div>' +
-              '<div class="fb-sheet-content">' +
-                '<h4>🏛️ Trụ cột tư tưởng (1/2)</h4>' +
-                '<ol class="fb-bullet-list">' + pillarsPart1.map((p) => "<li>" + escapeHtml(p) + "</li>").join("") + '</ol>' +
-              '</div>' +
               '<div class="fb-sheet-footer"><span>' + escapeHtml(book.author || "") + '</span><span>Trang 3</span></div>' +
             '</div>' +
-          '</div>',
+          '</div>'
+        );
 
-          '<div class="fb-page">' +
-            '<div class="fb-sheet">' +
-              '<div class="fb-sheet-header"><span>Luận điểm xương sống</span><span>Phần III</span></div>' +
-              '<div class="fb-sheet-content">' +
-                '<h4>🏛️ Trụ cột tư tưởng (2/2)</h4>' +
-                '<ol class="fb-bullet-list" start="' + (pillarsPart1.length + 1) + '">' +
-                  (pillarsPart2.length
-                    ? pillarsPart2.map((p) => "<li>" + escapeHtml(p) + "</li>").join("")
-                    : "<li>Mỗi luận điểm là một mảnh ghép giúp chuyển hóa nhận thức thành hành động thực tế.</li>") +
-                '</ol>' +
+        // Chương II: Trụ cột tư tưởng phân trang tự động
+        pillarChunks.forEach((chunk, cIdx) => {
+          const pageNo = tocCh2 + cIdx;
+          pagesHtml.push(
+            '<div class="fb-page">' +
+              '<div class="fb-sheet">' +
+                '<div class="fb-sheet-header"><span>Luận điểm xương sống</span><span>Chương II (' + (cIdx + 1) + '/' + pillarChunks.length + ')</span></div>' +
+                '<div class="fb-sheet-content">' +
+                  '<h4>🏛️ Trụ cột tư tưởng (' + (cIdx + 1) + '/' + pillarChunks.length + ')</h4>' +
+                  '<ol class="fb-bullet-list" start="' + chunk.startNum + '">' +
+                    chunk.items.map((p) => "<li>" + escapeHtml(p) + "</li>").join("") +
+                  '</ol>' +
+                '</div>' +
+                '<div class="fb-sheet-footer"><span>' + escapeHtml(book.author || "") + '</span><span>Trang ' + pageNo + '</span></div>' +
               '</div>' +
-              '<div class="fb-sheet-footer"><span>' + escapeHtml(book.author || "") + '</span><span>Trang 4</span></div>' +
-            '</div>' +
-          '</div>',
+            '</div>'
+          );
+        });
 
+        // Chương III: 3 Hành động áp dụng ngay
+        pagesHtml.push(
           '<div class="fb-page">' +
             '<div class="fb-sheet">' +
-              '<div class="fb-sheet-header"><span>Ứng dụng thực chiến</span><span>Phần IV</span></div>' +
+              '<div class="fb-sheet-header"><span>Ứng dụng thực chiến</span><span>Chương III</span></div>' +
               '<div class="fb-sheet-content">' +
                 '<h4>🚀 3 Hành động áp dụng ngay</h4>' +
-                '<ol class="fb-bullet-list" style="margin-bottom:14px;">' + actions.map((a) => "<li>" + escapeHtml(a) + "</li>").join("") + '</ol>' +
-                '<h4>🎙️ Tinh hoa dẫn đọc</h4>' +
-                '<p style="font-size:0.86rem;color:#4f4335;">' + escapeHtml(scriptExcerpt.slice(0, 420)) + (scriptExcerpt.length > 420 ? "..." : "") + '</p>' +
+                '<ol class="fb-bullet-list">' + actions.map((a) => "<li>" + escapeHtml(a) + "</li>").join("") + '</ol>' +
               '</div>' +
-              '<div class="fb-sheet-footer"><span>Tủ Sách Tinh Hoa</span><span>Trang 5</span></div>' +
-            '</div>' +
-          '</div>',
-
-          '<div class="fb-page" data-density="hard">' +
-            '<div class="fb-cover">' +
-              '<div class="fb-cover-ribbon">Đọc Toàn Văn Nội Dung Sách</div>' +
-              '<div class="fb-cover-main">' +
-                '<div class="fb-cover-title" style="font-size:1.26rem;">Chuyển Sang Chế Độ Đọc Toàn Văn Ngay Tại Đây</div>' +
-                '<p style="font-size:0.86rem;color:#f3dfc1;line-height:1.6;margin:12px 0;">' +
-                  'Bấm nút <strong>“📚 Đọc toàn văn sách”</strong> ngay trên thanh tiêu đề để đọc trọn vẹn toàn bộ số trang của cuốn sách này trực tiếp bên trong Tủ Sách Tinh Hoa.' +
-                '</p>' +
-              '</div>' +
-              '<div class="fb-cover-footer"><span>' + escapeHtml(book.size_display || "Sách PDF") + '</span><span>Tủ Sách Tinh Hoa</span></div>' +
+              '<div class="fb-sheet-footer"><span>Tủ Sách Tinh Hoa</span><span>Trang ' + tocCh3 + '</span></div>' +
             '</div>' +
           '</div>'
-        ];
+        );
+
+        // Chương IV: Toàn văn dẫn đọc (không cắt bớt)
+        const proseChunks = scriptPages.length ? scriptPages : ["Nội dung đang được cập nhật."];
+        proseChunks.forEach((txt, pIdx) => {
+          const pageNo = tocCh4 + pIdx;
+          const parasHtml = txt.split(/\n+/).map((para, i) =>
+            '<p class="fb-prose-para ' + (pIdx === 0 && i === 0 ? "fb-dropcap" : "") + '">' + escapeHtml(para) + '</p>'
+          ).join("");
+          pagesHtml.push(
+            '<div class="fb-page">' +
+              '<div class="fb-sheet">' +
+                '<div class="fb-sheet-header"><span>Dẫn đọc tinh hoa</span><span>Chương IV (' + (pIdx + 1) + '/' + proseChunks.length + ')</span></div>' +
+                '<div class="fb-sheet-content">' +
+                  (pIdx === 0 ? '<h4>🎙️ Toàn văn bài đọc tinh hoa</h4>' : '') +
+                  parasHtml +
+                '</div>' +
+                '<div class="fb-sheet-footer"><span>' + escapeHtml(book.title) + '</span><span>Trang ' + pageNo + '</span></div>' +
+              '</div>' +
+            '</div>'
+          );
+        });
+
+        // Phụ lục: Kết nối đọc trọn vẹn 100% trang PDF gốc
+        const hasDrivePreview = Boolean(getDrivePreviewUrl(book));
+        pagesHtml.push(
+          '<div class="fb-page">' +
+            '<div class="fb-sheet">' +
+              '<div class="fb-sheet-header"><span>Toàn Văn File PDF Gốc</span><span>Phụ lục</span></div>' +
+              '<div class="fb-sheet-content">' +
+                '<h4>📖 Chuyển toàn bộ trang PDF vào Sách Lật 3D</h4>' +
+                '<p class="fb-prose-para">Để đọc trọn vẹn từng trang file PDF gốc của cuốn <strong>' + escapeHtml(book.title) + '</strong> ở chế độ lật trang 3D, bạn có thể chọn một trong các phương thức sau ngay tại đây:</p>' +
+                '<div class="fb-cta-card">' +
+                  (hasDrivePreview ? '<button type="button" class="fb-inline-btn" data-flip-action="open-drive-frame">📚 Xem Bản Gốc PDF Từ Drive Ngay Trong Khung</button>' : '') +
+                  '<button type="button" class="fb-inline-btn" data-flip-action="open-apps-script">🔗 Kết Nối Apps Script Để Lật 3D Toàn Bộ Trang Drive PDF</button>' +
+                  '<button type="button" class="fb-inline-btn" data-flip-action="pick-local-pdf">📂 Chọn / Kéo Thả File PDF Cục Bộ Vào Sách Lật 3D</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="fb-sheet-footer"><span>Không mở Drive trực tiếp</span><span>Trang ' + tocFullIdx + '</span></div>' +
+            '</div>' +
+          '</div>'
+        );
+
+        // Bìa sau cứng 3D
+        pagesHtml.push(
+          '<div class="fb-page" data-density="hard">' +
+            '<div class="fb-cover">' +
+              '<div class="fb-cover-ribbon">Tủ Sách Tinh Hoa • Phạm Hoàng</div>' +
+              '<div class="fb-cover-main">' +
+                '<div class="fb-cover-cat">' + escapeHtml(book.category || "Sách Tinh Hoa") + '</div>' +
+                '<div class="fb-cover-title" style="font-size:1.32rem;">' + escapeHtml(book.title) + '</div>' +
+                '<p style="font-size:0.86rem;color:#f3dfc1;line-height:1.65;margin:12px 0;">' +
+                  escapeHtml(coreMsg || "Mỗi trang sách là một hạt giống tư duy góp phần nâng tầm trí tuệ và bản lĩnh hành động.") +
+                '</p>' +
+              '</div>' +
+              '<div class="fb-cover-footer"><span>' + escapeHtml(book.size_display || "Sách PDF") + '</span><span>Hết • Chúc bạn đọc sách vui!</span></div>' +
+            '</div>' +
+          '</div>'
+        );
 
         book3dShellEl.innerHTML = pagesHtml.join("");
         state.currentAspectRatio = 0.72;
         const dims = computeBookPageDimensions(0.72);
         initStPageFlip(dims);
 
-        flipbookModeBadgeEl.textContent = "✨ Sách Lật 3D (Tóm tắt Tinh Hoa)";
+        flipbookModeBadgeEl.textContent = "✨ Sách Lật 3D (" + pagesHtml.length + " trang)";
         flipbookModeBadgeEl.className = "flipbook-mode-badge mode-3d";
         flipbookLoaderEl.classList.add("hidden");
       }
 
       /* ==========================================================================
-         Modal Flipbook Controller (Mặc định mở Toàn Văn ngay trong Khung Sách 3D)
+         Modal Flipbook Controller (Ưu tiên mặc định Sách Lật 3D Toàn Văn)
          ========================================================================== */
       function setActiveModeButtons(mode) {
-        modeFullBookBtnEl.classList.toggle("active-mode", mode === "full");
         modeFlip3DBtnEl.classList.toggle("active-mode", mode === "3d");
+        modeFullBookBtnEl.classList.toggle("active-mode", mode === "full");
+      }
+
+      async function tryFetchPdfBytesFor3D(book) {
+        const slug = book.slug;
+        if (PDF_BYTES_CACHE.has(slug)) return PDF_BYTES_CACHE.get(slug);
+
+        if (book.has_local_pdf && book.local_pdf && window.location.protocol !== "file:") {
+          try {
+            flipbookLoaderTextEl.textContent = "Đang chuyển toàn bộ trang PDF thành Sách Lật 3D...";
+            flipbookLoaderEl.classList.remove("hidden");
+            const relUrl = "./" + String(book.local_pdf).replace(/^\.?\//, "");
+            const resp = await fetch(relUrl);
+            if (resp.ok) {
+              const bytes = new Uint8Array(await resp.arrayBuffer());
+              PDF_BYTES_CACHE.set(slug, bytes);
+              return bytes;
+            }
+          } catch (_) {}
+        }
+
+        const readerUrl = getAppsScriptReaderUrl();
+        const fid = String(book.drive_file_id || book.drive_id || "").trim();
+        if (readerUrl && fid) {
+          try {
+            flipbookLoaderTextEl.textContent = "Đang tải toàn bộ PDF từ Drive sang Sách Lật 3D...";
+            flipbookLoaderEl.classList.remove("hidden");
+            const resp = await fetch(readerUrl + "?id=" + encodeURIComponent(fid));
+            const json = await resp.json();
+            if (json && json.ok && json.base64) {
+              const binStr = atob(json.base64);
+              const bytes = new Uint8Array(binStr.length);
+              for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+              PDF_BYTES_CACHE.set(slug, bytes);
+              return bytes;
+            }
+          } catch (_) {}
+        }
+        return null;
+      }
+
+      async function activateFlip3DMode(book) {
+        if (state.flipbookLoadTimer) { clearTimeout(state.flipbookLoadTimer); state.flipbookLoadTimer = null; }
+        state.activeViewMode = "3d";
+        setActiveModeButtons("3d");
+
+        const pdfBytes = await tryFetchPdfBytesFor3D(book);
+        if (pdfBytes && state.activeFlipSlug === book.slug && state.flipbookOpen) {
+          try {
+            await launchPdfInto3DFlipbook(pdfBytes, book.title);
+            return;
+          } catch (_) {}
+        }
+
+        if (state.activeFlipSlug === book.slug && state.flipbookOpen) {
+          buildKnowledge3DFlipbook(book);
+        }
       }
 
       async function activateFullBookMode(book) {
@@ -1891,36 +2654,25 @@
         state.activeViewMode = "full";
         setActiveModeButtons("full");
 
-        // Nếu người dùng đã triển khai Apps Script Web App reader -> tải PDF thành Sách Lật 3D toàn văn thật!
-        const fid = String(book.drive_file_id || book.drive_id || "").trim();
-        if (APPS_SCRIPT_READER_URL && fid) {
+        const pdfBytes = await tryFetchPdfBytesFor3D(book);
+        if (pdfBytes && state.activeFlipSlug === book.slug && state.flipbookOpen) {
           try {
-            flipbookLoaderTextEl.textContent = "Đang nạp toàn văn sách vào trình Lật Trang 3D...";
-            flipbookLoaderEl.classList.remove("hidden");
-            const resp = await fetch(APPS_SCRIPT_READER_URL + "?id=" + encodeURIComponent(fid));
-            const json = await resp.json();
-            if (json && json.ok && json.base64) {
-              const binStr = atob(json.base64);
-              const bytes = new Uint8Array(binStr.length);
-              for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
-              await launchPdfInto3DFlipbook(bytes, book.title);
-              return;
-            }
+            await launchPdfInto3DFlipbook(pdfBytes, book.title);
+            return;
           } catch (_) {}
         }
 
-        // Mặc định: Nhúng trực tiếp toàn bộ nội dung sách từ đường link Google Drive (/preview)
-        // trong khung sách 3D có sandbox + lớp chắn góc trên phải để KHÔNG cho phép mở trực tiếp ra Google Drive
+        // Nhúng toàn văn nội dung sách từ /preview trong khung sách 3D có sandbox + lớp chắn góc trên phải
         const previewUrl = getDrivePreviewUrl(book);
         if (!previewUrl) {
-          buildKnowledge3DFlipbook(book);
+          activateFlip3DMode(book);
           return;
         }
 
         fullbook3dFrameEl.classList.add("active");
-        flipbookModeBadgeEl.textContent = "📖 Toàn văn sách (Khung Sách 3D)";
+        flipbookModeBadgeEl.textContent = "📚 Bản Gốc PDF (Khung Bảo Vệ)";
         flipbookModeBadgeEl.className = "flipbook-mode-badge mode-full";
-        flipbookLoaderTextEl.textContent = "Đang tải toàn bộ nội dung sách vào khung đọc...";
+        flipbookLoaderTextEl.textContent = "Đang tải bản PDF gốc vào khung đọc...";
         flipbookLoaderEl.classList.remove("hidden");
         flipbookIframeEl.setAttribute("src", previewUrl);
         state.flipbookLoadTimer = setTimeout(function () {
@@ -1928,14 +2680,7 @@
         }, 5000);
       }
 
-      function activateFlip3DMode(book) {
-        if (state.flipbookLoadTimer) { clearTimeout(state.flipbookLoadTimer); state.flipbookLoadTimer = null; }
-        state.activeViewMode = "3d";
-        setActiveModeButtons("3d");
-        buildKnowledge3DFlipbook(book);
-      }
-
-      function openFlipbookModal(slug, startMode = "full") {
+      function openFlipbookModal(slug, startMode = "3d") {
         const book = BOOKS.find((b) => b.slug === slug);
         if (!book) return;
 
@@ -1943,6 +2688,8 @@
 
         state.activeFlipSlug = slug;
         state.flipbookOpen = true;
+        appsScriptDrawerEl.classList.remove("open");
+        appsScriptUrlInputEl.value = getAppsScriptReaderUrl();
         flipbookModalEl.classList.add("open");
         syncBodyScrollLock();
 
@@ -1995,7 +2742,7 @@
 
       function updateFullscreenButtonLabel() {
         const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-        flipbookFullscreenLabelEl.textContent = isFs ? "Thoát toàn màn hình" : "Toàn màn hình";
+        flipbookFullscreenLabelEl.textContent = isFs ? "Thoát TMH" : "Toàn MH";
       }
 
       async function handleLocalPdfSelected(file) {
@@ -2021,6 +2768,56 @@
         const book = BOOKS.find((b) => b.slug === state.activeFlipSlug);
         if (book) activateFlip3DMode(book);
       });
+
+      configAppsScriptBtnEl.addEventListener("click", function () {
+        appsScriptUrlInputEl.value = getAppsScriptReaderUrl();
+        appsScriptDrawerEl.classList.toggle("open");
+      });
+
+      closeAppsScriptDrawerBtnEl.addEventListener("click", function () {
+        appsScriptDrawerEl.classList.remove("open");
+      });
+
+      saveAppsScriptUrlBtnEl.addEventListener("click", function () {
+        const val = appsScriptUrlInputEl.value.trim();
+        safeSetStorage(LS_APPS_SCRIPT, val);
+        appsScriptDrawerEl.classList.remove("open");
+        const book = BOOKS.find((b) => b.slug === state.activeFlipSlug);
+        if (book) activateFlip3DMode(book);
+      });
+
+      function stopIfFlipInteractive(e) {
+        if (e.target.closest("[data-jump-page], [data-flip-action], button, a, input")) {
+          e.stopPropagation();
+        }
+      }
+      native3dViewportEl.addEventListener("mousedown", stopIfFlipInteractive, true);
+      native3dViewportEl.addEventListener("touchstart", stopIfFlipInteractive, { capture: true, passive: true });
+      native3dViewportEl.addEventListener("click", function (e) {
+        const jumpEl = e.target.closest("[data-jump-page]");
+        if (jumpEl && state.pageFlipInstance) {
+          e.preventDefault();
+          e.stopPropagation();
+          const targetPage = Math.max(1, parseInt(jumpEl.getAttribute("data-jump-page"), 10) || 1);
+          state.pageFlipInstance.flip(targetPage - 1);
+          return;
+        }
+        const actEl = e.target.closest("[data-flip-action]");
+        if (actEl) {
+          e.preventDefault();
+          e.stopPropagation();
+          const act = actEl.getAttribute("data-flip-action");
+          const book = BOOKS.find((b) => b.slug === state.activeFlipSlug);
+          if (act === "open-drive-frame" && book) activateFullBookMode(book);
+          else if (act === "open-apps-script") {
+            appsScriptUrlInputEl.value = getAppsScriptReaderUrl();
+            appsScriptDrawerEl.classList.add("open");
+          } else if (act === "pick-local-pdf") {
+            localPdfFileInputEl.value = "";
+            localPdfFileInputEl.click();
+          }
+        }
+      }, true);
 
       pickLocalPdfBtnEl.addEventListener("click", function () {
         localPdfFileInputEl.value = "";
@@ -2300,7 +3097,7 @@
             '<button type="button" class="btn btn-primary" id="modalPlayBtn">▶ Nghe tóm tắt sách này</button>' +
             '<button type="button" class="btn" id="modalFavBtn">' + (isFav ? "❤️ Đã lưu Tâm đắc" : "🤍 Đánh dấu Tâm đắc") + '</button>' +
           '</div>' +
-          '<button type="button" class="btn btn-pdf" style="grid-column:auto;" id="modalOpenBookBtn">📖 Đọc sách lật toàn văn</button>';
+          '<button type="button" class="btn btn-pdf" style="grid-column:auto;" id="modalOpenBookBtn">✨ Đọc Sách Lật 3D Toàn Văn</button>';
 
         document.getElementById("modalPlayBtn").addEventListener("click", function () { playBookBySlug(slug); });
         document.getElementById("modalFavBtn").addEventListener("click", function () {
@@ -2308,7 +3105,7 @@
           setBookStatus(slug, nextSt);
           openKnowledgeModal(slug);
         });
-        document.getElementById("modalOpenBookBtn").addEventListener("click", function () { openFlipbookModal(slug, "full"); });
+        document.getElementById("modalOpenBookBtn").addEventListener("click", function () { openFlipbookModal(slug, "3d"); });
 
         modalEl.classList.add("open");
         modalBodyEl.scrollTop = 0;
@@ -2366,7 +3163,7 @@
         const slug = actionEl.dataset.slug;
         if (action === "play-audio") playBookBySlug(slug);
         else if (action === "read-card") openKnowledgeModal(slug);
-        else if (action === "open-flipbook") openFlipbookModal(slug, "full");
+        else if (action === "open-flipbook") openFlipbookModal(slug, "3d");
       });
 
       booksGridEl.addEventListener("change", function (e) {

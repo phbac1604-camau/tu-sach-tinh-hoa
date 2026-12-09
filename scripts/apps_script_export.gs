@@ -68,10 +68,19 @@ function doGet(e) {
   }
   try {
     const file = DriveApp.getFileById(fileId);
+    const sizeBytes = file.getSize();
+    if (sizeBytes > 36 * 1024 * 1024) {
+      return ContentService
+        .createTextOutput(JSON.stringify({
+          ok: false,
+          error: 'File PDF (' + Math.round(sizeBytes / (1024 * 1024)) + 'MB) vượt quá giới hạn 36MB của Apps Script.'
+        }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
     const bytes = file.getBlob().getBytes();
     const base64 = Utilities.base64Encode(bytes);
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, name: file.getName(), base64: base64 }))
+      .createTextOutput(JSON.stringify({ ok: true, name: file.getName(), size_bytes: sizeBytes, base64: base64 }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService
