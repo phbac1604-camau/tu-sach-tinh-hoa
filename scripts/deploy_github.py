@@ -42,6 +42,7 @@ REQUIRED_IGNORE_ENTRIES = [
     "token.json",
     "backup/",
     "temp_pdfs/",
+    "models/",
     "pdfs/",
     "*.pdf",
 ]
@@ -54,8 +55,10 @@ FORBIDDEN_STAGE_PATTERNS = [
     r"^\.venv/",
     r"^backup/",
     r"^temp_pdfs/",
+    r"^models/",
     r"^pdfs/",
     r"\.pdf$",
+    r"\.onnx$",
 ]
 
 

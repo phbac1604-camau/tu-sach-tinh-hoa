@@ -7,7 +7,7 @@ if not exist "%PY_EXE%" (
     python -m venv .venv
     "%PY_EXE%" -m pip install -r requirements.txt
 )
-"%PY_EXE%" -u "scripts\run_pipeline.py"
+"%PY_EXE%" -u "scripts\run_full_ai.py"
 set "EXIT_CODE=%ERRORLEVEL%"
 if /I not "%~1"=="--nopause" pause
 exit /b %EXIT_CODE%

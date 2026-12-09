@@ -8,6 +8,7 @@ token.json
 token.pickle
 backup/
 temp_pdfs/
+models/
 pdfs/
 *.pdf
 __pycache__/

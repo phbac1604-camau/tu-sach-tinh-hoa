@@ -26,7 +26,7 @@ SCRIPTS_DIR = BASE_DIR / "scripts"
 STEPS = [
     ("1/5", "Quét đệ quy 100% danh sách sách PDF từ Google Drive", ["sync_drive_full.py"]),
     ("2/5", "Phân loại 6 chủ đề & tóm tắt AI theo lô (lưu checkpoint)", ["ai_orchestrator.py", "--batch-size", "15"]),
-    ("3/5", "Kiểm tra tệp giọng đọc MP3 ưu tiên (Edge-TTS)", ["tts_generator.py", "--limit", "0"]),
+    ("3/5", "Đồng bộ file giọng đọc MP3 duy nhất 1 giọng chuẩn cho toàn bộ kho sách", ["tts_generator.py", "--voice", "vi-VN-HoaiMyNeural", "--concurrency", "4"]),
     ("4/5", "Đóng gói Website tĩnh index.html & books_data.js (Phân trang + 3D Tự chủ)", ["build_web.py"]),
     ("5/5", "Kiểm tra bảo mật .gitignore & Xuất bản lên GitHub Pages", ["deploy_github.py"]),
 ]

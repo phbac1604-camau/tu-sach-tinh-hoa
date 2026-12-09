@@ -1,8 +1,11 @@
 /**
  * TỦ SÁCH TINH HOA - PHẠM HOÀNG
- * Google Apps Script quét đệ quy 100% file PDF trong thư mục Google Drive:
- * "Sách quý PTBT_THAY TUAN TU TE TU TAM" (bao gồm toàn bộ thư mục con, không giới hạn số lượng file)
- * và xuất ra file books_raw.json chuẩn UTF-8.
+ * Google Apps Script:
+ * 1. Quét đệ quy 100% file PDF trong thư mục Google Drive "Sách quý PTBT_THAY TUAN TU TE TU TAM"
+ *    xuất ra file books_raw.json chuẩn UTF-8.
+ * 2. (Tùy chọn nâng cao) Khi triển khai thành Web App (Deploy -> Web app -> Execute as: Me),
+ *    hàm doGet(e) cho phép trình đọc Sách Lật 3D trên index.html tải luồng PDF (Base64 chunked)
+ *    từ Google Drive để lật trang 3D PDF.js + StPageFlip trực tiếp mà không lộ hay mở link Drive!
  */
 
 const CONFIG = {
@@ -15,9 +18,7 @@ const CONFIG = {
 function exportDriveBooksToJson() {
   const folder = findTargetFolder_();
   if (!folder) {
-    throw new Error(
-      'Không tìm thấy thư mục Google Drive: "' + CONFIG.TARGET_FOLDER_NAME + '".'
-    );
+    throw new Error('Không tìm thấy thư mục Google Drive: "' + CONFIG.TARGET_FOLDER_NAME + '".');
   }
 
   Logger.log('Đang quét đệ quy 100% thư mục: %s (ID: %s)', folder.getName(), folder.getId());
@@ -49,16 +50,39 @@ function exportDriveBooksToJson() {
   Logger.log('====================================================');
   Logger.log('XUẤT DỮ LIỆU THÀNH CÔNG 100%!');
   Logger.log('Tổng số sách PDF tìm thấy: %s cuốn', books.length);
-  Logger.log('Link tải trực tiếp: https://drive.google.com/uc?export=download&id=%s', savedFile.getId());
+  Logger.log('Link tải books_raw.json: https://drive.google.com/uc?export=download&id=%s', savedFile.getId());
   Logger.log('Hãy lưu thành D:\\Projects\\TuSach_TinhHoa\\books_raw.json rồi chạy Chay_Toan_Bo_AI.bat');
   Logger.log('====================================================');
 }
 
+/**
+ * Web App Endpoint tùy chọn: cung cấp dữ liệu Base64 của file PDF theo drive_file_id
+ * cho trình đọc Sách Lật 3D (PDF.js + StPageFlip) trên index.html.
+ */
+function doGet(e) {
+  const fileId = (e && e.parameter && e.parameter.id) ? String(e.parameter.id).trim() : '';
+  if (!fileId) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: 'Missing id parameter' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  try {
+    const file = DriveApp.getFileById(fileId);
+    const bytes = file.getBlob().getBytes();
+    const base64 = Utilities.base64Encode(bytes);
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: true, name: file.getName(), base64: base64 }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: String(err) }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
 function findTargetFolder_() {
   if (CONFIG.TARGET_FOLDER_ID && CONFIG.TARGET_FOLDER_ID.trim() !== '') {
-    try {
-      return DriveApp.getFolderById(CONFIG.TARGET_FOLDER_ID.trim());
-    } catch (e) {}
+    try { return DriveApp.getFolderById(CONFIG.TARGET_FOLDER_ID.trim()); } catch (e) {}
   }
   const folders = DriveApp.getFoldersByName(CONFIG.TARGET_FOLDER_NAME);
   if (folders.hasNext()) return folders.next();
@@ -72,11 +96,9 @@ function scanFolderForPdfs_(folder, currentPath, results) {
   while (files.hasNext()) {
     const file = files.next();
     if (file.isTrashed()) continue;
-
     const name = file.getName();
     const mime = file.getMimeType();
-    const isPdf = (mime === MimeType.PDF) || /\.pdf$/i.test(name);
-    if (!isPdf) continue;
+    if (mime !== MimeType.PDF && !/\.pdf$/i.test(name)) continue;
 
     const fileId = file.getId();
     const sizeBytes = file.getSize();
@@ -90,9 +112,7 @@ function scanFolderForPdfs_(folder, currentPath, results) {
       size_bytes: sizeBytes,
       file_size_mb: sizeMb,
       modified_date: updatedDate ? updatedDate.toISOString() : new Date().toISOString(),
-      drive_view_url: 'https://drive.google.com/file/d/' + fileId + '/view',
       drive_preview_url: 'https://drive.google.com/file/d/' + fileId + '/preview',
-      drive_download_url: 'https://drive.google.com/uc?export=download&id=' + fileId,
       folder_path: currentPath
     });
   }
