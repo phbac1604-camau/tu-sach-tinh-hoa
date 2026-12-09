@@ -41,6 +41,11 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from api_key_manager import ApiKeyManager  # noqa: E402
+from chapter_tts_engine import (  # noqa: E402
+    build_chapters_plan_for_book,
+    generate_chapters_for_books,
+    refresh_book_audiobook_durations,
+)
 from pdf_deep_reader import (  # noqa: E402
     PdfExtractionResult,
     acquire_pdf_for_book,
@@ -469,6 +474,9 @@ def apply_deep_analysis_to_book(
     book["ai_generated"] = True
     book["deep_analyzed"] = True
     book["summarized_at"] = datetime.now(timezone.utc).isoformat()
+    if not book.get("chapters"):
+        book["chapters"] = build_chapters_plan_for_book(book)
+    refresh_book_audiobook_durations([book])
     return book
 
 
@@ -512,6 +520,7 @@ def orchestrate_deep_analysis(
     force: bool = False,
     limit: Optional[int] = None,
     slug_filter: Optional[str] = None,
+    with_chapters: bool = False,
 ) -> int:
     cfg = load_config()
     categories: List[str] = cfg.get("categories", DEFAULT_CATEGORIES)
@@ -591,6 +600,9 @@ def orchestrate_deep_analysis(
                     f"{len(analysis.practical_applications)} kịch bản 5 phút | Kịch bản {wcnt} từ.",
                     flush=True,
                 )
+                if with_chapters and slug:
+                    import asyncio as _asyncio
+                    _asyncio.run(generate_chapters_for_books([slug], overwrite=bool(force)))
         except Exception as exc:
             failed += 1
             print(f"  [ERROR] '{title}': {exc}", flush=True)
@@ -608,8 +620,16 @@ def main() -> None:
     parser.add_argument("--force", "--deep-rebuild", dest="force", action="store_true", help="Chạy lại toàn bộ qua Quality Gate")
     parser.add_argument("--limit", type=int, default=None, help="Giới hạn số cuốn xử lý")
     parser.add_argument("--slug", default=None, help="Chỉ xử lý 1 cuốn theo slug")
+    parser.add_argument("--with-chapters", action="store_true", help="Tự động sinh MP3 chương sách nói + trộn nhạc nền thiền 12%% sau khi phân tích")
     args = parser.parse_args()
-    raise SystemExit(orchestrate_deep_analysis(force=args.force, limit=args.limit, slug_filter=args.slug))
+    raise SystemExit(
+        orchestrate_deep_analysis(
+            force=args.force,
+            limit=args.limit,
+            slug_filter=args.slug,
+            with_chapters=args.with_chapters,
+        )
+    )
 
 
 if __name__ == "__main__":

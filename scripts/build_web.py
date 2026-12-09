@@ -30,6 +30,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 CONFIG_PATH = BASE_DIR / "config.json"
 LIBRARY_JSON_PATH = BASE_DIR / "data" / "books_library.json"
 AUDIO_DIR = BASE_DIR / "audio"
+AUDIO_CHAPTERS_DIR = BASE_DIR / "audio_chapters"
 BOOKS_DATA_JS_PATH = BASE_DIR / "books_data.js"
 INDEX_HTML_PATH = BASE_DIR / "index.html"
 
@@ -1482,6 +1483,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         currentPage: 1,
         perPage: [12, 24, 48].includes(defaultPerPage) ? defaultPerPage : 12,
         currentSlug: null,
+        currentChapterIndex: -1,
         isPlaying: false,
         usingWebSpeech: false,
         speechUtterance: null,
@@ -1688,13 +1690,20 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       function renderHeroStats() {
         const total = BOOKS.length;
         const mp3Count = BOOKS.filter((b) => b.has_audio).length;
+        const chapterBooks = BOOKS.filter((b) => b.has_chapters && Array.isArray(b.chapters) && b.chapters.length > 0);
+        const totalChapters = chapterBooks.reduce((acc, b) => acc + b.chapters.length, 0);
         const favCount = BOOKS.filter((b) => getBookStatus(b.slug) === "favorite").length;
         const listeningCount = BOOKS.filter((b) => getBookStatus(b.slug) === "listening").length;
+
+        const chapterPill = chapterBooks.length
+          ? '<div class="stat-pill">🧘 Sách nói thiền 12%: <strong>' + chapterBooks.length + ' cuốn (' + totalChapters + ' chương)</strong></div>'
+          : '';
 
         heroStatsEl.innerHTML =
           '<div class="stat-pill">📚 Kho sách PDF: <strong>' + total + ' cuốn</strong></div>' +
           '<div class="stat-pill">📖 Đọc Sách Lật Toàn Văn: <strong>' + total + '/' + total + ' sẵn sàng</strong></div>' +
           '<div class="stat-pill">🎙️ Audio MP3 (1 giọng Hoài My Neural): <strong>' + mp3Count + '/' + total + ' cuốn</strong></div>' +
+          chapterPill +
           '<div class="stat-pill">🔥 Đang nghe: <strong>' + listeningCount + '</strong></div>' +
           '<div class="stat-pill">❤️ Tâm đắc: <strong>' + favCount + '</strong></div>';
       }
@@ -1883,6 +1892,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               ? '<span class="audio-ready-tag">🎙️ MP3 Hoài My</span>'
               : '<span class="audio-ready-tag">🔊 Giọng Việt</span>';
 
+            const chapterBadge = book.has_chapters && Array.isArray(book.chapters) && book.chapters.length
+              ? '<span class="audio-ready-tag" style="cursor:pointer;" data-action="play-chapter" data-slug="' + escapeHtml(slug) + '" data-ch-idx="0" title="Phát Chương 1 với nhạc nền thiền Intro/Outro 12%">🧘 ' +
+                book.chapters.length + ' chương • ' + escapeHtml(book.total_audio_duration || "00:00:00") + '</span>'
+              : '';
+
             return (
               '<article class="book-card ' + (isCurrentPlaying ? "is-playing" : "") + '" data-slug="' + escapeHtml(slug) + '">' +
                 '<div class="book-cover-stage" data-action="open-flipbook" data-slug="' + escapeHtml(slug) + '" title="Bấm vào bìa sách để mở Sách Lật 3D">' +
@@ -1905,6 +1919,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                       '<span>•</span>' +
                       '<span>📄 ' + escapeHtml(book.size_display || "Sách PDF") + '</span>' +
                       audioBadge +
+                      chapterBadge +
                     '</div>' +
                     '<p class="core-quote">' + escapeHtml(book.core_message || card.core_message || "") + '</p>' +
                     '<div class="tags-list">' + tagsHtml + '</div>' +
@@ -2752,11 +2767,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       function playBookBySlug(slug) {
         const book = BOOKS.find((b) => b.slug === slug);
         if (!book) return;
-        if (state.currentSlug === slug) { togglePlayPause(); return; }
+        if (state.currentSlug === slug && state.currentChapterIndex === -1) { togglePlayPause(); return; }
 
         stopWebSpeech();
         audioEl.pause();
         state.currentSlug = slug;
+        state.currentChapterIndex = -1;
         if (getBookStatus(slug) === "unread") setBookStatus(slug, "listening");
 
         playerTitleEl.textContent = book.title;
@@ -2777,6 +2793,43 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           }
         } else {
           startWebSpeechFallback(book);
+        }
+      }
+
+      function playBookChapter(slug, chIndex) {
+        const book = BOOKS.find((b) => b.slug === slug);
+        if (!book || !Array.isArray(book.chapters) || !book.chapters[chIndex]) return;
+        if (state.currentSlug === slug && state.currentChapterIndex === chIndex) { togglePlayPause(); return; }
+
+        const ch = book.chapters[chIndex];
+        stopWebSpeech();
+        audioEl.pause();
+        state.currentSlug = slug;
+        state.currentChapterIndex = chIndex;
+        if (getBookStatus(slug) === "unread") setBookStatus(slug, "listening");
+
+        playerTitleEl.textContent = book.title + " — " + (ch.title || ("Chương " + (chIndex + 1)));
+        playerSubEl.textContent =
+          (ch.bgm_mixed ? "🧘 Nhạc nền thiền 12% Intro/Outro" : "🎧 Sách nói theo chương") +
+          " • Thời lượng: " + (ch.duration || "00:00");
+        currentTimeLabelEl.textContent = "00:00";
+        durationLabelEl.textContent = ch.duration || "00:00";
+        seekSliderEl.value = 0;
+
+        const relMp3 = "./" + String(ch.audio_file || "").replace(/^\\.?\\//, "");
+        audioEl.src = relMp3;
+        audioEl.playbackRate = state.playbackRate;
+        const playPromise = audioEl.play();
+        state.isPlaying = true;
+        updatePlayerUI();
+        if (modalEl.classList.contains("open")) {
+          openKnowledgeModal(slug);
+        }
+        if (playPromise !== undefined) {
+          playPromise.catch(function () {
+            state.isPlaying = false;
+            updatePlayerUI();
+          });
         }
       }
 
@@ -2896,7 +2949,25 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             '</ul></div>'
           : '';
 
+        const chaptersArr = Array.isArray(book.chapters) ? book.chapters : [];
+        const chaptersHtml = chaptersArr.length
+          ? '<div class="kc-section"><h3>🎧 Sách Nói Theo Chương (Nhạc nền thiền Intro/Outro 12% • Tổng ' +
+            escapeHtml(book.total_audio_duration || "00:00:00") + ')</h3><div style="display:flex;flex-direction:column;gap:8px;">' +
+            chaptersArr.map((ch, idx) => {
+              const isPlayingThis = state.currentSlug === slug && state.currentChapterIndex === idx && state.isPlaying;
+              return '<button type="button" class="btn ' + (isPlayingThis ? "btn-primary" : "") + '" data-action="modal-play-chapter" data-ch-idx="' + idx + '" style="justify-content:space-between;width:100%;text-align:left;padding:10px 12px;">' +
+                '<span>' + (isPlayingThis ? "⏸ " : "▶ ") + escapeHtml(ch.title || ("Chương " + (idx + 1))) + '</span>' +
+                '<span style="font-size:0.82rem;opacity:0.88;">' +
+                  (ch.bgm_mixed ? ("🧘 " + escapeHtml(ch.bgm_file || "12% BGM") + " • ") : "") +
+                  escapeHtml(ch.duration || "00:00") +
+                '</span>' +
+              '</button>';
+            }).join("") +
+            '</div></div>'
+          : '';
+
         modalBodyEl.innerHTML =
+          chaptersHtml +
           hookHtml +
           '<div class="kc-section"><h3>💎 Thông điệp cốt lõi</h3><p class="kc-core">' + escapeHtml(book.core_message || card.core_message || "") + '</p></div>' +
           '<div class="kc-section"><h3>⚡ Tóm tắt nhanh 3 dòng</h3><ul class="kc-list">' + summaryArr.map((l) => "<li>" + escapeHtml(l) + "</li>").join("") + '</ul></div>' +
@@ -2913,6 +2984,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           '</div>' +
           '<button type="button" class="btn btn-pdf" style="grid-column:auto;" id="modalOpenBookBtn">✨ Đọc Sách Lật 3D Toàn Văn</button>';
 
+        modalBodyEl.querySelectorAll('[data-action="modal-play-chapter"]').forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const idx = parseInt(btn.dataset.chIdx, 10);
+            if (!isNaN(idx)) playBookChapter(slug, idx);
+          });
+        });
         document.getElementById("modalPlayBtn").addEventListener("click", function () { playBookBySlug(slug); });
         document.getElementById("modalFavBtn").addEventListener("click", function () {
           const nextSt = getBookStatus(slug) === "favorite" ? "listening" : "favorite";
@@ -2976,6 +3053,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         const action = actionEl.dataset.action;
         const slug = actionEl.dataset.slug;
         if (action === "play-audio") playBookBySlug(slug);
+        else if (action === "play-chapter") playBookChapter(slug, parseInt(actionEl.dataset.chIdx || "0", 10));
         else if (action === "read-card") openKnowledgeModal(slug);
         else if (action === "open-flipbook") openFlipbookModal(slug, "3d");
       });
@@ -3027,6 +3105,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       audioEl.addEventListener("play", function () { state.isPlaying = true; updatePlayerUI(); });
       audioEl.addEventListener("ended", function () {
         state.isPlaying = false;
+        if (state.currentSlug && state.currentChapterIndex >= 0) {
+          const curBook = BOOKS.find((b) => b.slug === state.currentSlug);
+          if (curBook && Array.isArray(curBook.chapters) && state.currentChapterIndex + 1 < curBook.chapters.length) {
+            playBookChapter(state.currentSlug, state.currentChapterIndex + 1);
+            return;
+          }
+        }
+        state.currentChapterIndex = -1;
         updatePlayerUI();
         if (state.autoNext) playAdjacentTrack(1);
       });
@@ -3103,6 +3189,28 @@ def build_web() -> None:
         cover_file = covers_dir / f"{slug}.jpg"
         has_cover_img = cover_file.exists() and cover_file.stat().st_size > 512
 
+        web_chapters: List[Dict[str, Any]] = []
+        raw_chapters = book.get("chapters") or []
+        if isinstance(raw_chapters, list):
+            for ch in raw_chapters:
+                if not isinstance(ch, dict):
+                    continue
+                fname = (ch.get("file_name") or "").strip()
+                if not fname:
+                    continue
+                ch_mp3 = AUDIO_CHAPTERS_DIR / slug / fname
+                if ch_mp3.exists() and ch_mp3.stat().st_size > 1024:
+                    web_chapters.append({
+                        "chapter_number": ch.get("chapter_number", len(web_chapters) + 1),
+                        "title": ch.get("title", f"Chương {len(web_chapters) + 1}"),
+                        "file_name": fname,
+                        "audio_file": f"audio_chapters/{slug}/{fname}",
+                        "duration": ch.get("duration", "00:00"),
+                        "duration_sec": ch.get("duration_sec", 0.0),
+                        "bgm_mixed": bool(ch.get("bgm_mixed", False)),
+                        "bgm_file": ch.get("bgm_file", ""),
+                    })
+
         clean_item: Dict[str, Any] = {
             "order": book.get("order", 0),
             "book_id": book.get("book_id", ""),
@@ -3132,6 +3240,12 @@ def build_web() -> None:
             "audio_file": f"audio/{slug}.mp3",
             "has_audio": has_valid_mp3,
             "audio_voice": book.get("audio_voice", "vi-VN-HoaiMyNeural"),
+            "chapters": web_chapters,
+            "has_chapters": len(web_chapters) > 0,
+            "chapter_count": len(web_chapters),
+            "total_audio_duration_sec": book.get("total_audio_duration_sec", 0.0),
+            "total_audio_duration": book.get("total_audio_duration", "00:00:00"),
+            "bgm_mixed": all(c.get("bgm_mixed") for c in web_chapters) if web_chapters else False,
             "has_local_pdf": has_local_pdf,
             "local_pdf": f"pdfs/{slug}.pdf" if has_local_pdf else "",
             "cover_image": f"covers/{slug}.jpg" if has_cover_img else "",

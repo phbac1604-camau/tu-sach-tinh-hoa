@@ -146,7 +146,57 @@
       },
       "ai_generated": true,
       "audio_voice": "vi-VN-HoaiMyNeural",
-      "audio_size_kb": 295.6
+      "audio_size_kb": 295.6,
+      "chapters": [
+        {
+          "chapter_number": 1,
+          "title": "Chương 1: Mở đầu & Thông điệp cốt lõi",
+          "file_name": "chuong_01.mp3",
+          "audio_file": "audio_chapters/10-hanh-phuc-hon/chuong_01.mp3",
+          "script": "Chương 1: Mở đầu và Thông điệp cốt lõi của cuốn sách 10% Hạnh Phúc Hơn, tác giả Dan Harris. Thông điệp trọng tâm: Thiền chánh niệm thực tế giúp giảm bớt tiếng ồn lo âu trong tâm trí mà không cần rời xa cuộc sống hiện đại. Thiền chánh niệm thực tế giúp giảm bớt tiếng ồn lo âu trong tâm trí mà không cần rời xa cuộc sống hiện đại. Tác phẩm '10% Hạnh Phúc Hơn' của Dan Harris mang đến hệ thống tư duy và bài học thực hành sâu sắc thuộc nhóm Tâm hồn & Lẽ sống. Bạn có thể đọc ngay Ấn bản Sách Lật 3D hoặc chuyển sang Chế độ xem Drive chuẩn để xem toàn văn file PDF gốc.",
+          "duration_sec": 40.88,
+          "duration": "00:41",
+          "bgm_mixed": true,
+          "bgm_file": "bgm_thien_432hz.wav",
+          "bgm_volume": 0.12,
+          "voice": "vi-VN-HoaiMyNeural",
+          "size_kb": 479.4
+        },
+        {
+          "chapter_number": 2,
+          "title": "Chương 2: Các trụ cột kiến thức cốt lõi",
+          "file_name": "chuong_02.mp3",
+          "audio_file": "audio_chapters/10-hanh-phuc-hon/chuong_02.mp3",
+          "script": "Chương 2: Phân tích các trụ cột tư tưởng trong 10% Hạnh Phúc Hơn. Luận điểm thứ 1: Tư tưởng trung tâm: Thiền chánh niệm thực tế giúp giảm bớt tiếng ồn lo âu trong tâm trí mà không cần rời xa cuộc sống hiện đại. Luận điểm thứ 2: Góc nhìn chuyên sâu thuộc lĩnh vực Tâm hồn & Lẽ sống được Dan Harris đúc kết qua trải nghiệm thực tế. Luận điểm thứ 3: Nhận diện những thói quen và lối mòn cũ đang kìm hãm bước tiến của bản thân hoặc đội ngũ. Luận điểm thứ 4: Thiết lập nguyên tắc hành động rõ ràng, nhất quán và đo lường được kết quả từng tuần. Luận điểm thứ 5: Kết hợp giữa tư duy hệ thống và thực hành kỷ luật để chuyển hóa tri thức thành giá trị thật.",
+          "duration_sec": 45.69,
+          "duration": "00:46",
+          "bgm_mixed": true,
+          "bgm_file": "bgm_thien_528hz.wav",
+          "bgm_volume": 0.12,
+          "voice": "vi-VN-HoaiMyNeural",
+          "size_kb": 535.8
+        },
+        {
+          "chapter_number": 3,
+          "title": "Chương 3: Ứng dụng thực chiến & Tổng kết",
+          "file_name": "chuong_03.mp3",
+          "audio_file": "audio_chapters/10-hanh-phuc-hon/chuong_03.mp3",
+          "script": "Chương 3: Thực hành ứng dụng 10% Hạnh Phúc Hơn vào công việc và đời sống. Bước thực hành thứ 1: Mở Sách Lật 3D hoặc Chế độ xem Drive chuẩn để đọc lướt mục lục và chọn 1 chương tâm đắc nhất trong '10% Hạnh Phúc Hơn'. Bước thực hành thứ 2: Ghi chú lại 1 nguyên lý cốt lõi nhất từ cuốn sách và thử áp dụng ngay vào công việc hoặc giao tiếp hôm nay. Bước thực hành thứ 3: Đánh dấu trạng thái 'Đang nghe' hoặc '❤️ Tâm đắc' để quay lại ôn tập định kỳ trên Tủ Sách Tinh Hoa.",
+          "duration_sec": 35.63,
+          "duration": "00:36",
+          "bgm_mixed": true,
+          "bgm_file": "bgm_thien_432hz.wav",
+          "bgm_volume": 0.12,
+          "voice": "vi-VN-HoaiMyNeural",
+          "voice_duration_sec": 28.584,
+          "size_kb": 417.9
+        }
+      ],
+      "has_chapters": true,
+      "chapter_count": 3,
+      "total_audio_duration_sec": 122.2,
+      "total_audio_duration": "00:02:02",
+      "bgm_mixed": true
     },
     {
       "book_id": "1o3130gCZs3E2eqvUK8z6iCmC6QY3uHkO",
@@ -13503,7 +13553,44 @@
         "Thực hành phương pháp 'Khám nghiệm trước thất bại' (Pre-mortem): Giả định dự án đã thất bại sau 1 năm và liệt kê mọi nguyên nhân có thể xảy ra trước khi bắt đầu.",
         "Đánh giá quyết định quan trọng bằng bảng tiêu chí khách quan thay vì chỉ dựa vào cảm giác quen thuộc hay ấn tượng ban đầu."
       ],
-      "audio_script": "Chào mừng bạn đến với Tủ Sách Tinh Hoa Phạm Hoàng. Hôm nay, chúng ta cùng khám phá kiệt tác Tư duy nhanh và chậm của nhà tâm lý học đoạt giải Nobel Kinh tế Daniel Kahneman. Bạn đã bao giờ tự hỏi vì sao những người thông minh nhất vẫn mắc phải những sai lầm ngớ ngẩn trong đầu tư, mua sắm hay đánh giá con người hay chưa? Câu trả lời nằm ở cấu trúc kỳ diệu nhưng cũng đầy cạm bẫy của bộ não chúng ta. Daniel Kahneman chỉ ra rằng tâm trí con người được điều khiển bởi hai nhân vật. Nhân vật thứ nhất là Hệ thống một, tư duy nhanh. Nó hoạt động hoàn toàn tự động, không tốn sức lực, dựa trên bản năng, cảm xúc và kinh nghiệm quen thuộc. Nhờ Hệ thống một, bạn nhận ra ngay nét giận dữ trên gương mặt người đối diện hay phanh xe kịp thời khi có chướng ngại vật. Nhân vật thứ hai là Hệ thống hai, tư duy chậm. Đây là phần tâm trí có ý thức, chuyên phân tích logic, tính toán phức tạp và kiểm soát hành vi. Tuy nhiên, Hệ thống hai lại tiêu tốn rất nhiều năng lượng và vốn dĩ lười biếng. Trong phần lớn thời gian, Hệ thống hai chỉ đóng vai người gật đầu phê duyệt những phán đoán vội vã do Hệ thống một đệ trình. Chính sự lười biếng này mở đường cho hàng loạt thiên kiến nhận thức thao túng cuộc sống của chúng ta. Đầu tiên là hiệu ứng mỏ neo. Khi đàm phán giá cả, con số đầu tiên được đưa ra sẽ neo chặt tâm trí bạn, làm lệch mọi ước tính tiếp theo. Thứ hai là quy luật những gì bạn thấy là tất cả những gì tồn tại. Hệ thống một rất giỏi thêu dệt một câu chuyện hợp lý từ vài mảnh ghép ít ỏi, khiến ta vô cùng tự tin dù đang thiếu dữ kiện trầm trọng. Thứ ba là ác cảm mất mát. Nỗi đau bị mất một triệu đồng lớn gấp đôi niềm vui kiếm được một triệu đồng. Vì sợ mất mát, nhiều người ôm khư khư khoản đầu tư thua lỗ hoặc một dự án sai lầm chỉ vì tiếc công sức đã bỏ ra. Cuối cùng, Kahneman phân biệt giữa bản ngã trải nghiệm và bản ngã ký ức. Ký ức của chúng ta không đo đếm tổng thời gian hạnh phúc, mà chỉ chấm điểm dựa trên khoảnh khắc đỉnh cao và đoạn kết của trải nghiệm đó. Làm sao để ứng dụng cuốn sách này ngay hôm nay? Bạn không thể tắt bỏ Hệ thống một, nhưng bạn có thể nhận diện những khoảnh khắc nguy hiểm để đánh thức Hệ thống hai. Trước mỗi quyết định lớn, hãy chậm lại, viết các tiêu chí đánh giá ra giấy để thoát khỏi cảm tính. Hãy tập thói quen khám nghiệm trước thất bại bằng cách tự hỏi: nếu kế hoạch này đổ vỡ sau sáu tháng nữa, nguyên nhân thực sự sẽ là gì? Khi biết nghi ngờ trực giác đúng lúc và rèn luyện kỷ luật tư duy phản biện, bạn sẽ nắm lại quyền làm chủ vận mệnh trí tuệ của chính mình. Cảm ơn bạn đã lắng nghe tại Tủ Sách Tinh Hoa Phạm Hoàng."
+      "audio_script": "Chào mừng bạn đến với Tủ Sách Tinh Hoa Phạm Hoàng. Hôm nay, chúng ta cùng khám phá kiệt tác Tư duy nhanh và chậm của nhà tâm lý học đoạt giải Nobel Kinh tế Daniel Kahneman. Bạn đã bao giờ tự hỏi vì sao những người thông minh nhất vẫn mắc phải những sai lầm ngớ ngẩn trong đầu tư, mua sắm hay đánh giá con người hay chưa? Câu trả lời nằm ở cấu trúc kỳ diệu nhưng cũng đầy cạm bẫy của bộ não chúng ta. Daniel Kahneman chỉ ra rằng tâm trí con người được điều khiển bởi hai nhân vật. Nhân vật thứ nhất là Hệ thống một, tư duy nhanh. Nó hoạt động hoàn toàn tự động, không tốn sức lực, dựa trên bản năng, cảm xúc và kinh nghiệm quen thuộc. Nhờ Hệ thống một, bạn nhận ra ngay nét giận dữ trên gương mặt người đối diện hay phanh xe kịp thời khi có chướng ngại vật. Nhân vật thứ hai là Hệ thống hai, tư duy chậm. Đây là phần tâm trí có ý thức, chuyên phân tích logic, tính toán phức tạp và kiểm soát hành vi. Tuy nhiên, Hệ thống hai lại tiêu tốn rất nhiều năng lượng và vốn dĩ lười biếng. Trong phần lớn thời gian, Hệ thống hai chỉ đóng vai người gật đầu phê duyệt những phán đoán vội vã do Hệ thống một đệ trình. Chính sự lười biếng này mở đường cho hàng loạt thiên kiến nhận thức thao túng cuộc sống của chúng ta. Đầu tiên là hiệu ứng mỏ neo. Khi đàm phán giá cả, con số đầu tiên được đưa ra sẽ neo chặt tâm trí bạn, làm lệch mọi ước tính tiếp theo. Thứ hai là quy luật những gì bạn thấy là tất cả những gì tồn tại. Hệ thống một rất giỏi thêu dệt một câu chuyện hợp lý từ vài mảnh ghép ít ỏi, khiến ta vô cùng tự tin dù đang thiếu dữ kiện trầm trọng. Thứ ba là ác cảm mất mát. Nỗi đau bị mất một triệu đồng lớn gấp đôi niềm vui kiếm được một triệu đồng. Vì sợ mất mát, nhiều người ôm khư khư khoản đầu tư thua lỗ hoặc một dự án sai lầm chỉ vì tiếc công sức đã bỏ ra. Cuối cùng, Kahneman phân biệt giữa bản ngã trải nghiệm và bản ngã ký ức. Ký ức của chúng ta không đo đếm tổng thời gian hạnh phúc, mà chỉ chấm điểm dựa trên khoảnh khắc đỉnh cao và đoạn kết của trải nghiệm đó. Làm sao để ứng dụng cuốn sách này ngay hôm nay? Bạn không thể tắt bỏ Hệ thống một, nhưng bạn có thể nhận diện những khoảnh khắc nguy hiểm để đánh thức Hệ thống hai. Trước mỗi quyết định lớn, hãy chậm lại, viết các tiêu chí đánh giá ra giấy để thoát khỏi cảm tính. Hãy tập thói quen khám nghiệm trước thất bại bằng cách tự hỏi: nếu kế hoạch này đổ vỡ sau sáu tháng nữa, nguyên nhân thực sự sẽ là gì? Khi biết nghi ngờ trực giác đúng lúc và rèn luyện kỷ luật tư duy phản biện, bạn sẽ nắm lại quyền làm chủ vận mệnh trí tuệ của chính mình. Cảm ơn bạn đã lắng nghe tại Tủ Sách Tinh Hoa Phạm Hoàng.",
+      "chapters": [
+        {
+          "chapter_number": 1,
+          "title": "Chương 1: Mở đầu & Thông điệp cốt lõi",
+          "file_name": "chuong_01.mp3",
+          "audio_file": "audio_chapters/tu-duy-nhanh-va-cham/chuong_01.mp3",
+          "script": "Chương 1: Mở đầu và Thông điệp cốt lõi của cuốn sách Tư duy nhanh và chậm, tác giả Daniel Kahneman. Thông điệp trọng tâm: Con người không lý trí như ta tưởng: làm chủ ranh giới giữa trực giác phản xạ (Hệ thống 1) và tư duy phân tích chậm rãi (Hệ thống 2) chính là chìa khóa để đưa ra những quyết định sáng suốt trong đời. Tâm trí chúng ta vận hành qua hai cơ chế: Hệ thống 1 nhanh, tự động, cảm tính và Hệ thống 2 chậm, tốn năng lượng nhưng logic, chặt chẽ. Phần lớn sai lầm trong đầu tư, kinh doanh và đời sống xuất phát từ việc Hệ thống 2 lười biếng buông xuôi theo các ảo giác và thiên kiến của Hệ thống 1. Hiểu rõ các bẫy nhận thức như hiệu ứng mỏ neo, ác cảm mất mát và ngụy biện chi phí chìm giúp bạn thiết kế quy trình ra quyết định chuẩn xác hơn.",
+          "duration_sec": 51.2,
+          "duration": "00:51",
+          "bgm_mixed": true,
+          "bgm_file": "bgm_thien_432hz.wav",
+          "bgm_volume": 0.12,
+          "voice": "vi-VN-HoaiMyNeural",
+          "voice_duration_sec": 44.16,
+          "size_kb": 600.3
+        },
+        {
+          "chapter_number": 2,
+          "title": "Chương 2: Các trụ cột kiến thức cốt lõi",
+          "file_name": "chuong_02.mp3",
+          "audio_file": "audio_chapters/tu-duy-nhanh-va-cham/chuong_02.mp3",
+          "script": "Chương 2: Phân tích các trụ cột tư tưởng trong Tư duy nhanh và chậm. Luận điểm thứ 1: Hai hệ thống tư duy: Hệ thống 1 hoạt động tức thì bằng liên tưởng và trực giác; Hệ thống 2 đảm nhiệm tính toán, suy luận sâu và kiểm soát bản thân. Luận điểm thứ 2: Ảo tưởng 'Những gì bạn thấy là tất cả những gì tồn tại' (WYSIATI): Não bộ vội vàng kết luận dựa trên thông tin bề nổi sẵn có mà bỏ quên dữ kiện bị khuất lấp. Luận điểm thứ 3: Hiệu ứng Mỏ neo (Anchoring): Con số hoặc ấn tượng đầu tiên xuất hiện sẽ neo chặt phán đoán giá trị về sau, ngay cả khi con số đó hoàn toàn ngẫu nhiên. Luận điểm thứ 4: Ác cảm mất mát (Loss Aversion): Nỗi đau mất đi một trăm đồng mạnh gấp khoảng hai lần niềm vui nhận được một trăm đồng, khiến con người vừa sợ rủi ro đúng lúc vừa liều lĩnh sai chỗ. Luận điểm thứ 5: Ảo tưởng tự tin quá mức: Các chuyên gia thường đánh giá quá cao khả năng dự báo của mình trong môi trường biến động ngẫu nhiên so với các thuật toán đơn giản. Luận điểm thứ 6: Hai bản ngã Trải nghiệm và Ký ức: Chúng ta không ra quyết định dựa trên toàn bộ trải nghiệm thực tế, mà dựa trên câu chuyện đọng lại ở đỉnh điểm và khoảnh khắc kết thúc.",
+          "duration_sec": 72.1,
+          "duration": "01:12",
+          "bgm_mixed": true,
+          "bgm_file": "bgm_thien_528hz.wav",
+          "bgm_volume": 0.12,
+          "voice": "vi-VN-HoaiMyNeural",
+          "voice_duration_sec": 65.064,
+          "size_kb": 845.2
+        }
+      ],
+      "has_chapters": true,
+      "chapter_count": 2,
+      "total_audio_duration_sec": 123.3,
+      "total_audio_duration": "00:02:03",
+      "bgm_mixed": true
     },
     {
       "book_id": "1Y7seK3WcOJLZ8WO7w8Htkl52ko57h69k",
