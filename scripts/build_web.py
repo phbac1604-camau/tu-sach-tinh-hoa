@@ -1426,7 +1426,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <!-- Nạp dữ liệu & thư viện cục bộ chuẩn UTF-8 Zero-CORS; tự động fallback CDN nếu thiếu file cục bộ -->
   <script src="./vendor/page-flip.browser.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js';document.head.appendChild(s);"></script>
   <script src="./vendor/pdf.min.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';document.head.appendChild(s);"></script>
-  <script src="./books_data.js"></script>
+  <script src="./books_data.js?v=__BUILD_TS__"></script>
   <script>
     (function () {
       "use strict";
@@ -3272,7 +3272,8 @@ def build_web() -> None:
     )
 
     BOOKS_DATA_JS_PATH.write_text(js_content, encoding="utf-8")
-    INDEX_HTML_PATH.write_text(HTML_TEMPLATE, encoding="utf-8")
+    build_ts = str(int(datetime.now(timezone.utc).timestamp()))
+    INDEX_HTML_PATH.write_text(HTML_TEMPLATE.replace("__BUILD_TS__", build_ts), encoding="utf-8")
 
     mp3_ready = sum(1 for b in web_books if b["has_audio"])
     print(f"[OK] Đã xuất dữ liệu JS: {BOOKS_DATA_JS_PATH} ({len(web_books)} cuốn | {mp3_ready} MP3 sẵn sàng)")
