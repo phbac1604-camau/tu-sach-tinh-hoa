@@ -2846,11 +2846,39 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         const pillarsArr = book.key_points || card.key_pillars || [];
         const actionsArr = book.action_steps || card.immediate_actions || [];
         const scriptTxt = book.audio_script || card.audio_script || "";
+        const bp = book.book_blueprint || card.book_blueprint || {};
+        const paradoxTxt = bp.core_paradox_or_problem || "";
+        const conceptsArr = Array.isArray(bp.unique_concepts_models) ? bp.unique_concepts_models : [];
+        const casesArr = Array.isArray(bp.case_studies_experiments) ? bp.case_studies_experiments : [];
+        const quotesArr = Array.isArray(bp.memorable_quotes) ? bp.memorable_quotes : [];
+
+        const paradoxHtml = paradoxTxt
+          ? '<div class="kc-section"><h3>🧭 Vấn đề / Nghịch lý mở đầu</h3><p>' + escapeHtml(paradoxTxt) + '</p></div>'
+          : '';
+        const conceptsHtml = conceptsArr.length
+          ? '<div class="kc-section"><h3>🧠 Khái niệm &amp; Mô hình cốt lõi</h3><ul class="kc-list">' +
+            conceptsArr.map((c) => "<li><strong>" + escapeHtml(c.name || "") + ":</strong> " + escapeHtml(c.explanation || "") + "</li>").join("") +
+            '</ul></div>'
+          : '';
+        const casesHtml = casesArr.length
+          ? '<div class="kc-section"><h3>🔬 Câu chuyện &amp; Thí nghiệm tiêu biểu trong sách</h3><ul class="kc-list">' +
+            casesArr.map((cs) => "<li><strong>" + escapeHtml(cs.title || "") + ":</strong> " + escapeHtml(cs.detail_and_lesson || "") + "</li>").join("") +
+            '</ul></div>'
+          : '';
+        const quotesHtml = quotesArr.length
+          ? '<div class="kc-section"><h3>💬 Trích dẫn đắt giá</h3><ul class="kc-list">' +
+            quotesArr.map((q) => "<li><em>“" + escapeHtml(q) + "”</em></li>").join("") +
+            '</ul></div>'
+          : '';
 
         modalBodyEl.innerHTML =
           '<div class="kc-section"><h3>💎 Thông điệp cốt lõi</h3><p class="kc-core">' + escapeHtml(book.core_message || card.core_message || "") + '</p></div>' +
+          paradoxHtml +
           '<div class="kc-section"><h3>⚡ Tóm tắt nhanh 3 dòng</h3><ul class="kc-list">' + summaryArr.map((l) => "<li>" + escapeHtml(l) + "</li>").join("") + '</ul></div>' +
+          conceptsHtml +
           '<div class="kc-section"><h3>🏛️ Luận điểm xương sống</h3><ol class="kc-list">' + pillarsArr.map((p) => "<li>" + escapeHtml(p) + "</li>").join("") + '</ol></div>' +
+          casesHtml +
+          quotesHtml +
           '<div class="kc-section"><h3>🚀 3 Hành động áp dụng ngay</h3><ol class="kc-list">' + actionsArr.map((a) => "<li>" + escapeHtml(a) + "</li>").join("") + '</ol></div>' +
           '<div class="kc-section"><h3>🎙️ Kịch bản đọc Audio</h3><p class="kc-script">' + escapeHtml(scriptTxt) + '</p></div>';
 
@@ -3073,6 +3101,7 @@ def build_web() -> None:
             "action_steps": book.get("action_steps", []),
             "audio_script": book.get("audio_script", ""),
             "knowledge_card": book.get("knowledge_card", {}),
+            "book_blueprint": book.get("book_blueprint") or (book.get("knowledge_card") or {}).get("book_blueprint") or {},
             "audio_file": f"audio/{slug}.mp3",
             "has_audio": has_valid_mp3,
             "audio_voice": book.get("audio_voice", "vi-VN-HoaiMyNeural"),

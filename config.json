@@ -16,5 +16,7 @@
   ],
   "github_repo_url": "https://github.com/phbac1604-camau/tu-sach-tinh-hoa",
   "github_pages_url": "https://phbac1604-camau.github.io/tu-sach-tinh-hoa/",
-  "default_tts_voice": "vi-VN-HoaiMyNeural"
+  "default_tts_voice": "vi-VN-HoaiMyNeural",
+  "summary_mode": "expert_deep_analysis_v2",
+  "audio_script_words": "900-1200"
 }

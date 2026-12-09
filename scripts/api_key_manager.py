@@ -102,13 +102,13 @@ class ApiKeyManager:
         try:
             from google import genai
             client = genai.Client(api_key=key)
-            resp = client.interactions.create(
-                model=os.getenv("GEMINI_MODEL") or "gemini-3.8-flash",
-                input="Trả lời đúng 1 từ: OK",
-                store=False,
+            model = os.getenv("GEMINI_MODEL") or "gemini-2.5-flash"
+            resp = client.models.generate_content(
+                model=model,
+                contents="Trả lời đúng 1 từ: OK",
             )
-            ok = bool((resp.output_text or "").strip())
-            print(f"[KEY_MANAGER] Khóa {self.mask_key(key)} hoạt động bình thường.")
+            ok = bool((resp.text or "").strip())
+            print(f"[KEY_MANAGER] Khóa {self.mask_key(key)} hoạt động bình thường với {model}.")
             return ok
         except Exception as exc:
             print(f"[KEY_MANAGER] Kiểm tra khóa {self.mask_key(key)} gặp lỗi: {exc}")

@@ -43,6 +43,7 @@ pyasn1_modules==0.4.2
 pycparser==3.12
 pydantic==2.14.4
 pydantic_core==2.50.5
+pymupdf>=1.24.0
 pyparsing==3.3.3
 python-dotenv==1.2.4
 requests==2.34.2

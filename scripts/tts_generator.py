@@ -369,7 +369,7 @@ def main() -> None:
     parser.add_argument("--slug", default=None, help="Chỉ tạo cho 1 cuốn theo slug")
     parser.add_argument("--limit", type=int, default=None, help="Giới hạn số file tạo mới")
     parser.add_argument("--concurrency", "-c", type=int, default=6, help="Số luồng song song")
-    parser.add_argument("--force", action="store_true", help="Tạo lại toàn bộ")
+    parser.add_argument("--force", "--force-rebuild", dest="force", action="store_true", help="Tạo lại toàn bộ (ghi đè file MP3 cũ)")
     args = parser.parse_args()
 
     generate_all_audio(

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Module 2: Bộ điều phối AI xử lý phân loại 6 chủ đề & tóm tắt theo lô (Batch Orchestrator).
-- Sử dụng ApiKeyManager (scripts/api_key_manager.py) tự kiểm tra và xoay vòng GEMINI_API_KEY dự phòng.
-- Chia danh sách hàng trăm cuốn sách từ data/books_raw.json thành từng lô (mặc định 12 cuốn/lô).
-- Lưu checkpoint liên tục vào data/books_library.json ngay sau mỗi lô: chạy lại chỉ xử lý sách mới.
-- Hỗ trợ sinh MP3 tiếng Việt bằng edge-tts cho các cuốn ưu tiên (mặc định 5 cuốn đầu), các cuốn còn lại
-  dùng Web Speech API tiếng Việt trực tiếp trên trình duyệt để tối ưu dung lượng GitHub.
+Module 2 (Nâng cấp Phân Tích Chuyên Sâu 2 Tầng - 2-Pass Deep Reader Orchestrator):
+- Tích hợp pdf_deep_reader.py (PyMuPDF + Google Drive / temp_pdfs + tự xóa tạm)
+  và Gemini File API (upload trực tiếp PDF scan < 500 ký tự).
+- Tầng 1: Bóc tách Hồ sơ Tinh hoa Độc bản (BookBlueprint: Nghịch lý mở đầu, cấu trúc chương,
+  3-5 Khái niệm/Mô hình đặc trưng, 2-3 Thí nghiệm/Câu chuyện thực tế, 2-3 Trích dẫn nguyên văn).
+- Tầng 2: Biên tập Kịch bản Âm thanh Chuyên gia (900-1.200 từ, ~6-8 phút), CẤM sáo rỗng chung chung,
+  điều chỉnh giọng điệu theo nhóm chủ đề và tối ưu dấu câu ngắt nghỉ cho Neural TTS.
+- Lưu checkpoint liên tục vào data/books_library.json sau TỪNG cuốn; không ghi đè dữ liệu tốt bằng bản sáo rỗng nếu API lỗi.
 """
 
 from __future__ import annotations
@@ -14,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import time
 import unicodedata
@@ -33,6 +36,11 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from api_key_manager import ApiKeyManager  # noqa: E402
+from pdf_deep_reader import (  # noqa: E402
+    PdfExtractionResult,
+    acquire_pdf_for_book,
+    extract_structured_pdf,
+)
 
 BASE_DIR = SCRIPT_DIR.parent
 CONFIG_PATH = BASE_DIR / "config.json"
@@ -50,27 +58,50 @@ DEFAULT_CATEGORIES = [
     "Kỹ năng & Giao tiếp",
 ]
 
+BANNED_CLICHES = [
+    "chào mừng bạn đến với",
+    "cuốn sách này rất hay và ý nghĩa",
+    "hy vọng qua cuốn sách này bạn sẽ",
+]
 
-class BookBatchItem(BaseModel):
-    book_id: str = Field(description="Giữ nguyên chính xác book_id đầu vào của cuốn sách.")
+
+class ConceptModel(BaseModel):
+    name: str = Field(description="Tên khái niệm, mô hình hoặc công thức đặc trưng kèm thuật ngữ gốc.")
+    explanation: str = Field(description="Giải thích súc tích, dễ hiểu và vai trò trong cuốn sách.")
+
+
+class CaseStudyItem(BaseModel):
+    title: str = Field(description="Tên thí nghiệm, câu chuyện hoặc tình huống điển hình.")
+    detail_and_lesson: str = Field(description="Nêu rõ nhân vật, bối cảnh cụ thể và bài học rút ra.")
+
+
+class BookBlueprint(BaseModel):
     title_vi: str = Field(description="Tên sách chuẩn tiếng Việt có dấu đầy đủ, sạch đẹp.")
-    author_verified: str = Field(description="Tên tác giả chuẩn xác của cuốn sách.")
+    author_verified: str = Field(description="Tên tác giả chính xác của cuốn sách.")
     category: str = Field(description="Chọn chính xác 1 trong 6 nhóm chủ đề quy định.")
-    tags: List[str] = Field(description="3 đến 4 từ khóa chủ đề ngắn gọn.")
-    core_message: str = Field(description="Thông điệp cốt lõi đắt giá gói gọn trong đúng 1 câu.")
-    three_line_summary: List[str] = Field(description="Mảng gồm đúng 3 câu tóm tắt ngắn gọn.")
-    key_points: List[str] = Field(description="5 luận điểm xương sống quan trọng nhất của cuốn sách.")
-    action_steps: List[str] = Field(description="Đúng 3 hành động cụ thể áp dụng ngay.")
+    tags: List[str] = Field(description="3 đến 5 từ khóa chuyên đề riêng của cuốn sách.")
+    core_paradox_or_problem: str = Field(description="Vấn đề cốt lõi hoặc nghịch lý gai góc mà tác giả đặt ra ngay đầu sách.")
+    chapter_structure: List[str] = Field(description="Cấu trúc xương sống theo từng phần hoặc từng chương thực tế của sách.")
+    unique_concepts_models: List[ConceptModel] = Field(
+        description="3 đến 5 Khái niệm, Mô hình, Quy luật hoặc Công thức ĐẶC TRƯNG chỉ có ở cuốn sách này."
+    )
+    case_studies_experiments: List[CaseStudyItem] = Field(
+        description="2 đến 3 Thí nghiệm khoa học, câu chuyện thực tế hoặc ví dụ điển hình nhất trong sách."
+    )
+    memorable_quotes: List[str] = Field(description="2 đến 3 Câu trích dẫn đắt giá nguyên văn từ cuốn sách.")
+
+
+class ExpertBookEdition(BaseModel):
+    core_message: str = Field(description="Thông điệp cốt lõi đắt giá gói gọn trong 1 câu sắc sảo, không chung chung.")
+    three_line_summary: List[str] = Field(description="Đúng 3 câu tóm tắt bám sát nội dung thực tế và cấu trúc chương của sách.")
+    key_points: List[str] = Field(description="5 đến 7 luận điểm xương sống gắn liền từng chương hoặc mô hình cụ thể.")
+    action_steps: List[str] = Field(description="Đúng 3 hành động cụ thể gắn với tình huống công việc, quản lý hoặc đời sống.")
     audio_script: str = Field(
         description=(
-            "Kịch bản đọc tóm tắt tiếng Việt truyền cảm dài khoảng 160-240 từ, không chứa ký hiệu markdown "
-            "(*, #, -), mạch lạc để phát bằng giọng đọc tiếng Việt."
+            "Kịch bản đọc thu âm chuyên sâu dài 900 đến 1200 từ (~6-8 phút), mở đầu trực tiếp bằng nghịch lý hoặc "
+            "câu chuyện đắt giá của sách, CẤM mở đầu/kết thúc sáo rỗng, không chứa markdown (*, #, -), tối ưu dấu câu ngắt nghỉ."
         )
     )
-
-
-class BatchKnowledgeResponse(BaseModel):
-    items: List[BookBatchItem]
 
 
 def load_config() -> Dict[str, Any]:
@@ -78,7 +109,7 @@ def load_config() -> Dict[str, Any]:
         return json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     return {
         "project_name": "Tủ Sách Tinh Hoa - Phạm Hoàng",
-        "gemini_model": "gemini-3.8-flash",
+        "gemini_model": "gemini-2.5-flash",
         "categories": DEFAULT_CATEGORIES,
     }
 
@@ -87,70 +118,207 @@ def normalize_nfc(text: str) -> str:
     return unicodedata.normalize("NFC", text or "").strip()
 
 
-def classify_fallback_6_cats(title: str, existing_cat: str, categories: List[str]) -> str:
-    if existing_cat in categories:
-        return existing_cat
-    t = normalize_nfc(title).lower()
-    rules = [
-        (
-            "Kỹ năng & Giao tiếp",
-            ["giao tiếp", "giao tiep", "lắng nghe", "lang nghe", "nói trước công chúng", "khéo ăn nói", "kheo an noi", "đàm phán", "dam phan", "ngôn ngữ không lời", "ai cũng giao tiếp", "đắc nhân tâm", "dac nhan tam", "ăn một mình", "ai che lưng"],
-        ),
-        (
-            "Bán hàng & Nghệ thuật thuyết phục",
-            ["bán hàng", "ban hang", "thôi miên", "thoi mien", "thuyết phục", "thuyet phuc", "quyến rũ", "giao dịch", "giao dich", "marketing", "giải pháp giá trị", "tử huyệt cảm xúc", "small big"],
-        ),
-        (
-            "Kinh doanh & Chiến lược",
-            ["kinh doanh", "khởi nghiệp", "khoi nghiep", "chiến lược", "chien luoc", "bí ngô", "bi ngo", "lãnh đạo", "lanh dao", "triệu phú", "trieu phu", "đầu tư", "dau tu", "công ty", "giám đốc", "tỷ phú", "ty phu", "làm giàu", "lam giau", "babylon", "đại dương xanh", "không đến một", "xây dựng để trường tồn", "vĩ đại do lựa chọn", "từ tốt đến vĩ đại", "người giỏi không phải", "binh pháp", "đồng tiền"],
-        ),
-        (
-            "Tư duy & Tâm lý hành vi",
-            ["tư duy", "tu duy", "tâm lý", "tam ly", "hành vi", "phi lý trí", "phi ly tri", "chớp mắt", "chop mat", "cú hích", "cu hich", "thiên nga đen", "thien nga den", "nghịch cảnh", "trí tuệ đám đông", "factfullness", "xúc cảm", "xuc cam", "cảm xúc", "bản chất con người", "tiềm thức", "tiem thuc", "dám nghĩ lại", "dam nghi lai", "quyền lực", "quyen luc"],
-        ),
-        (
-            "Tâm hồn & Lẽ sống",
-            ["lẽ sống", "le song", "nhất hạnh", "nhat hanh", "nguyên phong", "nguyen phong", "tỉnh thức", "tinh thuc", "an lạc", "hạnh phúc", "hanh phuc", "bình an", "khắc kỷ", "khac ky", "tử tế", "tu te", "nhà giả kim", "nha gia kim", "hoàng tử bé", "ông già và biển cả", "đạo đức kinh", "bốn thỏa ước", "hiểu về trái tim", "buông", "chậm lại", "mặc kệ", "quẳng gánh", "trở về không", "chicken soup", "bản ngã", "suy tưởng", "tĩnh lặng", "tinh lang", "từ bỏ", "vị tu sĩ", "thầy morrie", "kiếp nhân sinh"],
-        ),
-        (
-            "Phát triển bản thân & Năng suất",
-            ["thói quen", "thoi quen", "năng suất", "thành công", "thanh cong", "thành đạt", "phi thường", "năng lực", "học tập", "tối giản", "toi gian", "quản lý thời gian", "làm việc 4 giờ", "tập trung", "tap trung", "thái độ", "thai do", "grit", "bền chí", "kỷ luật", "vận mệnh", "tài giỏi", "bá đạo", "làm chủ", "đời thay đổi", "ngủ dài", "80/20", "80_20"],
-        ),
-    ]
-    for cat, kws in rules:
-        if cat in categories and any(kw in t for kw in kws):
-            return cat
-    return categories[3] if len(categories) > 3 else categories[0]
+def clean_tts_punctuation(text: str) -> str:
+    cleaned = re.sub(r"[*#_`~>]+", " ", normalize_nfc(text))
+    cleaned = re.sub(r"[ \t]+", " ", cleaned)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
+    return cleaned.strip()
 
 
-def is_book_summarized(book: Dict[str, Any]) -> bool:
-    if book.get("ai_generated") is not True:
+def get_tone_guidance(category: str) -> str:
+    if category in {"Tâm hồn & Lẽ sống", "Tư duy & Tâm lý hành vi"}:
+        return (
+            "Sắc thái giọng điệu: Trầm ấm, sâu lắng, chiêm nghiệm và đồng cảm; dẫn dắt người nghe tự soi chiếu "
+            "vào tâm lý và trải nghiệm nội tâm của chính mình."
+        )
+    return (
+        "Sắc thái giọng điệu: Sắc bén, giàu năng lượng, thẳng thắn và thực chiến; nhấn mạnh đòn bẩy tư duy, "
+        "hệ thống đo lường và khả năng triển khai ngay trong công việc, kinh doanh, bán hàng hoặc lãnh đạo."
+    )
+
+
+def is_book_deeply_analyzed(book: Dict[str, Any]) -> bool:
+    if book.get("deep_analyzed") is not True:
         return False
-    card = book.get("knowledge_card") or {}
-    has_core = bool(book.get("core_message") or card.get("core_message"))
-    has_points = bool(book.get("key_points") or card.get("key_pillars"))
-    has_script = bool(book.get("audio_script") or card.get("audio_script"))
-    return has_core and has_points and has_script
+    bp = book.get("book_blueprint") or {}
+    has_models = bool(bp.get("unique_concepts_models"))
+    has_cases = bool(bp.get("case_studies_experiments"))
+    has_quotes = bool(bp.get("memorable_quotes"))
+    script_words = len((book.get("audio_script") or "").split())
+    return has_models and has_cases and has_quotes and script_words >= 450
 
 
-def apply_ai_item_to_book(book: Dict[str, Any], item: BookBatchItem, categories: List[str]) -> Dict[str, Any]:
-    chosen_cat = normalize_nfc(item.category)
+def _call_gemini_structured(
+    key_mgr: ApiKeyManager,
+    model_name: str,
+    contents: Any,
+    schema_cls: type[BaseModel],
+    max_retries: int = 3,
+) -> BaseModel:
+    from google import genai
+    from google.genai import types
+
+    last_err: Optional[Exception] = None
+    for attempt in range(1, max_retries + 1):
+        api_key = key_mgr.get_active_key()
+        if not api_key:
+            raise RuntimeError("Không có GEMINI_API_KEY khả dụng.")
+        try:
+            client = genai.Client(api_key=api_key)
+            resp = client.models.generate_content(
+                model=model_name,
+                contents=contents,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    response_schema=schema_cls,
+                    temperature=0.35,
+                ),
+            )
+            raw_json = (resp.text or "").strip()
+            if not raw_json:
+                raise RuntimeError("Gemini trả về phản hồi rỗng.")
+            return schema_cls.model_validate_json(raw_json)
+        except Exception as exc:
+            last_err = exc
+            err_str = str(exc)
+            if "SERVICE_DISABLED" in err_str or "API_KEY_SERVICE_BLOCKED" in err_str or "API has not been used in project" in err_str:
+                if len(key_mgr.keys) <= 1:
+                    raise RuntimeError(f"GEMINI_SERVICE_DISABLED: {err_str[:240]}")
+                key_mgr.rotate_key("SERVICE_DISABLED / API blocked")
+            elif "429" in err_str or "quota" in err_str.lower() or "resource" in err_str.lower():
+                key_mgr.rotate_key("Quota / Rate limit")
+            print(f"  [RETRY {attempt}/{max_retries}] Lỗi Gemini API: {err_str[:180]}", flush=True)
+            time.sleep(2 * attempt)
+
+    raise RuntimeError(f"Gemini thất bại sau {max_retries} lần thử: {last_err}")
+
+
+def run_pass1_blueprint(
+    key_mgr: ApiKeyManager,
+    model_name: str,
+    book: Dict[str, Any],
+    extraction: PdfExtractionResult,
+    pdf_path: Optional[Path],
+    categories: List[str],
+) -> BookBlueprint:
+    from google import genai
+
+    cats_str = "\n".join(f"- {c}" for c in categories)
+    title_hint = book.get("title", "")
+    author_hint = book.get("author", "")
+    file_name = book.get("file_name", "")
+
+    base_prompt = f"""Bạn là Chuyên gia Phân tích Sách chuyên sâu của "Tủ Sách Tinh Hoa - Phạm Hoàng".
+Hãy đọc thật kỹ nội dung thực tế của cuốn sách dưới đây và bóc tách **Hồ sơ Tinh hoa Độc bản (Book Blueprint)** bằng tiếng Việt chuẩn mực:
+
+THÔNG TIN NHẬN DIỆN BAN ĐẦU:
+- Tên file gốc: {file_name}
+- Tên sách gợi ý: {title_hint}
+- Tác giả gợi ý: {author_hint}
+
+DANH MỤC 6 CHỦ ĐỀ HỢP LỆ (CHỌN CHÍNH XÁC 1 NHÓM):
+{cats_str}
+
+YÊU CẦU TẦNG 1 (BẮT BUỘC BÁM SÁT NỘI DUNG SÁCH THỰC TẾ, KHÔNG CHUNG CHUNG):
+1. `core_paradox_or_problem`: Nêu rõ vấn đề gai góc, câu hỏi lớn hoặc nghịch lý mà tác giả đặt ra ngay phần mở đầu.
+2. `chapter_structure`: Liệt kê mạch cấu trúc thực tế theo các Phần/Chương trọng tâm của sách.
+3. `unique_concepts_models`: Trích xuất 3–5 Khái niệm, Mô hình, Quy luật hoặc Công thức ĐẶC TRƯNG chỉ có ở cuốn sách này (ghi đúng thuật ngữ gốc nếu có kèm giải thích dễ hiểu).
+4. `case_studies_experiments`: Trích xuất 2–3 Thí nghiệm khoa học, câu chuyện thực tế hoặc ví dụ điển hình nhất được tác giả kể trong sách (phải nêu rõ nhân vật, bối cảnh cụ thể và bài học rút ra).
+5. `memorable_quotes`: Trích xuất 2–3 câu trích dẫn nguyên văn đắt giá nhất từ nội dung sách.
+"""
+
+    if extraction.needs_gemini_file_upload and pdf_path is not None and pdf_path.exists():
+        api_key = key_mgr.get_active_key()
+        if not api_key:
+            raise RuntimeError("Không có GEMINI_API_KEY khả dụng để upload PDF scan.")
+        client = genai.Client(api_key=api_key)
+        uploaded = client.files.upload(file=str(pdf_path))
+        try:
+            deadline = time.time() + 180
+            while getattr(uploaded.state, "name", "") == "PROCESSING" and time.time() < deadline:
+                time.sleep(3)
+                uploaded = client.files.get(name=uploaded.name)
+            return _call_gemini_structured(
+                key_mgr,
+                model_name,
+                [uploaded, base_prompt + "\n\nHãy đọc trực tiếp các trang bên trong file PDF đính kèm."],
+                BookBlueprint,
+            )  # type: ignore[return-value]
+        finally:
+            try:
+                client.files.delete(name=uploaded.name)
+            except Exception:
+                pass
+
+    content_block = extraction.sampled_text or f"(Chưa truy cập được file PDF; hãy dựa trên tri thức chuẩn xác tuyệt đối về đúng tác phẩm '{title_hint}' của '{author_hint}'.)"
+    full_prompt = base_prompt + f"\n\nNỘI DUNG TRÍCH XUẤT TỪ FILE PDF GỐC ({extraction.page_count} trang):\n{content_block}"
+    return _call_gemini_structured(key_mgr, model_name, full_prompt, BookBlueprint)  # type: ignore[return-value]
+
+
+def run_pass2_expert_edition(
+    key_mgr: ApiKeyManager,
+    model_name: str,
+    blueprint: BookBlueprint,
+) -> ExpertBookEdition:
+    tone_note = get_tone_guidance(blueprint.category)
+    bp_json = blueprint.model_dump_json(indent=2)
+    prompt = f"""Bạn là Chuyên gia Điểm sách & Biên tập Audio chuyên sâu của "Tủ Sách Tinh Hoa - Phạm Hoàng".
+Dựa trên **Hồ sơ Tinh hoa Độc bản (Book Blueprint)** ở Tầng 1 dưới đây, hãy biên tập trọn bộ Thẻ tri thức và **Kịch bản Âm thanh Chuyên gia (900–1.200 từ)** bằng tiếng Việt:
+
+HỒ SƠ TINH HOA TẦNG 1 (JSON):
+{bp_json}
+
+{tone_note}
+
+QUY TẮC TUYỆT ĐỐI CHO TẦNG 2:
+1. `key_points`: Viết 5–7 luận điểm xương sống sắc bén, MỖI luận điểm phải gắn liền với tên chương, mô hình hoặc khái niệm cụ thể từ Hồ sơ Tầng 1.
+2. `action_steps`: Viết đúng 3 hành động gắn tình huống áp dụng cụ thể (trong công việc, quản lý, giao tiếp hoặc đời sống).
+3. `audio_script` (900–1.200 từ, ~6–8 phút nghe):
+   - CẤM TUYỆT ĐỐI mọi câu mở đầu/kết thúc sáo rỗng, chung chung (tuyệt đối không dùng: "Chào mừng bạn đến với...", "Cuốn sách này rất hay và ý nghĩa...", "Hy vọng qua cuốn sách này bạn sẽ...").
+   - Mở đầu ngay bằng nghịch lý, câu hỏi gai góc hoặc câu chuyện mở màn đắt giá nhất trong `core_paradox_or_problem` / `case_studies_experiments` để kéo người nghe vào ngay vấn đề.
+   - Triển khai thân bài theo mạch logic riêng của cuốn sách, lồng ghép tự nhiên các khái niệm đặc trưng, nhân vật/thí nghiệm thực tế và trích dẫn đắt giá, giải thích cách áp dụng cụ thể.
+   - Tối ưu dấu câu (chấm, phẩy, ba chấm ..., xuống dòng tách đoạn tự nhiên) để bộ đọc Neural TTS có nhịp thở truyền cảm; KHÔNG dùng bất kỳ ký hiệu markdown nào (*, #, -, `).
+"""
+    return _call_gemini_structured(key_mgr, model_name, prompt, ExpertBookEdition)  # type: ignore[return-value]
+
+
+def apply_deep_result_to_book(
+    book: Dict[str, Any],
+    bp: BookBlueprint,
+    ed: ExpertBookEdition,
+    extraction: PdfExtractionResult,
+    source_kind: str,
+    categories: List[str],
+) -> Dict[str, Any]:
+    chosen_cat = normalize_nfc(bp.category)
     if chosen_cat not in categories:
-        chosen_cat = classify_fallback_6_cats(item.title_vi or book.get("title", ""), chosen_cat, categories)
+        chosen_cat = categories[0]
 
-    summary_lines = [normalize_nfc(s) for s in item.three_line_summary[:3] if normalize_nfc(s)]
-    while len(summary_lines) < 3:
-        summary_lines.append(normalize_nfc(item.core_message))
+    blueprint_dict = {
+        "core_paradox_or_problem": normalize_nfc(bp.core_paradox_or_problem),
+        "chapter_structure": [normalize_nfc(c) for c in bp.chapter_structure if normalize_nfc(c)],
+        "unique_concepts_models": [
+            {"name": normalize_nfc(m.name), "explanation": normalize_nfc(m.explanation)}
+            for m in bp.unique_concepts_models
+        ],
+        "case_studies_experiments": [
+            {"title": normalize_nfc(cs.title), "detail_and_lesson": normalize_nfc(cs.detail_and_lesson)}
+            for cs in bp.case_studies_experiments
+        ],
+        "memorable_quotes": [normalize_nfc(q) for q in bp.memorable_quotes if normalize_nfc(q)],
+    }
 
-    key_points = [normalize_nfc(p) for p in item.key_points[:7] if normalize_nfc(p)]
-    action_steps = [normalize_nfc(a) for a in item.action_steps[:3] if normalize_nfc(a)]
-    core_msg = normalize_nfc(item.core_message)
-    script = normalize_nfc(item.audio_script)
+    summary_lines = [normalize_nfc(s) for s in ed.three_line_summary[:3] if normalize_nfc(s)]
+    key_points = [normalize_nfc(k) for k in ed.key_points[:7] if normalize_nfc(k)]
+    action_steps = [normalize_nfc(a) for a in ed.action_steps[:3] if normalize_nfc(a)]
+    core_msg = normalize_nfc(ed.core_message)
+    script = clean_tts_punctuation(ed.audio_script)
 
-    book["title"] = normalize_nfc(item.title_vi) or book.get("title", "")
-    book["author"] = normalize_nfc(item.author_verified) or book.get("author", "Đang cập nhật")
+    book["title"] = normalize_nfc(bp.title_vi) or book.get("title", "")
+    book["author"] = normalize_nfc(bp.author_verified) or book.get("author", "Đang cập nhật")
     book["category"] = chosen_cat
-    book["tags"] = [normalize_nfc(t) for t in item.tags[:5] if normalize_nfc(t)]
+    book["tags"] = [normalize_nfc(t) for t in bp.tags[:5] if normalize_nfc(t)]
+    book["book_blueprint"] = blueprint_dict
     book["core_message"] = core_msg
     book["summary_short"] = " ".join(summary_lines)
     book["key_points"] = key_points
@@ -162,131 +330,20 @@ def apply_ai_item_to_book(book: Dict[str, Any], item: BookBatchItem, categories:
         "key_pillars": key_points,
         "immediate_actions": action_steps,
         "audio_script": script,
+        "book_blueprint": blueprint_dict,
+    }
+    book["extraction_meta"] = {
+        "pdf_source": source_kind,
+        "page_count": extraction.page_count,
+        "clean_chars": extraction.clean_char_count,
+        "is_scanned_pdf": extraction.is_scanned_pdf,
+        "toc_count": len(extraction.toc_entries),
+        "script_word_count": len(script.split()),
     }
     book["ai_generated"] = True
+    book["deep_analyzed"] = True
     book["summarized_at"] = datetime.now(timezone.utc).isoformat()
     return book
-
-
-def apply_fallback_item(book: Dict[str, Any], categories: List[str]) -> Dict[str, Any]:
-    title = book.get("title", "Sách Tinh Hoa")
-    author = book.get("author", "Đang cập nhật")
-    cat = classify_fallback_6_cats(title, book.get("category", ""), categories)
-    core = f"Ấn phẩm '{title}' ({author}) thuộc nhóm {cat}, mang đến góc nhìn tinh tuyển phục vụ phát triển tư duy và thực hành."
-    summary_lines = [
-        f"Cuốn sách '{title}' của tác giả {author} nằm trong kho lưu trữ Sách quý PTBT_THAY TUAN TU TE TU TAM.",
-        f"Được phân loại vào chuyên mục: {cat}.",
-        "Hỗ trợ đọc trực tiếp qua chế độ Sách Lật 3D hoặc Xem PDF Google Drive ngay trên giao diện Web.",
-    ]
-    key_points = [
-        f"Chủ đề trọng tâm: {cat}.",
-        f"Tác phẩm tiêu biểu: {title} ({author}).",
-        "Đọc bản tóm tắt cấu trúc 5 phút để nắm nhanh tư tưởng cốt lõi trước khi đọc toàn văn.",
-        "Kết nối trực tiếp bản PDF gốc trên Google Drive chỉ với một cú nhấp chuột.",
-        "Hỗ trợ nghe đọc giọng tiếng Việt qua trình duyệt hoặc tệp MP3 Neural.",
-    ]
-    action_steps = [
-        "Bấm 'Đọc sách lật 3D' hoặc 'Chế độ xem Drive chuẩn' để duyệt mục lục cuốn sách.",
-        "Ghi chú lại 1 ý tưởng quan trọng nhất có thể áp dụng ngay trong tuần này.",
-        "Đánh dấu trạng thái 'Đang nghe' hoặc 'Tâm đắc' để theo dõi tiến độ đọc.",
-    ]
-    script = (
-        f"Chào mừng bạn đến với Tủ Sách Tinh Hoa Phạm Hoàng. Hôm nay chúng ta cùng điểm qua cuốn sách {title} "
-        f"của tác giả {author}, thuộc nhóm chủ đề {cat}. "
-        f"Đây là một trong những ấn phẩm giá trị trong thư viện sách quý của bạn. "
-        f"Bạn có thể mở chế độ xem Google Drive chuẩn ngay trên khung đọc để xem toàn văn file PDF gốc, "
-        f"hoặc chạy lại trình điều phối AI khi có khóa Gemini để cập nhật bản phân tích chuyên sâu."
-    )
-    book["category"] = cat
-    book["tags"] = book.get("tags") or [cat.split("&")[0].strip(), "Sách Tinh Hoa"]
-    book["core_message"] = core
-    book["summary_short"] = " ".join(summary_lines)
-    book["key_points"] = key_points
-    book["action_steps"] = action_steps
-    book["audio_script"] = script
-    book["knowledge_card"] = {
-        "core_message": core,
-        "three_line_summary": summary_lines,
-        "key_pillars": key_points,
-        "immediate_actions": action_steps,
-        "audio_script": script,
-    }
-    book["ai_generated"] = False
-    return book
-
-
-def call_gemini_batch(
-    key_mgr: ApiKeyManager,
-    model_name: str,
-    batch_books: List[Dict[str, Any]],
-    categories: List[str],
-    max_retries: int = 3,
-) -> Dict[str, BookBatchItem]:
-    from google import genai
-
-    categories_text = "\n".join(f"- {c}" for c in categories)
-    books_input = [
-        {
-            "book_id": b["book_id"],
-            "file_name": b.get("file_name", ""),
-            "title_guess": b.get("title", ""),
-            "author_guess": b.get("author", ""),
-        }
-        for b in batch_books
-    ]
-
-    prompt = f"""Bạn là chuyên gia biên tập tri thức của hệ thống "Tủ Sách Tinh Hoa - Phạm Hoàng".
-Hãy xử lý lô {len(books_input)} cuốn sách sau bằng tiếng Việt chuẩn mực, giàu giá trị thực tiễn:
-
-DANH SÁCH SÁCH ĐẦU VÀO (JSON):
-{json.dumps(books_input, ensure_ascii=False, indent=2)}
-
-QUY ĐỊNH BẮT BUỘC CHO TỪNG CUỐN:
-1. `book_id`: Giữ nguyên 100% `book_id` đầu vào.
-2. `title_vi`: Khôi phục đầy đủ dấu tiếng Việt đẹp mắt (bỏ các tiền tố như SachMoi.Net, nhasachmienphi, .pdf, số thứ tự thừa; nếu sách tiếng Anh giữ nguyên tên gốc chuẩn).
-3. `author_verified`: Tên tác giả chính xác của cuốn sách (sửa lỗi đánh máy nếu tên file gốc viết nhầm, ví dụ "Tư duy nhanh và chậm" là Daniel Kahneman).
-4. `category`: Chọn ĐÚNG 1 trong 6 nhóm chủ đề sau (chính xác từng ký tự):
-{categories_text}
-5. `tags`: 3-4 từ khóa ngắn gọn.
-6. `core_message`: Thông điệp cốt lõi 1 câu súc tích, sâu sắc.
-7. `three_line_summary`: Đúng 3 câu tóm tắt bức tranh tổng thể cuốn sách.
-8. `key_points`: Đúng 5 luận điểm xương sống cốt lõi nhất.
-9. `action_steps`: Đúng 3 hành động áp dụng thực tế ngay hôm nay.
-10. `audio_script`: Đoạn dẫn đọc audio tiếng Việt tự nhiên khoảng 160-240 từ (không dùng ký tự markdown *, #, -).
-"""
-
-    last_err: Optional[Exception] = None
-    for attempt in range(1, max_retries + 1):
-        api_key = key_mgr.get_active_key()
-        if not api_key:
-            raise RuntimeError("Không có GEMINI_API_KEY khả dụng.")
-        try:
-            client = genai.Client(api_key=api_key)
-            interaction = client.interactions.create(
-                model=model_name,
-                input=prompt,
-                response_format={
-                    "type": "text",
-                    "mime_type": "application/json",
-                    "schema": BatchKnowledgeResponse.model_json_schema(),
-                },
-                store=False,
-            )
-            parsed = BatchKnowledgeResponse.model_validate_json(interaction.output_text)
-            return {item.book_id: item for item in parsed.items}
-        except Exception as exc:
-            last_err = exc
-            err_str = str(exc)
-            if "SERVICE_DISABLED" in err_str or "API has not been used in project" in err_str:
-                if len(key_mgr.keys) <= 1:
-                    raise RuntimeError(f"GEMINI_SERVICE_DISABLED: {err_str[:220]}")
-                key_mgr.rotate_key("SERVICE_DISABLED")
-            print(f"  [RETRY {attempt}/{max_retries}] Lỗi batch Gemini ({err_str[:160]})...", flush=True)
-            if "429" in err_str or "quota" in err_str.lower() or "resource" in err_str.lower():
-                key_mgr.rotate_key("Quota / Rate limit")
-            time.sleep(2 * attempt)
-
-    raise RuntimeError(f"Batch thất bại sau {max_retries} lần thử: {last_err}")
 
 
 def save_library_checkpoint(books_map: Dict[str, Dict[str, Any]], cfg: Dict[str, Any]) -> None:
@@ -306,181 +363,120 @@ def save_library_checkpoint(books_map: Dict[str, Dict[str, Any]], cfg: Dict[str,
     )
 
 
-def load_existing_library_maps() -> tuple[Dict[str, Dict[str, Any]], Dict[str, Dict[str, Any]]]:
-    by_id: Dict[str, Dict[str, Any]] = {}
-    by_slug: Dict[str, Dict[str, Any]] = {}
-    if not LIBRARY_JSON_PATH.exists():
-        return by_id, by_slug
-    try:
+def load_library_books(cfg: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
+    books_map: Dict[str, Dict[str, Any]] = {}
+    if LIBRARY_JSON_PATH.exists():
         data = json.loads(LIBRARY_JSON_PATH.read_text(encoding="utf-8-sig"))
-        books = data.get("books", []) if isinstance(data, dict) else data
-        for b in books:
-            bid = (b.get("drive_file_id") or b.get("book_id") or "").strip()
-            slug = (b.get("slug") or "").strip()
+        for idx, b in enumerate(data.get("books", []) if isinstance(data, dict) else data, start=1):
+            bid = (b.get("book_id") or b.get("drive_file_id") or b.get("slug") or "").strip()
             if bid:
-                by_id[bid] = b
-            if slug:
-                by_slug[slug] = b
-    except Exception as exc:
-        print(f"[WARN] Không đọc được checkpoint cũ ({exc}).")
-    return by_id, by_slug
+                b.setdefault("order", idx)
+                books_map[bid] = b
+    elif RAW_JSON_PATH.exists():
+        raw = json.loads(RAW_JSON_PATH.read_text(encoding="utf-8-sig"))
+        for idx, b in enumerate(raw.get("books", []) if isinstance(raw, dict) else raw, start=1):
+            bid = (b.get("book_id") or b.get("drive_file_id") or b.get("slug") or "").strip()
+            if bid:
+                b["order"] = idx
+                books_map[bid] = b
+    return books_map
 
 
-def orchestrate_ai(batch_size: int = 12, force: bool = False, limit: Optional[int] = None) -> List[Dict[str, Any]]:
+def orchestrate_deep_analysis(
+    force: bool = False,
+    limit: Optional[int] = None,
+    slug_filter: Optional[str] = None,
+) -> int:
     cfg = load_config()
     categories: List[str] = cfg.get("categories", DEFAULT_CATEGORIES)
-    model_name = os.getenv("GEMINI_MODEL") or cfg.get("gemini_model", "gemini-3.8-flash")
+    model_name = os.getenv("GEMINI_MODEL") or cfg.get("gemini_model", "gemini-2.5-flash")
+    if model_name == "gemini-3.8-flash":
+        model_name = "gemini-2.5-flash"
 
-    if not RAW_JSON_PATH.exists():
-        raise FileNotFoundError(f"Chưa tìm thấy {RAW_JSON_PATH}. Hãy chạy sync_drive_full.py trước.")
+    books_map = load_library_books(cfg)
+    if not books_map:
+        raise FileNotFoundError("Không tìm thấy dữ liệu sách trong data/books_library.json hoặc books_raw.json.")
 
-    raw_payload = json.loads(RAW_JSON_PATH.read_text(encoding="utf-8-sig"))
-    raw_books: List[Dict[str, Any]] = raw_payload.get("books", []) if isinstance(raw_payload, dict) else raw_payload
-
-    existing_by_id, existing_by_slug = load_existing_library_maps()
-    library_map: Dict[str, Dict[str, Any]] = {}
-    pending_ai: List[Dict[str, Any]] = []
-
-    for idx, raw_b in enumerate(raw_books, start=1):
-        bid = (raw_b.get("book_id") or raw_b.get("drive_file_id") or raw_b.get("slug") or "").strip()
-        slug = (raw_b.get("slug") or "").strip()
-        if not bid:
+    pending_all: List[Dict[str, Any]] = []
+    for book in sorted(books_map.values(), key=lambda x: x.get("order", 99999)):
+        if slug_filter and book.get("slug") != slug_filter:
             continue
+        if not force and is_book_deeply_analyzed(book):
+            continue
+        pending_all.append(book)
 
-        prev = existing_by_id.get(bid) or existing_by_slug.get(slug) or {}
-        merged: Dict[str, Any] = {**prev, **raw_b}
-        merged["order"] = idx
-        merged["book_id"] = bid
+    pending = pending_all[:limit] if limit is not None else pending_all
+    already_done = sum(1 for b in books_map.values() if is_book_deeply_analyzed(b))
 
-        # Kiểm tra audio MP3 thực tế nếu đã có sẵn
-        mp3_path = AUDIO_DIR / f"{slug}.mp3"
-        if mp3_path.exists() and mp3_path.stat().st_size > 1024:
-            merged["audio_file"] = f"audio/{slug}.mp3"
-            merged["has_audio"] = True
-            merged["audio_size_kb"] = round(mp3_path.stat().st_size / 1024, 1)
-        else:
-            merged["audio_file"] = f"audio/{slug}.mp3"
-            merged["has_audio"] = False
-
-        # Bảo toàn bản tóm tắt AI đã hoàn thành (kể cả phân loại lại vào 6 chủ đề nếu cần)
-        if not force and is_book_summarized(prev):
-            merged["title"] = prev.get("title") or merged["title"]
-            merged["author"] = prev.get("author") or merged["author"]
-            prev_cat = prev.get("category", "")
-            merged["category"] = prev_cat if prev_cat in categories else classify_fallback_6_cats(merged["title"], prev_cat, categories)
-            card = prev.get("knowledge_card") or {}
-            merged["core_message"] = prev.get("core_message") or card.get("core_message", "")
-            merged["summary_short"] = prev.get("summary_short") or " ".join(card.get("three_line_summary", []))
-            merged["key_points"] = prev.get("key_points") or card.get("key_pillars", [])
-            merged["action_steps"] = prev.get("action_steps") or card.get("immediate_actions", [])
-            merged["audio_script"] = prev.get("audio_script") or card.get("audio_script", "")
-            merged["knowledge_card"] = {
-                "core_message": merged["core_message"],
-                "three_line_summary": card.get("three_line_summary") or [merged["summary_short"]],
-                "key_pillars": merged["key_points"],
-                "immediate_actions": merged["action_steps"],
-                "audio_script": merged["audio_script"],
-            }
-            merged["ai_generated"] = True
-        else:
-            pending_ai.append(merged)
-
-        library_map[bid] = merged
-
-    if limit is not None:
-        pending_ai = pending_ai[:limit]
-
-    save_library_checkpoint(library_map, cfg)
     print(
-        f"[ORCHESTRATOR] Tổng số sách: {len(library_map)} | Đã có checkpoint AI: {len(library_map) - len(pending_ai)} | Cần xử lý AI: {len(pending_ai)}",
+        f"[DEEP_AI] Tổng kho: {len(books_map)} | Đã phân tích 2 tầng: {already_done} | "
+        f"Chờ xử lý: {len(pending_all)} (lượt này: {len(pending)})",
         flush=True,
     )
-
-    if not pending_ai:
-        print("[OK] Toàn bộ danh sách sách đã được phân loại & tóm tắt đầy đủ.", flush=True)
-        return list(library_map.values())
+    if not pending:
+        return 0
 
     key_mgr = ApiKeyManager()
-    use_ai = key_mgr.has_keys()
-    if use_ai:
-        print(f"[ORCHESTRATOR] Bắt đầu xử lý theo lô ({batch_size} cuốn/lô) với model {model_name}...", flush=True)
-    else:
-        print("[WARN] Không tìm thấy GEMINI_API_KEY -> Áp dụng phân loại từ khóa thông minh & thẻ dự phòng.", flush=True)
+    if not key_mgr.has_keys() or not key_mgr.verify_active_key():
+        print(
+            "[ERROR] GEMINI_API_KEY hiện tại không thể gọi Gemini API (khóa thiếu hoặc dự án GCP chưa bật "
+            "generativelanguage.googleapis.com / chưa bật thanh toán). Dừng an toàn và GIỮ NGUYÊN dữ liệu hiện có.",
+            file=sys.stderr,
+            flush=True,
+        )
+        return 2
 
-    total_batches = (len(pending_ai) + batch_size - 1) // batch_size
-    for b_idx in range(total_batches):
-        chunk = pending_ai[b_idx * batch_size : (b_idx + 1) * batch_size]
-        print(f"[BATCH {b_idx + 1}/{total_batches}] Đang xử lý {len(chunk)} cuốn sách...", flush=True)
-
-        if not use_ai:
-            for item in chunk:
-                apply_fallback_item(item, categories)
-                library_map[item["book_id"]] = item
-            save_library_checkpoint(library_map, cfg)
-            continue
-
+    processed = 0
+    failed = 0
+    for idx, book in enumerate(pending, start=1):
+        slug = book.get("slug", "")
+        title = book.get("title", slug)
+        print(f"[{idx}/{len(pending)}] Đang phân tích sâu 2 tầng: {title}...", flush=True)
         try:
-            result_by_id = call_gemini_batch(key_mgr, model_name, chunk, categories)
-            ok_count = 0
-            for book_item in chunk:
-                ai_item = result_by_id.get(book_item["book_id"])
-                if ai_item:
-                    apply_ai_item_to_book(book_item, ai_item, categories)
-                    ok_count += 1
+            with acquire_pdf_for_book(book, cfg) as (pdf_path, source_kind):
+                if pdf_path is not None and pdf_path.exists():
+                    extraction = extract_structured_pdf(pdf_path)
+                    print(
+                        f"  -> PDF ({source_kind}): {extraction.page_count} trang | "
+                        f"Chữ sạch: {extraction.clean_char_count} | Scan: {extraction.is_scanned_pdf}",
+                        flush=True,
+                    )
                 else:
-                    apply_fallback_item(book_item, categories)
-                library_map[book_item["book_id"]] = book_item
-            save_library_checkpoint(library_map, cfg)
-            print(f"  [OK] Đã lưu checkpoint lô {b_idx + 1}/{total_batches} ({ok_count}/{len(chunk)} cuốn AI thành công).", flush=True)
-        except Exception as exc:
-            err_msg = str(exc)
-            if "GEMINI_SERVICE_DISABLED" in err_msg:
+                    extraction = PdfExtractionResult(source_kind=source_kind)
+                    print(f"  -> Không tải được PDF ({source_kind}), chuyển kiểm tra siêu dữ liệu...", flush=True)
+
+                bp = run_pass1_blueprint(key_mgr, model_name, book, extraction, pdf_path, categories)
+                ed = run_pass2_expert_edition(key_mgr, model_name, bp)
+                apply_deep_result_to_book(book, bp, ed, extraction, source_kind, categories)
+                books_map[book["book_id"]] = book
+                save_library_checkpoint(books_map, cfg)
+                processed += 1
+                wcnt = len((book.get("audio_script") or "").split())
                 print(
-                    "[WARN] Gemini API chưa được bật trên GCP project của khóa hiện tại -> Chuyển sang bộ phân loại & biên tập nội dung tri thức tự động cho các lô còn lại.",
+                    f"  [OK] Đã lưu checkpoint ({slug}): {len(bp.unique_concepts_models)} mô hình | "
+                    f"{len(bp.case_studies_experiments)} câu chuyện | Kịch bản {wcnt} từ.",
                     flush=True,
                 )
-                use_ai = False
-                for rem_item in pending_ai[b_idx * batch_size :]:
-                    apply_fallback_item(rem_item, categories)
-                    library_map[rem_item["book_id"]] = rem_item
-                save_library_checkpoint(library_map, cfg)
-                break
-            print(f"  [WARN] Lô {b_idx + 1} gặp lỗi ({exc}). Tách nhỏ xử lý từng nửa lô...", flush=True)
-            half = max(1, len(chunk) // 2)
-            for sub_chunk in [chunk[:half], chunk[half:]]:
-                if not sub_chunk:
-                    continue
-                try:
-                    sub_res = call_gemini_batch(key_mgr, model_name, sub_chunk, categories, max_retries=2)
-                    for book_item in sub_chunk:
-                        ai_item = sub_res.get(book_item["book_id"])
-                        if ai_item:
-                            apply_ai_item_to_book(book_item, ai_item, categories)
-                        else:
-                            apply_fallback_item(book_item, categories)
-                        library_map[book_item["book_id"]] = book_item
-                except Exception as sub_exc:
-                    print(f"  [FALLBACK] Áp dụng thẻ dự phòng cho {len(sub_chunk)} cuốn ({sub_exc}).", flush=True)
-                    for book_item in sub_chunk:
-                        apply_fallback_item(book_item, categories)
-                        library_map[book_item["book_id"]] = book_item
-                save_library_checkpoint(library_map, cfg)
+        except Exception as exc:
+            failed += 1
+            print(f"  [ERROR] Bỏ qua '{title}' do lỗi: {exc}", flush=True)
+            if "GEMINI_SERVICE_DISABLED" in str(exc):
+                print("[STOP] API bị chặn trên project hiện tại. Dừng để bảo toàn dữ liệu.", file=sys.stderr, flush=True)
+                return 2
+        time.sleep(0.6)
 
-        time.sleep(0.5)
-
-    save_library_checkpoint(library_map, cfg)
-    ai_done = sum(1 for b in library_map.values() if b.get("ai_generated") is True)
-    print(f"[DONE] Hoàn tất điều phối AI: {ai_done}/{len(library_map)} cuốn đã có Thẻ tri thức AI đầy đủ.", flush=True)
-    return list(library_map.values())
+    print(f"[DONE] Phân tích sâu 2 tầng hoàn tất: Thành công {processed} | Lỗi {failed}", flush=True)
+    return 0 if failed == 0 else 1
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Điều phối phân loại 6 chủ đề & tóm tắt AI theo lô")
-    parser.add_argument("--batch-size", "-b", type=int, default=12, help="Số cuốn mỗi lô gọi Gemini (mặc định 12)")
-    parser.add_argument("--force", action="store_true", help="Chạy lại tóm tắt AI cho toàn bộ sách")
-    parser.add_argument("--limit", type=int, default=None, help="Giới hạn số sách xử lý mới trong lần chạy")
+    parser = argparse.ArgumentParser(description="Phân tích chuyên sâu 2 tầng từ file PDF gốc + Gemini API")
+    parser.add_argument("--batch-size", "-b", type=int, default=1, help="Tham số tương thích pipeline cũ")
+    parser.add_argument("--force", "--deep-rebuild", dest="force", action="store_true", help="Phân tích lại toàn bộ 2 tầng")
+    parser.add_argument("--limit", type=int, default=None, help="Giới hạn số cuốn xử lý")
+    parser.add_argument("--slug", default=None, help="Chỉ xử lý 1 cuốn theo slug")
     args = parser.parse_args()
-    orchestrate_ai(batch_size=args.batch_size, force=args.force, limit=args.limit)
+    raise SystemExit(orchestrate_deep_analysis(force=args.force, limit=args.limit, slug_filter=args.slug))
 
 
 if __name__ == "__main__":
