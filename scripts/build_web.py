@@ -470,11 +470,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
     .book-3d-cover {
       position: relative;
-      width: 158px;
-      height: 222px;
-      border-radius: 4px 10px 10px 4px;
+      display: inline-block;
+      line-height: 0;
+      max-width: 198px;
+      max-height: 224px;
+      border-radius: 3px 8px 8px 3px;
       transform-style: preserve-3d;
-      transform: rotateY(-13deg) rotateX(2deg);
+      transform: rotateY(-11deg) rotateX(2deg);
       transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease;
       box-shadow:
         -4px 6px 14px rgba(18, 12, 6, 0.28),
@@ -483,7 +485,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
 
     .book-cover-stage:hover .book-3d-cover {
-      transform: rotateY(-2deg) rotateX(0deg) translateY(-6px) scale(1.045);
+      transform: rotateY(-1deg) rotateX(0deg) translateY(-6px) scale(1.045);
       box-shadow:
         -2px 10px 22px rgba(18, 12, 6, 0.25),
         14px 20px 32px rgba(18, 12, 6, 0.42);
@@ -495,8 +497,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       position: absolute;
       top: 4px;
       bottom: 4px;
-      right: -10px;
-      width: 11px;
+      right: -9px;
+      width: 10px;
       background: repeating-linear-gradient(180deg, #faf3e4 0px, #faf3e4 2px, #d8cab1 3px);
       border-top: 1px solid #d5c3a3;
       border-bottom: 1px solid #b59f79;
@@ -507,243 +509,60 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       z-index: 1;
     }
 
-    .book-cover-face {
+    .book-cover-frame {
       position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 3px 9px 9px 3px;
+      display: inline-block;
+      border-radius: 3px 8px 8px 3px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 12px 12px 10px 16px;
-      color: var(--cover-ink, #fff7e6);
-      background: var(--cover-bg, linear-gradient(145deg, #2b1d12 0%, #5a381d 55%, #342113 100%));
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+      background: #ffffff;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
       z-index: 2;
     }
 
-    /* Đường nếp gáy sách 3D bên trái */
+    .book-cover-img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 196px;
+      max-height: 222px;
+      object-fit: contain;
+    }
+
+    /* Đường nếp gáy sách 3D tinh tế bên trái — không che nội dung bìa gốc */
     .book-spine-crease {
       position: absolute;
       top: 0;
       bottom: 0;
       left: 0;
-      width: 13px;
+      width: 10px;
       background: linear-gradient(
         90deg,
-        rgba(0, 0, 0, 0.44) 0%,
-        rgba(255, 255, 255, 0.22) 28%,
-        rgba(0, 0, 0, 0.34) 58%,
-        rgba(255, 255, 255, 0.12) 82%,
+        rgba(0, 0, 0, 0.28) 0%,
+        rgba(255, 255, 255, 0.2) 38%,
+        rgba(0, 0, 0, 0.12) 72%,
         transparent 100%
       );
-      pointer-events: none;
-      z-index: 4;
-    }
-
-    /* Ánh lướt bóng bẩy trên bìa cứng */
-    .cover-gloss {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(118deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 34%, transparent 56%, rgba(0, 0, 0, 0.24) 100%);
       pointer-events: none;
       z-index: 3;
     }
 
-    .cover-pattern-svg {
-      position: absolute;
-      inset: 0;
+    /* Bìa sách gốc toàn khung trong trang 1 của Sách Lật 3D */
+    .fb-cover-original {
       width: 100%;
       height: 100%;
-      opacity: 0.22;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    /* 4 Bố cục nghệ thuật bìa sách tinh hoa */
-    .cover-arch-imperial .cover-inner-frame {
-      position: absolute;
-      inset: 7px 7px 7px 14px;
-      border: 1px solid var(--cover-foil, rgba(244, 204, 142, 0.55));
-      border-radius: 3px;
-      pointer-events: none;
-      z-index: 2;
-    }
-    .cover-arch-imperial .cover-inner-frame::after {
-      content: "";
-      position: absolute;
-      inset: 3px;
-      border: 1px solid var(--cover-foil-soft, rgba(244, 204, 142, 0.25));
-      pointer-events: none;
-    }
-
-    .cover-arch-swiss::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 11px;
-      right: 0;
-      height: 46%;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent);
-      border-bottom: 2px solid var(--cover-foil, rgba(244, 204, 142, 0.5));
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .cover-arch-atelier .cover-inner-frame {
-      position: absolute;
-      width: 124px;
-      height: 124px;
-      top: 50%;
-      left: 53%;
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      border: 1.5px dashed var(--cover-foil-soft, rgba(244, 204, 142, 0.35));
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .cover-arch-modernist::before {
-      content: "";
-      position: absolute;
-      top: -25%;
-      right: -18%;
-      width: 140%;
-      height: 62%;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), transparent);
-      transform: rotate(-16deg);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .cover-monogram-wm {
-      position: absolute;
-      right: 8px;
-      bottom: 24px;
-      font-family: "Segoe UI", system-ui, Arial, sans-serif;
-      font-size: 5.2rem;
-      font-weight: 900;
-      line-height: 1;
-      color: var(--cover-foil, #f4cc8e);
-      opacity: 0.09;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .cover-top-line {
-      position: relative;
-      z-index: 5;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      font-size: 0.56rem;
-      font-weight: 800;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--cover-foil, #f4cc8e);
-      white-space: nowrap;
-    }
-
-    .cover-emblem-wrap {
-      position: relative;
-      z-index: 5;
+      background: #171410;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 4px auto 2px;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.22);
-      border: 1px solid var(--cover-foil-soft, rgba(244, 204, 142, 0.38));
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.26);
-    }
-
-    .cover-emblem-wrap svg { width: 30px; height: 30px; }
-
-    .cover-title-block {
       position: relative;
-      z-index: 5;
-      text-align: center;
-      margin: auto 0;
-      padding: 2px 2px;
-    }
-
-    .cover-title-text {
-      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      font-weight: 800;
-      line-height: 1.24;
-      color: #fffaf0;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
-      display: -webkit-box;
-      -webkit-line-clamp: 4;
-      -webkit-box-orient: vertical;
       overflow: hidden;
-      word-break: break-word;
     }
-
-    .cover-divider {
-      width: 34px;
-      height: 1.5px;
-      background: var(--cover-foil, #f4cc8e);
-      margin: 6px auto 0;
-      border-radius: 2px;
-      opacity: 0.85;
+    .fb-cover-original img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
-
-    .cover-footer-block {
-      position: relative;
-      z-index: 5;
-      text-align: center;
-      border-top: 1px solid var(--cover-foil-soft, rgba(244, 204, 142, 0.26));
-      padding-top: 5px;
-    }
-
-    .cover-author-text {
-      font-size: 0.63rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      color: var(--cover-foil, #f6dfb8);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .cover-hover-cue {
-      position: absolute;
-      right: 10px;
-      bottom: 8px;
-      transform: translateY(6px);
-      z-index: 6;
-      background: rgba(20, 15, 10, 0.88);
-      color: #ffe3b3;
-      border: 1px solid rgba(235, 177, 103, 0.65);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.71rem;
-      font-weight: 700;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s ease;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-    }
-
-    .book-cover-stage:hover .cover-hover-cue { opacity: 1; transform: translateY(0); }
-
-    /* Biến thể bìa khổ lớn trong trang 1 của Sách Lật 3D */
-    .fb-cover-designer { width: 100%; height: 100%; border-radius: 0; padding: 26px 24px 22px 28px; }
-    .fb-cover-designer .cover-top-line { font-size: 0.74rem; }
-    .fb-cover-designer .cover-emblem-wrap { width: 82px; height: 82px; margin: 14px auto 10px; }
-    .fb-cover-designer .cover-emblem-wrap svg { width: 52px; height: 52px; }
-    .fb-cover-designer .cover-title-text { font-size: clamp(1.32rem, 2.2vw, 1.86rem); -webkit-line-clamp: 5; }
-    .fb-cover-designer .cover-divider { width: 64px; height: 2px; margin: 12px auto 0; }
-    .fb-cover-designer .cover-author-text { font-size: 0.92rem; }
-    .fb-cover-designer .cover-footer-block { padding-top: 10px; }
-    .fb-cover-designer .cover-monogram-wm { font-size: 9rem; right: 16px; bottom: 44px; }
 
     .book-card-body {
       padding: 16px 18px 18px;
@@ -2011,124 +1830,27 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       handlePaginationInteraction(paginationBottomEl);
 
       /* ==========================================================================
-         Bespoke 3D Hardcover Designer Art Engine (Hiển thị bìa sách thu hút)
+         Bìa Sách Gốc Nguyên Bản (Giữ nguyên 100% ảnh bìa gốc từ kho sách)
          ========================================================================== */
-      const COVER_PALETTES_BY_CAT = [
-        [
-          { bg: "linear-gradient(148deg, #0b162a 0%, #1a335a 54%, #0f213d 100%)", foil: "#f6cf7f", foilSoft: "rgba(246, 207, 127, 0.34)" },
-          { bg: "linear-gradient(148deg, #0a232b 0%, #164957 54%, #0d2f3a 100%)", foil: "#ffd790", foilSoft: "rgba(255, 215, 144, 0.34)" },
-          { bg: "linear-gradient(148deg, #1b1736 0%, #342b68 54%, #201a44 100%)", foil: "#f4cb87", foilSoft: "rgba(244, 203, 135, 0.34)" }
-        ],
-        [
-          { bg: "linear-gradient(148deg, #09221a 0%, #134a39 54%, #0b2d23 100%)", foil: "#edd084", foilSoft: "rgba(237, 208, 132, 0.35)" },
-          { bg: "linear-gradient(148deg, #1a1612 0%, #3e3124 54%, #221b14 100%)", foil: "#f5c678", foilSoft: "rgba(245, 198, 120, 0.36)" },
-          { bg: "linear-gradient(148deg, #13222b 0%, #244354 54%, #162934 100%)", foil: "#e8c882", foilSoft: "rgba(232, 200, 130, 0.34)" }
-        ],
-        [
-          { bg: "linear-gradient(148deg, #390a14 0%, #73162a 54%, #490d1b 100%)", foil: "#ffd68a", foilSoft: "rgba(255, 214, 138, 0.36)" },
-          { bg: "linear-gradient(148deg, #3c140e 0%, #7c2c1d 54%, #4f1a11 100%)", foil: "#f8ce8a", foilSoft: "rgba(248, 206, 138, 0.36)" }
-        ],
-        [
-          { bg: "linear-gradient(148deg, #331907 0%, #743912 54%, #49230b 100%)", foil: "#ffdc95", foilSoft: "rgba(255, 220, 149, 0.36)" },
-          { bg: "linear-gradient(148deg, #27182b 0%, #523059 54%, #331d38 100%)", foil: "#f6cf8a", foilSoft: "rgba(246, 207, 138, 0.35)" }
-        ],
-        [
-          { bg: "linear-gradient(148deg, #261b33 0%, #4a3363 54%, #302141 100%)", foil: "#f7dfb6", foilSoft: "rgba(247, 223, 182, 0.35)" },
-          { bg: "linear-gradient(148deg, #152b23 0%, #2b5446 54%, #1b382e 100%)", foil: "#f4d7a0", foilSoft: "rgba(244, 215, 160, 0.35)" }
-        ],
-        [
-          { bg: "linear-gradient(148deg, #0d1f3a 0%, #1a4173 54%, #102a4e 100%)", foil: "#dbeafe", foilSoft: "rgba(219, 234, 254, 0.34)" },
-          { bg: "linear-gradient(148deg, #102a36 0%, #1d5066 54%, #143646 100%)", foil: "#f5d79b", foilSoft: "rgba(245, 215, 155, 0.34)" }
-        ]
-      ];
-
-      const COVER_ARCHETYPES = ["imperial", "swiss", "atelier", "modernist"];
-
-      function hashBookKey(str) {
-        let h = 2166136261;
-        const s = String(str || "book");
-        for (let i = 0; i < s.length; i++) {
-          h ^= s.charCodeAt(i);
-          h = Math.imul(h, 16777619);
-        }
-        return h >>> 0;
+      function getCoverImageSrc(book) {
+        if (book.cover_image) return "./" + String(book.cover_image).replace(/^\\.?\\//, "");
+        return "./covers/" + encodeURIComponent(book.slug || "") + ".jpg";
       }
 
-      function pickBookEmblemSvg(book, catIdx, foil) {
-        const hay = normalizeSearch((book.title || "") + " " + (book.tags || []).join(" "));
-        const stroke = escapeHtml(foil || "#f6cf7f");
-        if (/(thien |an lac|hanh phuc|le song|dao duc|tinh lang|minh niem|\\btam\\b|\\bphat\\b|\\bdao\\b)/.test(hay) || catIdx === 4) {
-          return '<svg viewBox="0 0 64 64" fill="none" stroke="' + stroke + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 10c7 9 7 21 0 30-7-9-7-21 0-30z"/><path d="M32 40C20 35 12 25 14 15c10 3 16 12 18 25z"/><path d="M32 40c12-5 20-15 18-25-10 3-16 12-18 25z"/><path d="M12 46c7 4 14 5 20 5s13-1 20-5"/><circle cx="32" cy="54" r="2.2" fill="' + stroke + '"/></svg>';
+      function buildOriginalCoverHtml(book, mode) {
+        const src = getCoverImageSrc(book);
+        const alt = "Bìa sách gốc " + String(book.title || "");
+        if (mode === "flip") {
+          return (
+            '<div class="fb-cover-original">' +
+              '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" />' +
+            '</div>'
+          );
         }
-        if (/(tien|giau|trieu phu|ty phu|kinh doanh|tai chinh|dau tu|khoi nghiep|bi ngo)/.test(hay) || catIdx === 1) {
-          return '<svg viewBox="0 0 64 64" fill="none" stroke="' + stroke + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 46h40M16 40l4-20 12 10 12-10 4 20H16z"/><circle cx="20" cy="16" r="2.4" fill="' + stroke + '"/><circle cx="32" cy="12" r="2.8" fill="' + stroke + '"/><circle cx="44" cy="16" r="2.4" fill="' + stroke + '"/><path d="M20 52h24"/></svg>';
-        }
-        if (/(ban hang|thuyet phuc|thoi mien|giao tiep|ngon tu|noi truoc|khach hang|\\bnoi\\b)/.test(hay) || catIdx === 2 || catIdx === 5) {
-          return '<svg viewBox="0 0 64 64" fill="none" stroke="' + stroke + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="32" r="10"/><path d="M38 22a16 16 0 0 1 0 20M45 16a24 24 0 0 1 0 32"/><path d="M16 48c4-5 12-5 16 0"/><circle cx="24" cy="32" r="3" fill="' + stroke + '"/></svg>';
-        }
-        if (/(tu duy|tam ly|nao|phi ly tri|tri tue|xuc cam)/.test(hay) || catIdx === 0) {
-          return '<svg viewBox="0 0 64 64" fill="none" stroke="' + stroke + '" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="19"/><polygon points="32,12 38,26 52,32 38,38 32,52 26,38 12,32 26,26"/><circle cx="32" cy="32" r="3.5" fill="' + stroke + '"/></svg>';
-        }
-        if (/(thoi quen|hanh dong|nang suat|lanh dao|vi dai|vuot|thanh cong|binh minh|tai nang)/.test(hay) || catIdx === 3) {
-          return '<svg viewBox="0 0 64 64" fill="none" stroke="' + stroke + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 48L26 22l9 13 7-9 12 22H10z"/><path d="M32 10v6M20 14l4 4M44 14l-4 4"/><circle cx="32" cy="20" r="2.5" fill="' + stroke + '"/></svg>';
-        }
-        return '<svg viewBox="0 0 64 64" fill="none" stroke="' + stroke + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18c8-3 15-1 20 4 5-5 12-7 20-4v28c-8-3-15-1-20 4-5-5-12-7-20-4V18z"/><path d="M32 22v28M20 26h6M38 26h6M20 33h6M38 33h6"/></svg>';
-      }
-
-      const SHORT_CAT_LABELS = [
-        "TƯ DUY",
-        "KINH DOANH",
-        "BÁN HÀNG",
-        "NĂNG SUẤT",
-        "TÂM HỒN",
-        "GIAO TIẾP"
-      ];
-
-      function buildCoverArtworkHtml(book, mode) {
-        const catIdx = getCategoryIndex(book.category);
-        const h = hashBookKey((book.slug || "") + "|" + (book.title || ""));
-        const paletteList = COVER_PALETTES_BY_CAT[catIdx] || COVER_PALETTES_BY_CAT[0];
-        const pal = paletteList[h % paletteList.length];
-        const arch = COVER_ARCHETYPES[(h >> 3) % COVER_ARCHETYPES.length];
-        const emblemSvg = pickBookEmblemSvg(book, catIdx, pal.foil);
-        const titleStr = String(book.title || "Sách Tinh Hoa").trim();
-        const monogram = escapeHtml(titleStr.charAt(0).toUpperCase() || "T");
-        const shortCat = SHORT_CAT_LABELS[catIdx] || "TINH HOA";
-        const authorTxt = (book.author && book.author !== "Đang cập nhật") ? book.author : "Tủ Sách Tinh Hoa";
-
-        let titlePx = "0.94rem";
-        if (mode !== "flip") {
-          if (titleStr.length <= 18) titlePx = "1.06rem";
-          else if (titleStr.length <= 34) titlePx = "0.92rem";
-          else titlePx = "0.8rem";
-        }
-
-        const extraCls = mode === "flip" ? " fb-cover-designer" : "";
-        const styleVar = "--cover-bg:" + pal.bg + ";--cover-foil:" + pal.foil + ";--cover-foil-soft:" + pal.foilSoft + ";";
-        const patternId = "pat_" + (h % 99999) + "_" + (mode === "flip" ? "f" : "c");
-
         return (
-          '<div class="book-cover-face cover-arch-' + arch + extraCls + '" style="' + styleVar + '">' +
+          '<div class="book-cover-frame">' +
             '<div class="book-spine-crease"></div>' +
-            '<div class="cover-gloss"></div>' +
-            '<div class="cover-inner-frame"></div>' +
-            '<div class="cover-monogram-wm">' + monogram + '</div>' +
-            '<svg class="cover-pattern-svg" viewBox="0 0 160 220" preserveAspectRatio="none" aria-hidden="true">' +
-              '<defs><pattern id="' + patternId + '" width="24" height="24" patternUnits="userSpaceOnUse">' +
-                '<circle cx="12" cy="12" r="1.2" fill="' + escapeHtml(pal.foil) + '"/>' +
-                '<path d="M0 12H24M12 0V24" stroke="' + escapeHtml(pal.foil) + '" stroke-width="0.3" opacity="0.5"/>' +
-              '</pattern></defs>' +
-              '<rect width="160" height="220" fill="url(#' + patternId + ')"/>' +
-            '</svg>' +
-            '<div class="cover-top-line"><span>' + escapeHtml(shortCat) + '</span><span>TINH HOA</span></div>' +
-            '<div class="cover-emblem-wrap">' + emblemSvg + '</div>' +
-            '<div class="cover-title-block">' +
-              '<div class="cover-title-text" style="' + (mode !== "flip" ? ("font-size:" + titlePx + ";") : "") + '">' + escapeHtml(titleStr) + '</div>' +
-              '<div class="cover-divider"></div>' +
-            '</div>' +
-            '<div class="cover-footer-block">' +
-              '<div class="cover-author-text">' + escapeHtml(authorTxt) + '</div>' +
-            '</div>' +
+            '<img class="book-cover-img" src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" loading="lazy" decoding="async" />' +
           '</div>'
         );
       }
@@ -2163,12 +1885,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
             return (
               '<article class="book-card ' + (isCurrentPlaying ? "is-playing" : "") + '" data-slug="' + escapeHtml(slug) + '">' +
-                '<div class="book-cover-stage" data-action="open-flipbook" data-slug="' + escapeHtml(slug) + '" title="Bấm để mở Sách Lật 3D">' +
-                  '<span class="stage-pill stage-pill-left">' + (book.has_audio ? "🎙️ MP3" : "🔊 Audio") + '</span>' +
-                  '<span class="stage-pill stage-pill-right">✨ Sách 3D</span>' +
-                  '<div class="book-3d-cover">' + buildCoverArtworkHtml(book, "card") + '</div>' +
+                '<div class="book-cover-stage" data-action="open-flipbook" data-slug="' + escapeHtml(slug) + '" title="Bấm vào bìa sách để mở Sách Lật 3D">' +
+                  '<div class="book-3d-cover">' + buildOriginalCoverHtml(book, "card") + '</div>' +
                   '<div class="cover-stage-shelf"></div>' +
-                  '<span class="cover-hover-cue">✨ Bấm để Lật Sách 3D</span>' +
                 '</div>' +
                 '<div class="book-card-body">' +
                   '<div>' +
@@ -2477,10 +2196,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
         const pagesHtml = [];
 
-        // Trang 1: Bìa cứng thiết kế đồng bộ với ảnh bìa ngoài trang chủ
+        // Trang 1: Giữ nguyên ảnh bìa sách gốc
         pagesHtml.push(
           '<div class="fb-page" data-density="hard">' +
-            buildCoverArtworkHtml(book, "flip") +
+            buildOriginalCoverHtml(book, "flip") +
           '</div>'
         );
 
@@ -3323,12 +3042,15 @@ def build_web() -> None:
     # KHÔNG xuất drive_view_url / drive_download_url / drive_url để tuyệt đối không cho phép mở trực tiếp file Drive gốc
     web_books: List[Dict[str, Any]] = []
     pdfs_dir = BASE_DIR / "pdfs"
+    covers_dir = BASE_DIR / "covers"
     for book in raw_books:
         slug = (book.get("slug") or "").strip()
         mp3_file = AUDIO_DIR / f"{slug}.mp3"
         has_valid_mp3 = mp3_file.exists() and mp3_file.stat().st_size > 1024
         pdf_file = pdfs_dir / f"{slug}.pdf"
         has_local_pdf = pdf_file.exists() and pdf_file.stat().st_size > 1024
+        cover_file = covers_dir / f"{slug}.jpg"
+        has_cover_img = cover_file.exists() and cover_file.stat().st_size > 512
 
         clean_item: Dict[str, Any] = {
             "order": book.get("order", 0),
@@ -3356,6 +3078,7 @@ def build_web() -> None:
             "audio_voice": book.get("audio_voice", "vi-VN-HoaiMyNeural"),
             "has_local_pdf": has_local_pdf,
             "local_pdf": f"pdfs/{slug}.pdf" if has_local_pdf else "",
+            "cover_image": f"covers/{slug}.jpg" if has_cover_img else "",
         }
         if has_valid_mp3:
             clean_item["audio_size_kb"] = round(mp3_file.stat().st_size / 1024, 1)
