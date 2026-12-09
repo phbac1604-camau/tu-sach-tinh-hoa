@@ -285,7 +285,28 @@ class PdfExtractionResult:
     is_scanned_pdf: bool = False
     needs_gemini_file_upload: bool = False
     toc_entries: List[str] = field(default_factory=list)
+    candidate_terms: List[str] = field(default_factory=list)
     sampled_text: str = ""
+
+
+def _extract_candidate_terms(toc_entries: List[str], sampled_text: str) -> List[str]:
+    candidates: List[str] = []
+    seen: set[str] = set()
+    # Ưu tiên lấy cụm danh từ riêng / thuật ngữ từ Mục lục và văn bản thực tế
+    for item in toc_entries[:30]:
+        cleaned = re.sub(r"\(Tr\.\d+\)", "", item).strip(" .:-–—")
+        cleaned = re.sub(r"^(?:Tr\.\d+:\s*)", "", cleaned).strip()
+        if len(cleaned) >= 4 and cleaned.lower() not in seen:
+            seen.add(cleaned.lower())
+            candidates.append(cleaned)
+    for m in re.finditer(r"\b([A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ0-9]+){1,3})\b", sampled_text[:25000]):
+        term = m.group(1).strip()
+        if 5 <= len(term) <= 45 and term.lower() not in seen and "chương" not in term.lower():
+            seen.add(term.lower())
+            candidates.append(term)
+        if len(candidates) >= 25:
+            break
+    return candidates
 
 
 def _clean_page_lines(raw_text: str, repeated_noise: set[str]) -> List[str]:
@@ -304,8 +325,8 @@ def _clean_page_lines(raw_text: str, repeated_noise: set[str]) -> List[str]:
     return kept
 
 
-def extract_structured_pdf(pdf_path: Path, max_chars: int = 55000, min_chars_for_text: int = 500) -> PdfExtractionResult:
-    """Bóc tách mục lục + văn bản tinh lọc trải đều toàn bộ sách bằng PyMuPDF."""
+def extract_structured_pdf(pdf_path: Path, max_chars: int = 50000, min_chars_for_text: int = 500) -> PdfExtractionResult:
+    """Bóc tách mục lục + văn bản tinh lọc trải đều toàn bộ sách (25.000-50.000 ký tự) bằng PyMuPDF."""
     doc = pymupdf.open(str(pdf_path))
     try:
         num_pages = len(doc)
@@ -360,25 +381,35 @@ def extract_structured_pdf(pdf_path: Path, max_chars: int = 55000, min_chars_for
                 sampled_text="",
             )
 
-        # Lấy mẫu trải đều từ Lời nói đầu -> các phần giữa -> Kết luận tối đa max_chars
+        # Lấy mẫu trải đều từ Lời nói đầu -> các phần giữa -> Kết luận (hướng tới 25.000-50.000 ký tự)
         front_end = min(num_pages, 18)
         back_start = max(front_end, num_pages - 14)
 
         selected_indices: List[int] = list(range(0, front_end))
         middle_pages = list(range(front_end, back_start))
         if middle_pages:
-            # Chọn đều các trang giữa (khoảng 90 trang trải khắp thân sách)
             step = max(1, len(middle_pages) // 90)
             selected_indices.extend(middle_pages[::step])
         selected_indices.extend(range(back_start, num_pages))
 
-        # Giữ thứ tự tăng dần không trùng
         seen_idx: set[int] = set()
         ordered_indices: List[int] = []
         for i in selected_indices:
             if i not in seen_idx and cleaned_pages[i].strip():
                 seen_idx.add(i)
                 ordered_indices.append(i)
+
+        # Nếu lượng chữ thu được chưa chạm ngưỡng 25.000 ký tự mà sách còn trang giữa -> bổ sung đều thêm trang
+        est_len = sum(len(cleaned_pages[i]) for i in ordered_indices)
+        if est_len < 28000 and middle_pages:
+            for extra_i in middle_pages:
+                if extra_i not in seen_idx and cleaned_pages[extra_i].strip():
+                    seen_idx.add(extra_i)
+                    ordered_indices.append(extra_i)
+                    est_len += len(cleaned_pages[extra_i])
+                    if est_len >= 46000:
+                        break
+            ordered_indices.sort()
 
         sections: List[str] = []
         if toc_entries:
@@ -395,13 +426,16 @@ def extract_structured_pdf(pdf_path: Path, max_chars: int = 55000, min_chars_for
             sections.append(block)
             used_chars += len(block)
 
+        sampled = "\n".join(sections)
+        cand_terms = _extract_candidate_terms(toc_entries, sampled)
         return PdfExtractionResult(
             page_count=num_pages,
             clean_char_count=total_clean_chars,
             is_scanned_pdf=False,
             needs_gemini_file_upload=False,
             toc_entries=toc_entries,
-            sampled_text="\n".join(sections),
+            candidate_terms=cand_terms,
+            sampled_text=sampled,
         )
     finally:
         doc.close()

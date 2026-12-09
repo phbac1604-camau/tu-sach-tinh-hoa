@@ -69,10 +69,9 @@ SAMPLE_BOOKS = [
                 "Đánh giá quyết định quan trọng bằng bảng tiêu chí khách quan thay vì chỉ dựa vào cảm giác quen thuộc hay ấn tượng ban đầu."
             ],
             "audio_script": (
-                "Chào mừng bạn đến với Tủ Sách Tinh Hoa Phạm Hoàng. Hôm nay, chúng ta cùng khám phá kiệt tác "
-                "Tư duy nhanh và chậm của nhà tâm lý học đoạt giải Nobel Kinh tế Daniel Kahneman. "
-                "Bạn đã bao giờ tự hỏi vì sao những người thông minh nhất vẫn mắc phải những sai lầm ngớ ngẩn trong đầu tư, "
-                "mua sắm hay đánh giá con người hay chưa? Câu trả lời nằm ở cấu trúc kỳ diệu nhưng cũng đầy cạm bẫy của bộ não chúng ta. "
+                "Tại sao những người thông minh nhất vẫn mắc phải những sai lầm ngớ ngẩn trong đầu tư, "
+                "mua sắm hay đánh giá con người? Trong kiệt tác Tư duy nhanh và chậm, nhà tâm lý học đoạt giải Nobel Kinh tế Daniel Kahneman "
+                "đã chỉ ra câu trả lời nằm ở cấu trúc kỳ diệu nhưng cũng đầy cạm bẫy của bộ não chúng ta. "
                 "Daniel Kahneman chỉ ra rằng tâm trí con người được điều khiển bởi hai nhân vật. "
                 "Nhân vật thứ nhất là Hệ thống một, tư duy nhanh. Nó hoạt động hoàn toàn tự động, không tốn sức lực, dựa trên bản năng, cảm xúc và kinh nghiệm quen thuộc. "
                 "Nhờ Hệ thống một, bạn nhận ra ngay nét giận dữ trên gương mặt người đối diện hay phanh xe kịp thời khi có chướng ngại vật. "
@@ -90,8 +89,7 @@ SAMPLE_BOOKS = [
                 "Làm sao để ứng dụng cuốn sách này ngay hôm nay? Bạn không thể tắt bỏ Hệ thống một, nhưng bạn có thể nhận diện những khoảnh khắc nguy hiểm để đánh thức Hệ thống hai. "
                 "Trước mỗi quyết định lớn, hãy chậm lại, viết các tiêu chí đánh giá ra giấy để thoát khỏi cảm tính. "
                 "Hãy tập thói quen khám nghiệm trước thất bại bằng cách tự hỏi: nếu kế hoạch này đổ vỡ sau sáu tháng nữa, nguyên nhân thực sự sẽ là gì? "
-                "Khi biết nghi ngờ trực giác đúng lúc và rèn luyện kỷ luật tư duy phản biện, bạn sẽ nắm lại quyền làm chủ vận mệnh trí tuệ của chính mình. "
-                "Cảm ơn bạn đã lắng nghe tại Tủ Sách Tinh Hoa Phạm Hoàng."
+                "Khi biết nghi ngờ trực giác đúng lúc và rèn luyện kỷ luật tư duy phản biện, bạn sẽ nắm lại quyền làm chủ vận mệnh trí tuệ của chính mình."
             )
         }
     },
@@ -134,11 +132,9 @@ SAMPLE_BOOKS = [
                 "Thực hành bộ 3 câu hỏi quyền năng mỗi sáng: Mình biết ơn điều gì nhất? Mình tự hào về điều gì? Hôm nay mình cam kết hoàn thành xuất sắc việc gì?"
             ],
             "audio_script": (
-                "Chào mừng bạn đến với Tủ Sách Tinh Hoa Phạm Hoàng. Trong bản tóm tắt hôm nay, chúng ta cùng thắp lên nguồn năng lượng mạnh mẽ "
-                "từ cuốn sách kinh điển Đánh thức con người phi thường trong bạn của bậc thầy huấn luyện tiềm năng con người Tony Robbins. "
-                "Thông điệp xuyên suốt cuốn sách vô cùng rõ ràng: không phải hoàn cảnh, mà chính những quyết định của bạn mới là thứ định hình nên số phận của bạn. "
-                "Tony Robbins mở đầu bằng câu hỏi: điều gì tạo nên sự khác biệt lâu dài giữa người thành tựu phi thường và người sống dưới mức tiềm năng? "
-                "Đó không phải là may mắn, mà là ba bước chuyển hóa cốt lõi. "
+                "Điều gì tạo nên sự khác biệt lâu dài giữa người đạt thành tựu phi thường và người sống dưới mức tiềm năng? "
+                "Trong cuốn Đánh thức con người phi thường trong bạn, Tony Robbins khẳng định: không phải hoàn cảnh, mà chính những quyết định của bạn mới là thứ định hình nên số phận. "
+                "Ông mở đầu bằng câu hỏi cốt lõi về ba bước chuyển hóa quyết định cuộc đời. "
                 "Bước một, nâng cao tiêu chuẩn của chính bạn. Con người hiếm khi đạt được những gì họ chỉ mong ước, nhưng họ luôn đạt được những gì họ xem là điều bắt buộc phải có. "
                 "Bước hai, thay đổi hệ thống niềm tin giới hạn. Niềm tin giống như chiếc bàn có bốn chân được củng cố bởi các trải nghiệm tham chiếu; "
                 "khi bạn chủ động nạp vào những trải nghiệm mới và niềm tin kiến tạo, bạn mở khóa toàn bộ nguồn lực ngủ quên. "
@@ -152,10 +148,9 @@ SAMPLE_BOOKS = [
                 "Bộ não luôn trả lời đúng câu hỏi bạn đặt ra. Nếu bạn hỏi tại sao mình luôn thất bại, não sẽ tìm ra hàng chục lý do chứng minh bạn kém cỏi. "
                 "Ngược lại, khi bạn hỏi làm thế nào để mình biến thử thách này thành bàn đạp lớn nhất cuộc đời, trí tuệ sáng tạo lập tức khai mở. "
                 "Kết hợp với tư thế cơ thể hiên ngang, hơi thở sâu và vốn từ vựng giàu sinh lực, bạn có thể chuyển hóa cảm xúc chỉ trong vài chục giây. "
-                "Ngay sau khi nghe xong bản tóm tắt này, Tony Robbins khuyên bạn đừng bao giờ rời khỏi khoảnh khắc ra quyết định mà không thực hiện ngay một hành động cụ thể. "
+                "Tony Robbins khẳng định đừng bao giờ rời khỏi khoảnh khắc ra quyết định mà không thực hiện ngay một hành động cụ thể. "
                 "Hãy chọn một mục tiêu quan trọng nhất của bạn trong năm nay, gọi một cuộc điện thoại, viết trang kế hoạch đầu tiên hoặc xóa bỏ ngay một thói quen gây xao nhãng. "
-                "Con người phi thường vốn đã ở sẵn bên trong bạn, chỉ chờ một quyết định dứt khoát để bừng tỉnh. "
-                "Cảm ơn bạn đã đồng hành cùng Tủ Sách Tinh Hoa Phạm Hoàng."
+                "Con người phi thường vốn đã ở sẵn bên trong bạn, chỉ chờ một quyết định dứt khoát để bừng tỉnh."
             )
         }
     },
@@ -198,10 +193,8 @@ SAMPLE_BOOKS = [
                 "Đặt lịch trò chuyện 15 phút với 2 khách hàng tốt nhất để hỏi: 'Thử thách lớn nhất sắp tới của anh/chị là gì và chúng tôi có thể hỗ trợ sâu hơn ở điểm nào?'."
             ],
             "audio_script": (
-                "Chào mừng bạn đến với Tủ Sách Tinh Hoa Phạm Hoàng. Hôm nay chúng ta cùng nghiên cứu một cuốn sách kinh doanh cực kỳ thực chiến, "
-                "hài hước và sắc bén mang tên Kế hoạch Bí ngô của tác giả Mike Michalowicz. "
-                "Nếu bạn đang điều hành một doanh nghiệp, một đội nhóm hay phát triển sự nghiệp tự do mà luôn cảm thấy làm việc quần quật từ sáng đến khuya "
-                "nhưng lợi nhuận vẫn giậm chân tại chỗ, thì cuốn sách này chính là liều thuốc giải cứu dành cho bạn. "
+                "Nếu bạn đang điều hành một doanh nghiệp hay một đội nhóm mà luôn cảm thấy làm việc quần quật từ sáng đến khuya "
+                "nhưng lợi nhuận vẫn giậm chân tại chỗ, thì Kế hoạch Bí ngô của Mike Michalowicz chính là liều thuốc giải cứu trực diện dành cho bạn. "
                 "Mike Michalowicz lấy cảm hứng từ những người nông dân trồng được những quả bí ngô khổng lồ nặng hàng trăm ký lô gam. "
                 "Họ không chăm sóc giống như cách trồng bí thông thường. Quy trình của họ gồm năm bước sống còn. "
                 "Một là chọn đúng hạt giống đột biến có tiềm năng phát triển vượt trội chứ không gieo hạt đại trà. "
@@ -221,8 +214,7 @@ SAMPLE_BOOKS = [
                 "với chất lượng vượt xa mong đợi. Bởi vì những khách hàng tinh hoa luôn có mạng lưới quan hệ cùng đẳng cấp, "
                 "chính họ sẽ thu hút thêm hàng loạt khách hàng hạng A mới tìm đến với bạn. "
                 "Hành động ngay hôm nay: hãy mở danh sách khách hàng hoặc các dự án bạn đang gánh vác, khoanh tròn hai mươi phần trăm tinh hoa nhất để chăm sóc gấp đôi, "
-                "và mạnh dạn cắt tỉa một nhánh công việc đang làm bạn kiệt sức mà không tạo ra giá trị. "
-                "Cảm ơn bạn đã lắng nghe tại Tủ Sách Tinh Hoa Phạm Hoàng."
+                "và mạnh dạn cắt tỉa một nhánh công việc đang làm bạn kiệt sức mà không tạo ra giá trị."
             )
         }
     },
@@ -265,9 +257,7 @@ SAMPLE_BOOKS = [
                 "Bổ sung 1 đoạn mở đầu 'Bắt nhịp đồng cảm' mô tả chính xác vấn đề khách hàng đang trăn trở kèm 1 lời kêu gọi hành động (CTA) thật rõ ràng ở cuối bài."
             ],
             "audio_script": (
-                "Chào mừng bạn đến với Tủ Sách Tinh Hoa Phạm Hoàng. Hôm nay chúng ta cùng khám phá bí mật của những bậc thầy thuyết phục "
-                "qua cuốn sách nổi tiếng Thôi miên bằng ngôn từ của tác giả Joe Vitale. "
-                "Nghe đến hai chữ thôi miên, nhiều người lầm tưởng đây là thủ thuật ép buộc ai đó làm điều họ không muốn. "
+                "Nghe đến hai chữ thôi miên trong cuốn Thôi miên bằng ngôn từ của Joe Vitale, nhiều người lầm tưởng đây là thủ thuật ép buộc ai đó làm điều họ không muốn. "
                 "Joe Vitale khẳng định điều ngược lại: thôi miên bằng ngôn từ thực chất là trạng thái tập trung sự chú ý có chủ đích. "
                 "Giữa thế giới ngập tràn thông tin, khách hàng và độc giả luôn lướt qua mọi thứ trong trạng thái phân tâm. "
                 "Nhiệm vụ của người viết, người bán hàng hay nhà lãnh đạo là dùng ngôn từ trong sáng, chân thành và cuốn hút "
@@ -287,8 +277,7 @@ SAMPLE_BOOKS = [
                 "Cuối cùng, Joe Vitale nhắc nhở rằng sự rõ ràng luôn chiến thắng sự hoa mỹ. Hãy viết như đang trò chuyện tâm tình với một người bạn thân, "
                 "dùng câu văn ngắn gọn, đoạn văn thoáng đãng, và luôn kết thúc bằng một lời kêu gọi hành động rõ ràng kèm lý do vì sao họ nên bắt đầu ngay hôm nay. "
                 "Ngay bây giờ, bạn hãy mở lại bài giới thiệu sản phẩm hoặc bức thư công việc quan trọng nhất của mình, "
-                "đổi góc nhìn từ chúng tôi sang bạn, gọt bỏ những từ ngữ sáo rỗng và thổi vào đó một bức tranh lợi ích sống động. "
-                "Cảm ơn bạn đã lắng nghe tại Tủ Sách Tinh Hoa Phạm Hoàng."
+                "đổi góc nhìn từ chúng tôi sang bạn, gọt bỏ những từ ngữ sáo rỗng và thổi vào đó một bức tranh lợi ích sống động."
             )
         }
     },
@@ -331,9 +320,9 @@ SAMPLE_BOOKS = [
                 "Thực hiện một hành động tử tế hoặc phụng sự trọn tâm cho người thân, đồng nghiệp hay cộng đồng hôm nay mà không toan tính nhận lại."
             ],
             "audio_script": (
-                "Chào mừng bạn đến với Tủ Sách Tinh Hoa Phạm Hoàng. Khép lại chuỗi năm tác phẩm nền tảng hôm nay là một cuốn sách nhỏ bé về số trang "
-                "nhưng vĩ đại bậc nhất trong lịch sử nhân loại, cuốn Đi tìm lẽ sống của bác sĩ tâm thần học người Áo Viktor Frankl. "
-                "Cuốn sách không được viết trong phòng nghiên cứu êm ấm, mà được chưng cất bằng máu, nước mắt và nghị lực phi thường "
+                "Tại sao cùng chịu đựng một hoàn cảnh tàn khốc như nhau trong trại tập trung Auschwitz, có những người gục ngã rất nhanh dù thể chất khỏe mạnh, "
+                "trong khi những người mảnh khảnh hơn lại giữ được ánh sáng nhân phẩm và sống sót đến ngày tự do? "
+                "Cuốn Đi tìm lẽ sống của bác sĩ tâm thần học người Áo Viktor Frankl không được viết trong phòng nghiên cứu êm ấm, mà được chưng cất bằng máu, nước mắt và nghị lực phi thường "
                 "trong những năm tháng tác giả bị giam cầm tại các trại tập trung phát xít khắc nghiệt nhất Thế chiến thứ hai. "
                 "Giữa nơi cái chết rình rập từng giờ, gia đình ly tán, đói rét và sự sỉ nhục tước đi mọi tài sản, tên tuổi lẫn hy vọng thông thường, "
                 "Viktor Frankl vừa là một tù nhân mang mã số, vừa quan sát tâm lý con người bằng đôi mắt của một thầy thuốc nhân từ. "
@@ -352,8 +341,7 @@ SAMPLE_BOOKS = [
                 "Càng nhắm thẳng vào chúng, bạn càng dễ hụt hẫng và rơi vào trạng thái trống rỗng hiện sinh. "
                 "Hãy quên bớt cái tôi nhỏ bé để dấn thân cho một lý tưởng tử tế hoặc chăm lo cho người mình thương yêu, "
                 "rồi hạnh phúc và thành công sẽ tự tìm đến đậu trên vai bạn một cách tự nhiên nhất. "
-                "Hôm nay, giữa bộn bề lo toan, hãy dành vài phút lắng lòng tự hỏi: cuộc đời đang trao gửi cho bạn trách nhiệm yêu thương và cống hiến nào? "
-                "Cảm ơn bạn đã lắng nghe tại Tủ Sách Tinh Hoa Phạm Hoàng."
+                "Hôm nay, giữa bộn bề lo toan, hãy dành vài phút lắng lòng tự hỏi: cuộc đời đang trao gửi cho bạn trách nhiệm yêu thương và cống hiến nào?"
             )
         }
     },

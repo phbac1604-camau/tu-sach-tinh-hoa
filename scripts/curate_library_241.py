@@ -275,44 +275,6 @@ def nfc(text: str) -> str:
     return unicodedata.normalize("NFC", text or "").strip()
 
 
-def build_curated_card(title: str, author: str, category: str, core: str) -> Dict[str, Any]:
-    summary_lines = [
-        core,
-        f"Tác phẩm '{title}' của {author} mang đến hệ thống tư duy và bài học thực hành sâu sắc thuộc nhóm {category}.",
-        "Bạn có thể đọc ngay Ấn bản Sách Lật 3D hoặc chuyển sang Chế độ xem Drive chuẩn để xem toàn văn file PDF gốc.",
-    ]
-    key_points = [
-        f"Tư tưởng trung tâm: {core}",
-        f"Góc nhìn chuyên sâu thuộc lĩnh vực {category} được {author} đúc kết qua trải nghiệm thực tế.",
-        "Nhận diện những thói quen và lối mòn cũ đang kìm hãm bước tiến của bản thân hoặc đội ngũ.",
-        "Thiết lập nguyên tắc hành động rõ ràng, nhất quán và đo lường được kết quả từng tuần.",
-        "Kết hợp giữa tư duy hệ thống và thực hành kỷ luật để chuyển hóa tri thức thành giá trị thật.",
-    ]
-    action_steps = [
-        f"Mở Sách Lật 3D hoặc Chế độ xem Drive chuẩn để đọc lướt mục lục và chọn 1 chương tâm đắc nhất trong '{title}'.",
-        "Ghi chú lại 1 nguyên lý cốt lõi nhất từ cuốn sách và thử áp dụng ngay vào công việc hoặc giao tiếp hôm nay.",
-        "Đánh dấu trạng thái 'Đang nghe' hoặc '❤️ Tâm đắc' để quay lại ôn tập định kỳ trên Tủ Sách Tinh Hoa.",
-    ]
-    script = (
-        f"Chào mừng bạn đến với Tủ Sách Tinh Hoa Phạm Hoàng. Hôm nay chúng ta cùng khám phá cuốn sách "
-        f"{title} của tác giả {author}, thuộc chuyên mục {category}. "
-        f"Thông điệp cốt lõi mà tác phẩm gửi gắm rất rõ ràng: {core} "
-        f"Trong nhịp sống hối hả hiện nay, nhiều người thường bị cuốn theo thói quen cũ mà quên dừng lại kiểm chứng hiệu quả. "
-        f"Cuốn sách gợi mở cho chúng ta cách nhìn thấu đáo hơn vào bản chất vấn đề, tách biệt giữa điều quan trọng thực sự "
-        f"với những xao nhãng vụn vặt, từ đó thiết kế những bước hành động cụ thể, nhẹ nhàng nhưng bền bỉ mỗi ngày. "
-        f"Ngay sau khi nghe bản dẫn đọc này, bạn hãy mở khung đọc sách trên màn hình để khám phá toàn văn ấn phẩm gốc, "
-        f"và chọn cho mình một hành động nhỏ có thể thực hiện ngay trong ngày hôm nay. "
-        f"Cảm ơn bạn đã lắng nghe tại Tủ Sách Tinh Hoa Phạm Hoàng."
-    )
-    return {
-        "core_message": nfc(core),
-        "three_line_summary": [nfc(x) for x in summary_lines],
-        "key_points": [nfc(x) for x in key_points],
-        "action_steps": [nfc(x) for x in action_steps],
-        "audio_script": nfc(script),
-    }
-
-
 def main() -> None:
     cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     raw_data = json.loads(RAW_JSON_PATH.read_text(encoding="utf-8"))
@@ -324,15 +286,6 @@ def main() -> None:
         for b in prev_data.get("books", []):
             if b.get("slug"):
                 prev_by_slug[b["slug"]] = b
-
-    # 5 cuốn đã có Thẻ tri thức chuyên sâu từ đầu -> giữ trọn nội dung tinh hoa của 5 cuốn này
-    preserve_slugs = {
-        "tu-duy-nhanh-va-cham",
-        "danh-thuc-con-nguoi-phi-thuong-trong-ban",
-        "ke-hoach-bi-ngo",
-        "thoi-mien-bang-ngon-tu",
-        "di-tim-le-song",
-    }
 
     final_books: List[Dict[str, Any]] = []
     for idx, raw in enumerate(raw_books, start=1):
@@ -348,49 +301,17 @@ def main() -> None:
         if has_mp3:
             merged["audio_size_kb"] = round(mp3_path.stat().st_size / 1024, 1)
 
-        if slug in preserve_slugs and prev.get("knowledge_card"):
-            card = prev["knowledge_card"]
-            # Sửa chính tả tác giả Daniel Kahneman nếu raw file ghi nhầm Kehlmann
-            if slug == "tu-duy-nhanh-va-cham":
-                merged["author"] = "Daniel Kahneman"
-                merged["title"] = "Tư duy nhanh và chậm"
-            else:
-                merged["title"] = prev.get("title") or merged["title"]
-                merged["author"] = prev.get("author") or merged["author"]
-            merged["category"] = prev.get("category") or merged.get("category", CAT_MINDSET)
-            merged["tags"] = prev.get("tags") or ["Tủ Sách Tinh Hoa", merged["category"].split("&")[0].strip()]
-            merged["core_message"] = card.get("core_message", "")
-            merged["summary_short"] = " ".join(card.get("three_line_summary", []))
-            merged["key_points"] = card.get("key_pillars", [])
-            merged["action_steps"] = card.get("immediate_actions", [])
-            merged["audio_script"] = card.get("audio_script", "")
-            merged["knowledge_card"] = card
-            merged["ai_generated"] = True
-        elif slug in CURATED_CATALOG:
+        if slug in CURATED_CATALOG:
             c_title, c_author, c_cat, c_core = CURATED_CATALOG[slug]
             merged["title"] = nfc(c_title)
             merged["author"] = nfc(c_author)
             merged["category"] = nfc(c_cat)
-            merged["tags"] = [c_cat.split("&")[0].strip(), c_author.split("&")[0].strip()[:24], "Sách Tinh Hoa"]
-            c_card = build_curated_card(merged["title"], merged["author"], merged["category"], c_core)
-            merged["core_message"] = c_card["core_message"]
-            merged["summary_short"] = " ".join(c_card["three_line_summary"])
-            merged["key_points"] = c_card["key_points"]
-            merged["action_steps"] = c_card["action_steps"]
-            merged["audio_script"] = c_card["audio_script"]
-            merged["knowledge_card"] = {
-                "core_message": c_card["core_message"],
-                "three_line_summary": c_card["three_line_summary"],
-                "key_pillars": c_card["key_points"],
-                "immediate_actions": c_card["action_steps"],
-                "audio_script": c_card["audio_script"],
-            }
-            merged["ai_generated"] = True
-        else:
-            # Dự phòng nếu có file mới chưa nằm trong danh mục
-            from ai_orchestrator import apply_fallback_item
-            apply_fallback_item(merged, cfg["categories"])
-            merged["ai_generated"] = True
+            merged["tags"] = prev.get("tags") or [c_cat.split("&")[0].strip(), c_author.split("&")[0].strip()[:24], "Sách Tinh Hoa"]
+            merged.setdefault("core_message", nfc(c_core))
+
+        # Bảo toàn các bản phân tích sâu đã chạy Gemini thực tế, không tự ghép văn mẫu sáo rỗng
+        if not prev.get("deep_analyzed"):
+            merged["deep_analyzed"] = False
 
         final_books.append(merged)
 

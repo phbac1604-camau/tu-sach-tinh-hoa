@@ -2803,39 +2803,62 @@
         const actionsArr = book.action_steps || card.immediate_actions || [];
         const scriptTxt = book.audio_script || card.audio_script || "";
         const bp = book.book_blueprint || card.book_blueprint || {};
-        const paradoxTxt = bp.core_paradox_or_problem || "";
-        const conceptsArr = Array.isArray(bp.unique_concepts_models) ? bp.unique_concepts_models : [];
-        const casesArr = Array.isArray(bp.case_studies_experiments) ? bp.case_studies_experiments : [];
-        const quotesArr = Array.isArray(bp.memorable_quotes) ? bp.memorable_quotes : [];
 
-        const paradoxHtml = paradoxTxt
-          ? '<div class="kc-section"><h3>🧭 Vấn đề / Nghịch lý mở đầu</h3><p>' + escapeHtml(paradoxTxt) + '</p></div>'
+        const hookTxt = book.opening_hook_story || card.opening_hook_story || bp.core_paradox_or_problem || "";
+        const breakdownArr = Array.isArray(book.detailed_breakdown) && book.detailed_breakdown.length
+          ? book.detailed_breakdown
+          : (Array.isArray(card.detailed_breakdown) ? card.detailed_breakdown : []);
+        const appsArr = Array.isArray(book.practical_applications) && book.practical_applications.length
+          ? book.practical_applications
+          : (Array.isArray(card.practical_applications) ? card.practical_applications : []);
+        const quotesArr = Array.isArray(book.memorable_quotes) && book.memorable_quotes.length
+          ? book.memorable_quotes
+          : (Array.isArray(card.memorable_quotes) && card.memorable_quotes.length
+            ? card.memorable_quotes
+            : (Array.isArray(bp.memorable_quotes) ? bp.memorable_quotes : []));
+
+        const hookHtml = hookTxt
+          ? '<div class="kc-section"><h3>🎬 Câu chuyện mở đầu &amp; Bối cảnh</h3><p style="line-height:1.68;">' + escapeHtml(hookTxt) + '</p></div>'
           : '';
-        const conceptsHtml = conceptsArr.length
-          ? '<div class="kc-section"><h3>🧠 Khái niệm &amp; Mô hình cốt lõi</h3><ul class="kc-list">' +
-            conceptsArr.map((c) => "<li><strong>" + escapeHtml(c.name || "") + ":</strong> " + escapeHtml(c.explanation || "") + "</li>").join("") +
-            '</ul></div>'
-          : '';
-        const casesHtml = casesArr.length
-          ? '<div class="kc-section"><h3>🔬 Câu chuyện &amp; Thí nghiệm tiêu biểu trong sách</h3><ul class="kc-list">' +
-            casesArr.map((cs) => "<li><strong>" + escapeHtml(cs.title || "") + ":</strong> " + escapeHtml(cs.detail_and_lesson || "") + "</li>").join("") +
-            '</ul></div>'
-          : '';
+
+        const breakdownHtml = breakdownArr.length
+          ? '<div class="kc-section"><h3>🏛️ Phân tích chi tiết từng trụ cột nội dung</h3><ol class="kc-list" style="gap:12px;">' +
+            breakdownArr.map((item) =>
+              '<li>' +
+                '<strong>' + escapeHtml(item.concept_name || "") + '</strong><br/>' +
+                '<span style="color:var(--text-secondary);"><em>Cơ chế:</em> ' + escapeHtml(item.mechanism || "") + '</span><br/>' +
+                '<span style="color:var(--accent);font-size:0.9rem;"><em>Dẫn chứng trong sách:</em> ' + escapeHtml(item.book_example || "") + '</span>' +
+              '</li>'
+            ).join("") +
+            '</ol></div>'
+          : '<div class="kc-section"><h3>🏛️ Phân tích chi tiết từng trụ cột nội dung</h3><ol class="kc-list">' + pillarsArr.map((p) => "<li>" + escapeHtml(p) + "</li>").join("") + '</ol></div>';
+
+        const appsHtml = appsArr.length
+          ? '<div class="kc-section"><h3>🚀 Hướng dẫn áp dụng thực chiến (Công việc &amp; Cuộc sống)</h3><ol class="kc-list" style="gap:12px;">' +
+            appsArr.map((a) =>
+              '<li>' +
+                '<span class="audio-ready-tag" style="margin-right:6px;">' + escapeHtml(a.domain || "Thực hành") + '</span> ' +
+                '<strong>Tình huống:</strong> ' + escapeHtml(a.situation || "") + '<br/>' +
+                '<strong>Công cụ:</strong> ' + escapeHtml(a.book_tool || "") + '<br/>' +
+                '<span style="color:var(--text-secondary);"><strong>Thực hành 5 phút:</strong> ' + escapeHtml(a.five_minute_action || "") + '</span>' +
+              '</li>'
+            ).join("") +
+            '</ol></div>'
+          : '<div class="kc-section"><h3>🚀 Hướng dẫn áp dụng thực chiến (Công việc &amp; Cuộc sống)</h3><ol class="kc-list">' + actionsArr.map((a) => "<li>" + escapeHtml(a) + "</li>").join("") + '</ol></div>';
+
         const quotesHtml = quotesArr.length
-          ? '<div class="kc-section"><h3>💬 Trích dẫn đắt giá</h3><ul class="kc-list">' +
-            quotesArr.map((q) => "<li><em>“" + escapeHtml(q) + "”</em></li>").join("") +
+          ? '<div class="kc-section"><h3>💬 Trích dẫn nguyên văn</h3><ul class="kc-list">' +
+            quotesArr.map((q) => '<li style="font-style:italic;border-left:3px solid var(--accent);padding-left:10px;list-style:none;">“' + escapeHtml(q) + '”</li>').join("") +
             '</ul></div>'
           : '';
 
         modalBodyEl.innerHTML =
+          hookHtml +
           '<div class="kc-section"><h3>💎 Thông điệp cốt lõi</h3><p class="kc-core">' + escapeHtml(book.core_message || card.core_message || "") + '</p></div>' +
-          paradoxHtml +
           '<div class="kc-section"><h3>⚡ Tóm tắt nhanh 3 dòng</h3><ul class="kc-list">' + summaryArr.map((l) => "<li>" + escapeHtml(l) + "</li>").join("") + '</ul></div>' +
-          conceptsHtml +
-          '<div class="kc-section"><h3>🏛️ Luận điểm xương sống</h3><ol class="kc-list">' + pillarsArr.map((p) => "<li>" + escapeHtml(p) + "</li>").join("") + '</ol></div>' +
-          casesHtml +
+          breakdownHtml +
+          appsHtml +
           quotesHtml +
-          '<div class="kc-section"><h3>🚀 3 Hành động áp dụng ngay</h3><ol class="kc-list">' + actionsArr.map((a) => "<li>" + escapeHtml(a) + "</li>").join("") + '</ol></div>' +
           '<div class="kc-section"><h3>🎙️ Kịch bản đọc Audio</h3><p class="kc-script">' + escapeHtml(scriptTxt) + '</p></div>';
 
         const isFav = getBookStatus(slug) === "favorite";
