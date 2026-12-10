@@ -602,7 +602,17 @@ def orchestrate_deep_analysis(
                 )
                 if with_chapters and slug:
                     import asyncio as _asyncio
-                    _asyncio.run(generate_chapters_for_books([slug], overwrite=bool(force)))
+                    try:
+                        from chapter_splitter import CHAPTERS_DATA_DIR, split_pdf_to_chapters
+                        if not extraction.is_scanned_pdf:
+                            CHAPTERS_DATA_DIR.mkdir(parents=True, exist_ok=True)
+                            sp_data = split_pdf_to_chapters(pdf_path, book)
+                            (CHAPTERS_DATA_DIR / f"{book['book_id']}.json").write_text(
+                                json.dumps(sp_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+                            )
+                    except Exception as sp_exc:
+                        print(f"  [WARN] Tách chương PDF cho {slug} bỏ qua: {sp_exc}", flush=True)
+                    _asyncio.run(generate_chapters_for_books(slugs=[slug], overwrite=bool(force)))
         except Exception as exc:
             failed += 1
             print(f"  [ERROR] '{title}': {exc}", flush=True)

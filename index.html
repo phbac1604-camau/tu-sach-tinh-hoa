@@ -602,8 +602,20 @@
     .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
 
-    .btn-pdf {
+    .btn-audiobook {
       grid-column: 1 / -1;
+      background: linear-gradient(135deg, #c25e1a 0%, #e07a38 100%);
+      border-color: #c25e1a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(224, 122, 56, 0.28);
+    }
+    .btn-audiobook:hover {
+      background: linear-gradient(135deg, #a74c10 0%, #d06725 100%);
+      border-color: #a74c10;
+      color: #ffffff;
+    }
+
+    .btn-pdf {
       background: linear-gradient(135deg, rgba(156, 102, 40, 0.12), rgba(217, 155, 78, 0.22));
       border-color: var(--accent-border);
       color: var(--accent);
@@ -1142,6 +1154,339 @@
 
     .speed-select { border: 1px solid var(--border); background: var(--bg-surface); color: var(--text-primary); padding: 5px 8px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
     .autonext-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    /* ==========================================================================
+       Giao diện Sách Nói (Chuẩn mẫu RadioSach.Com)
+       ========================================================================== */
+    .ab-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 88;
+      background: #141416;
+      color: #f4f4f5;
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .ab-backdrop.open { display: flex; }
+
+    .ab-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #141416;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 20px;
+    }
+    .ab-topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ab-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #facc15;
+      white-space: nowrap;
+    }
+    .ab-nav-filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ab-nav-select {
+      background: #232328;
+      color: #e4e4e7;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      max-width: 175px;
+      cursor: pointer;
+    }
+    .ab-back-btn {
+      background: rgba(224, 122, 56, 0.18);
+      border: 1px solid rgba(224, 122, 56, 0.52);
+      color: #fed7aa;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ab-back-btn:hover { background: #e07a38; color: #fff; }
+
+    .ab-container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 18px auto 40px;
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .ab-hero-card {
+      background: #1e1e22;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px 14px 0 0;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 205px 1fr;
+      gap: 26px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+    @media (max-width: 720px) {
+      .ab-hero-card { grid-template-columns: 1fr; padding: 18px; gap: 18px; }
+      .ab-cover-col { max-width: 205px; margin: 0 auto; }
+    }
+
+    .ab-cover-col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .ab-cover-box {
+      position: relative;
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #141416;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .ab-cover-box img { display: block; width: 100%; height: auto; object-fit: cover; }
+    .ab-duration-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(20, 20, 22, 0.9);
+      color: #facc15;
+      border: 1px solid rgba(250, 204, 21, 0.48);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      backdrop-filter: blur(4px);
+    }
+    .ab-listen-meta {
+      font-size: 0.85rem;
+      color: #d4d4d8;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+    }
+
+    .ab-meta-col { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .ab-book-title { font-size: clamp(1.38rem, 2.4vw, 1.85rem); font-weight: 800; color: #ffffff; line-height: 1.25; }
+    .ab-meta-list { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; color: #a1a1aa; }
+    .ab-meta-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ab-meta-label { color: #a1a1aa; font-weight: 600; }
+    .ab-meta-orange { color: #e07a38; font-weight: 700; }
+    .ab-summary { font-size: 0.94rem; color: #d4d4d8; line-height: 1.65; }
+    .ab-flip-pill {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 8px;
+      vertical-align: middle;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+    }
+    .ab-flip-pill:hover { background: #1e40af; }
+
+    /* Copper Audio Player (#8c583a) + Episode List (#6e4228) */
+    .ab-player-card {
+      background: #8c583a;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+    .ab-top-seek-track {
+      width: 100%;
+      line-height: 0;
+      background: rgba(0, 0, 0, 0.28);
+    }
+    .ab-seek-slider {
+      width: 100%;
+      display: block;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.24);
+      outline: none;
+      cursor: pointer;
+      margin: 0;
+    }
+    .ab-seek-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 14px;
+      border-radius: 3px;
+      background: #facc15;
+      border: 1px solid #fef08a;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+    .ab-seek-slider::-moz-range-thumb {
+      width: 16px;
+      height: 14px;
+      border-radius: 3px;
+      background: #facc15;
+      border: 1px solid #fef08a;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+
+    .ab-player-controls-box {
+      background: #8c583a;
+      padding: 12px 22px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ab-time-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-style: italic;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+    .ab-now-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 0 6px;
+    }
+    .ab-now-chapter { font-weight: 800; font-size: 0.98rem; color: #fffbeb; }
+    .ab-play-big {
+      width: 70px;
+      height: 54px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 100%);
+      color: #18181b;
+      font-size: 1.55rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32);
+      transition: transform 0.14s ease;
+    }
+    .ab-play-big:hover { transform: scale(1.05); }
+
+    .ab-sub-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: #fef3c7;
+    }
+    .ab-sub-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
+    .ab-ctrl-btn {
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff7ed;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ab-ctrl-btn:hover { background: rgba(250, 204, 21, 0.24); border-color: #facc15; }
+    .ab-speed-select {
+      background: rgba(0, 0, 0, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff7ed;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ab-switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .ab-chapters-head {
+      padding: 10px 22px;
+      background: #5b3620;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #fde68a;
+    }
+    .ab-chapters-list {
+      max-height: 360px;
+      overflow-y: auto;
+      background: #6e4228;
+      display: flex;
+      flex-direction: column;
+    }
+    .ab-chapter-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 22px;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+      background: transparent;
+      color: #f5f5f4;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: background 0.14s ease;
+    }
+    .ab-chapter-item:hover { background: rgba(255, 255, 255, 0.08); }
+    .ab-chapter-item.active {
+      background: rgba(255, 255, 255, 0.13);
+      border-left: 4px solid #facc15;
+      color: #facc15;
+      font-weight: 800;
+    }
+    .ab-ch-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .ab-ch-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ab-ch-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; font-size: 0.82rem; font-variant-numeric: tabular-nums; opacity: 0.92; }
+    .ab-ch-tag { padding: 2px 7px; border-radius: 6px; background: rgba(0, 0, 0, 0.24); font-size: 0.72rem; }
   </style>
 </head>
 <body>
@@ -1338,6 +1683,119 @@
     </div>
   </div>
 
+  <!-- Giao diện Sách Nói Online (Chuẩn mẫu RadioSach.Com) -->
+  <div class="ab-backdrop" id="audiobookModal" role="dialog" aria-modal="true" aria-labelledby="abBookTitle">
+    <nav class="ab-topbar" aria-label="Điều hướng Sách Nói">
+      <div class="ab-topbar-inner">
+        <div class="ab-brand">
+          <span aria-hidden="true">🎧</span>
+          <span>Tủ Sách Tinh Hoa • Sách Nói</span>
+        </div>
+        <div class="ab-nav-filters">
+          <select id="abNavCategory" class="ab-nav-select" aria-label="Danh Mục">
+            <option value="all">Danh Mục ▾</option>
+          </select>
+          <select id="abNavGenre" class="ab-nav-select" aria-label="Thể Loại">
+            <option value="all">Thể Loại ▾</option>
+          </select>
+          <select id="abNavAuthor" class="ab-nav-select" aria-label="Tác Giả">
+            <option value="all">Tác Giả ▾</option>
+          </select>
+          <select id="abNavNarrator" class="ab-nav-select" aria-label="Giọng Đọc">
+            <option value="all">Giọng Đọc ▾</option>
+            <option value="Hoài My">Giọng Đọc: Hoài My</option>
+            <option value="Nam Minh">Giọng Đọc: Nam Minh</option>
+          </select>
+          <select id="abQuickBookPicker" class="ab-nav-select" aria-label="Chọn sách nói">
+            <option value="">📚 Chuyển sách...</option>
+          </select>
+        </div>
+        <button type="button" class="ab-back-btn" id="abCloseBtn">← Quay lại Tủ Sách</button>
+      </div>
+    </nav>
+
+    <div class="ab-container">
+      <section class="ab-hero-card">
+        <div class="ab-cover-col">
+          <div class="ab-cover-box">
+            <span class="ab-duration-badge" id="abDurationBadge">🕒 00:00:00</span>
+            <img id="abCoverImg" src="" alt="Bìa sách nói" />
+          </div>
+          <div class="ab-listen-meta">
+            <span>🎧</span>
+            <span id="abListenStats">0 lượt nghe</span>
+          </div>
+        </div>
+        <div class="ab-meta-col">
+          <div>
+            <h2 class="ab-book-title" id="abBookTitle">Đang tải sách nói...</h2>
+            <div class="ab-meta-list" style="margin-top:12px;">
+              <div class="ab-meta-row"><span>📂</span><span class="ab-meta-label">Danh Mục:</span><span class="ab-meta-orange" id="abMetaCategory">-</span></div>
+              <div class="ab-meta-row"><span>🏷️</span><span class="ab-meta-label">Thể Loại:</span><span class="ab-meta-orange" id="abMetaGenre">-</span></div>
+              <div class="ab-meta-row"><span>✍️</span><span class="ab-meta-label">Tác Giả:</span><span class="ab-meta-orange" id="abMetaAuthor">-</span></div>
+              <div class="ab-meta-row"><span>🎙️</span><span class="ab-meta-label">Giọng Đọc:</span><span class="ab-meta-orange" id="abMetaNarrator">Hoài My</span></div>
+            </div>
+            <p class="ab-summary" style="margin-top:14px;">
+              <span id="abSummary"></span>
+              <button type="button" class="ab-flip-pill" id="abOpenFlipbookBtn">📖 Đọc Sách Hay</button>
+            </p>
+          </div>
+          <div>
+            <button type="button" class="ab-ctrl-btn" id="abOpenKnowledgeBtn" style="padding:7px 14px;">📝 Xem Thẻ Tri Thức 5 Phút</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="ab-player-card" aria-label="Trình phát sách nói và danh sách tập">
+        <div class="ab-top-seek-track">
+          <input type="range" id="abSeekSlider" class="ab-seek-slider" min="0" max="100" value="0" step="0.1" aria-label="Thanh tua tiến độ tập sách nói" />
+        </div>
+        <div class="ab-player-controls-box">
+          <div class="ab-time-row">
+            <span id="abCurrentTimeLabel">0:00:00</span>
+            <span id="abTotalTimeLabel">0:00:00</span>
+          </div>
+          <div class="ab-now-center">
+            <div class="ab-now-chapter" id="abNowChapterTitle">Chọn một tập bên dưới để bắt đầu nghe</div>
+            <button type="button" class="ab-play-big" id="abPlayPauseBtn" aria-label="Phát hoặc Tạm dừng">▶</button>
+            <div id="abNowModeLabel" style="font-size:0.8rem;color:#fde68a;font-weight:600;">🎙️ Sẵn sàng</div>
+          </div>
+          <div class="ab-sub-controls-row">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="ab-ctrl-btn" id="abPrevChapterBtn" title="Tập trước">⏮ Tập trước</button>
+              <button type="button" class="ab-ctrl-btn" id="abRewind15Btn" title="Lùi 15 giây">-15s</button>
+              <button type="button" class="ab-ctrl-btn" id="abForward15Btn" title="Tiến 15 giây">+15s</button>
+              <button type="button" class="ab-ctrl-btn" id="abNextChapterBtn" title="Tập sau">Tập sau ⏭</button>
+            </div>
+            <div class="ab-sub-right">
+              <select id="abSpeedSelect" class="ab-speed-select" aria-label="Tốc độ đọc">
+                <option value="1" selected>Tốc độ: 1.0x</option>
+                <option value="1.15">Tốc độ: 1.15x</option>
+                <option value="1.25">Tốc độ: 1.25x</option>
+                <option value="1.5">Tốc độ: 1.5x</option>
+              </select>
+              <select id="abSleepTimerSelect" class="ab-speed-select" aria-label="Hẹn giờ tắt">
+                <option value="0" selected>⏰ Hẹn giờ: Tắt</option>
+                <option value="15">⏰ Tắt sau 15p</option>
+                <option value="30">⏰ Tắt sau 30p</option>
+                <option value="45">⏰ Tắt sau 45p</option>
+              </select>
+              <label class="ab-switch-label">
+                <input type="checkbox" id="abAutoNextCheckbox" checked />
+                <span id="abAutoReadStatusLabel">Tự động đọc liên hoàn: BẬT</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="ab-chapters-head">
+          <span>📑 DANH SÁCH TẬP SÁCH NÓI</span>
+          <span id="abChaptersCountBadge">0 tập</span>
+        </div>
+        <div class="ab-chapters-list" id="abChaptersList"></div>
+      </section>
+    </div>
+  </div>
+
   <!-- Thanh phát Audio cố định đáy màn hình -->
   <footer class="audio-bar" aria-label="Trình phát âm thanh tóm tắt sách">
     <audio id="htmlAudioPlayer" preload="metadata"></audio>
@@ -1381,7 +1839,7 @@
   <!-- Nạp dữ liệu & thư viện cục bộ chuẩn UTF-8 Zero-CORS; tự động fallback CDN nếu thiếu file cục bộ -->
   <script src="./vendor/page-flip.browser.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js';document.head.appendChild(s);"></script>
   <script src="./vendor/pdf.min.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';document.head.appendChild(s);"></script>
-  <script src="./books_data.js?v=1796827859"></script>
+  <script src="./books_data.js?v=1796907112"></script>
   <script>
     (function () {
       "use strict";
@@ -1410,6 +1868,7 @@
       const LS_FLIP_SOUND = "tusach_flip_sound_v1";
       const LS_PER_PAGE = "tusach_per_page_v1";
       const LS_APPS_SCRIPT = "tusach_apps_script_url_v1";
+      const LS_AB_PROGRESS = "tusach_audiobook_progress_v1";
 
       function safeGetStorage(key, fallback) {
         try { const v = localStorage.getItem(key); return v !== null ? v : fallback; }
@@ -1427,6 +1886,20 @@
 
       let statusMap = {};
       try { statusMap = JSON.parse(safeGetStorage(LS_STATUS, "{}")) || {}; } catch (_) { statusMap = {}; }
+      let abProgressMap = {};
+      try { abProgressMap = JSON.parse(safeGetStorage(LS_AB_PROGRESS, "{}")) || {}; } catch (_) { abProgressMap = {}; }
+
+      function saveAbProgress(slug, chapterIndex, currentTime, incListen) {
+        if (!slug) return;
+        const prev = abProgressMap[slug] || { chapterIndex: 0, currentTime: 0, listens: 0 };
+        abProgressMap[slug] = {
+          chapterIndex: Math.max(0, chapterIndex),
+          currentTime: Math.max(0, Math.floor(currentTime || 0)),
+          listens: (prev.listens || 0) + (incListen ? 1 : 0),
+          updatedAt: Date.now()
+        };
+        safeSetStorage(LS_AB_PROGRESS, JSON.stringify(abProgressMap));
+      }
 
       const defaultPerPage = parseInt(safeGetStorage(LS_PER_PAGE, String(META.books_per_page || 12)), 10);
 
@@ -1439,6 +1912,13 @@
         perPage: [12, 24, 48].includes(defaultPerPage) ? defaultPerPage : 12,
         currentSlug: null,
         currentChapterIndex: -1,
+        activeAudiobookSlug: null,
+        narratorFilter: "all",
+        pendingResumeSec: 0,
+        lastSavedProgressAt: 0,
+        speechQueueToken: 0,
+        sleepTimerId: null,
+        autoNextTimerId: null,
         isPlaying: false,
         usingWebSpeech: false,
         speechUtterance: null,
@@ -1510,6 +1990,41 @@
       const speedSelectEl = document.getElementById("speedSelect");
       const autoNextBtnEl = document.getElementById("autoNextBtn");
 
+      const abModalEl = document.getElementById("audiobookModal");
+      const abNavCategoryEl = document.getElementById("abNavCategory");
+      const abNavGenreEl = document.getElementById("abNavGenre");
+      const abNavAuthorEl = document.getElementById("abNavAuthor");
+      const abNavNarratorEl = document.getElementById("abNavNarrator");
+      const abQuickBookPickerEl = document.getElementById("abQuickBookPicker");
+      const abCloseBtnEl = document.getElementById("abCloseBtn");
+      const abCoverImgEl = document.getElementById("abCoverImg");
+      const abDurationBadgeEl = document.getElementById("abDurationBadge");
+      const abListenStatsEl = document.getElementById("abListenStats");
+      const abBookTitleEl = document.getElementById("abBookTitle");
+      const abMetaCategoryEl = document.getElementById("abMetaCategory");
+      const abMetaGenreEl = document.getElementById("abMetaGenre");
+      const abMetaAuthorEl = document.getElementById("abMetaAuthor");
+      const abMetaNarratorEl = document.getElementById("abMetaNarrator");
+      const abSummaryEl = document.getElementById("abSummary");
+      const abOpenFlipbookBtnEl = document.getElementById("abOpenFlipbookBtn");
+      const abOpenKnowledgeBtnEl = document.getElementById("abOpenKnowledgeBtn");
+      const abNowChapterTitleEl = document.getElementById("abNowChapterTitle");
+      const abNowModeLabelEl = document.getElementById("abNowModeLabel");
+      const abCurrentTimeLabelEl = document.getElementById("abCurrentTimeLabel");
+      const abSeekSliderEl = document.getElementById("abSeekSlider");
+      const abTotalTimeLabelEl = document.getElementById("abTotalTimeLabel");
+      const abPrevChapterBtnEl = document.getElementById("abPrevChapterBtn");
+      const abRewind15BtnEl = document.getElementById("abRewind15Btn");
+      const abPlayPauseBtnEl = document.getElementById("abPlayPauseBtn");
+      const abForward15BtnEl = document.getElementById("abForward15Btn");
+      const abNextChapterBtnEl = document.getElementById("abNextChapterBtn");
+      const abSpeedSelectEl = document.getElementById("abSpeedSelect");
+      const abSleepTimerSelectEl = document.getElementById("abSleepTimerSelect");
+      const abAutoNextCheckboxEl = document.getElementById("abAutoNextCheckbox");
+      const abAutoReadStatusLabelEl = document.getElementById("abAutoReadStatusLabel");
+      const abChaptersCountBadgeEl = document.getElementById("abChaptersCountBadge");
+      const abChaptersListEl = document.getElementById("abChaptersList");
+
       const modalEl = document.getElementById("knowledgeModal");
       const modalCatBadgeEl = document.getElementById("modalCatBadge");
       const modalTitleEl = document.getElementById("modalTitle");
@@ -1565,7 +2080,7 @@
       }
 
       function syncBodyScrollLock() {
-        const anyModalOpen = state.flipbookOpen || modalEl.classList.contains("open");
+        const anyModalOpen = state.flipbookOpen || modalEl.classList.contains("open") || abModalEl.classList.contains("open");
         document.body.style.overflow = anyModalOpen ? "hidden" : "auto";
       }
 
@@ -1618,9 +2133,20 @@
       function formatSeconds(sec) {
         if (!isFinite(sec) || sec < 0) return "00:00";
         const total = Math.floor(sec);
-        const m = Math.floor(total / 60);
+        const h = Math.floor(total / 3600);
+        const m = Math.floor((total % 3600) / 60);
         const s = total % 60;
+        if (h > 0) return h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
         return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+
+      function formatHMS(sec) {
+        if (!isFinite(sec) || sec < 0) return "0:00:00";
+        const total = Math.floor(sec);
+        const h = Math.floor(total / 3600);
+        const m = Math.floor((total % 3600) / 60);
+        const s = total % 60;
+        return h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
       }
 
       /* Theme & Font Preferences */
@@ -1801,20 +2327,38 @@
         return "./covers/" + encodeURIComponent(book.slug || "") + ".jpg";
       }
 
+      function makeSvgCoverDataUri(title, author) {
+        const t = String(title || "Tủ Sách Tinh Hoa").slice(0, 42).replace(/[<>&"]/g, "");
+        const a = String(author || "Phạm Hoàng").slice(0, 32).replace(/[<>&"]/g, "");
+        const svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="460" viewBox="0 0 320 460">' +
+            '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+              '<stop offset="0%" stop-color="#3a2312"/><stop offset="100%" stop-color="#1a120b"/>' +
+            '</linearGradient></defs>' +
+            '<rect width="320" height="460" fill="url(#g)" rx="12"/>' +
+            '<rect x="16" y="16" width="288" height="428" fill="none" stroke="#e07a38" stroke-width="2" rx="8" opacity="0.6"/>' +
+            '<text x="160" y="175" text-anchor="middle" fill="#fde68a" font-family="Segoe UI,sans-serif" font-size="20" font-weight="bold">' + t.slice(0, 22) + '</text>' +
+            '<text x="160" y="205" text-anchor="middle" fill="#fde68a" font-family="Segoe UI,sans-serif" font-size="18" font-weight="bold">' + t.slice(22) + '</text>' +
+            '<text x="160" y="340" text-anchor="middle" fill="#e07a38" font-family="Segoe UI,sans-serif" font-size="14">' + a + '</text>' +
+          '</svg>';
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+
       function buildOriginalCoverHtml(book, mode) {
         const src = getCoverImageSrc(book);
+        const svgFallback = makeSvgCoverDataUri(book.title, book.author);
         const alt = "Bìa sách gốc " + String(book.title || "");
         if (mode === "flip") {
           return (
             '<div class="fb-cover-original">' +
-              '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" />' +
+              '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" onerror="this.onerror=null;this.src='' + escapeHtml(svgFallback) + '';" />' +
             '</div>'
           );
         }
         return (
           '<div class="book-cover-frame">' +
             '<div class="book-spine-crease"></div>' +
-            '<img class="book-cover-img" src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" loading="lazy" decoding="async" />' +
+            '<img class="book-cover-img" src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='' + escapeHtml(svgFallback) + '';" />' +
           '</div>'
         );
       }
@@ -1880,14 +2424,15 @@
                     '<div class="tags-list">' + tagsHtml + '</div>' +
                   '</div>' +
                   '<div class="card-actions">' +
-                    '<button type="button" class="btn btn-primary" data-action="play-audio" data-slug="' + escapeHtml(slug) + '">' +
-                      (isCurrentPlaying ? "⏸ Tạm dừng" : "▶ Nghe tóm tắt") +
-                    '</button>' +
-                    '<button type="button" class="btn" data-action="read-card" data-slug="' + escapeHtml(slug) + '">' +
-                      '📑 Thẻ tri thức' +
+                    '<button type="button" class="btn btn-audiobook" data-action="open-audiobook" data-slug="' + escapeHtml(slug) + '">' +
+                      (isCurrentPlaying ? "⏸ Đang phát Sách Nói" : "🎧 Nghe Sách Nói") +
+                      (book.chapter_count ? (' <span style="opacity:0.88;font-weight:600;">(' + book.chapter_count + ' chương • ' + escapeHtml(book.total_duration || book.total_audio_duration || "00:00:00") + ')</span>') : '') +
                     '</button>' +
                     '<button type="button" class="btn btn-pdf" data-action="open-flipbook" data-slug="' + escapeHtml(slug) + '">' +
-                      '✨ Đọc Sách Lật 3D Toàn Văn' +
+                      '📖 Đọc Sách Lật 3D' +
+                    '</button>' +
+                    '<button type="button" class="btn" data-action="read-card" data-slug="' + escapeHtml(slug) + '">' +
+                      '📝 Thẻ Tri Thức' +
                     '</button>' +
                   '</div>' +
                 '</div>' +
@@ -2665,55 +3210,125 @@
          Audio & Web Speech Engine
          ========================================================================== */
       function stopWebSpeech() {
+        state.speechQueueToken++;
+        if (state.autoNextTimerId) { clearTimeout(state.autoNextTimerId); state.autoNextTimerId = null; }
         if (state.speechTimer) { clearInterval(state.speechTimer); state.speechTimer = null; }
         if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
         state.usingWebSpeech = false;
         state.speechUtterance = null;
       }
 
-      function startWebSpeechFallback(book) {
+      function splitSpeechSegments(txt) {
+        const clean = String(txt || "").replace(/\s+/g, " ").trim();
+        if (!clean) return [];
+        const parts = clean.split(/(?<=[.!?…])\s+/);
+        const out = [];
+        let cur = "";
+        for (let i = 0; i < parts.length; i++) {
+          const p = parts[i].trim();
+          if (!p) continue;
+          if ((cur + " " + p).trim().length <= 240) {
+            cur = (cur + " " + p).trim();
+          } else {
+            if (cur) out.push(cur);
+            cur = p.length > 260 ? p.slice(0, 260) : p;
+          }
+        }
+        if (cur) out.push(cur);
+        return out.length ? out : [clean.slice(0, 240)];
+      }
+
+      function scheduleNextEpisodeAdvance(curSlug, curIdx) {
+        if (!state.autoNext) return;
+        const curBook = BOOKS.find((b) => b.slug === curSlug);
+        if (curBook && Array.isArray(curBook.chapters) && curIdx >= 0 && curIdx + 1 < curBook.chapters.length) {
+          if (state.activeAudiobookSlug === curSlug) {
+            abNowModeLabelEl.textContent = "⏳ Đang chuyển sang tập tiếp theo sau 1.5 giây...";
+          }
+          state.autoNextTimerId = setTimeout(function () {
+            state.autoNextTimerId = null;
+            playBookChapter(curSlug, curIdx + 1, 0);
+          }, 1500);
+        } else {
+          state.currentChapterIndex = -1;
+          updatePlayerUI();
+          if (state.activeAudiobookSlug === curSlug) {
+            abNowModeLabelEl.textContent = "✅ Đã hoàn thành toàn bộ các tập!";
+          }
+        }
+      }
+
+      function startWebSpeechFallback(book, customText, chapterTitle) {
         stopWebSpeech();
         if (!("speechSynthesis" in window)) {
           playerSubEl.textContent = "Trình duyệt không hỗ trợ Web Speech API.";
+          if (state.activeAudiobookSlug === book.slug) abNowModeLabelEl.textContent = "Trình duyệt chưa hỗ trợ Web Speech";
           return;
         }
         const card = book.knowledge_card || {};
-        const scriptText = book.audio_script || card.audio_script || book.core_message || book.title;
-        const utter = new SpeechSynthesisUtterance(scriptText);
-        utter.lang = "vi-VN";
-        utter.rate = state.playbackRate;
-
+        const scriptText = customText || book.audio_script || card.audio_script || book.core_message || book.title;
+        const segments = splitSpeechSegments(scriptText);
+        const token = ++state.speechQueueToken;
         const voices = window.speechSynthesis.getVoices() || [];
         const viVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("vi"));
-        if (viVoice) utter.voice = viVoice;
 
         state.usingWebSpeech = true;
-        state.speechUtterance = utter;
         state.isPlaying = true;
         state.speechStartTimestamp = Date.now();
         const estSeconds = Math.max(25, Math.round((scriptText.split(/\s+/).length / 135) * 60 / state.playbackRate));
         durationLabelEl.textContent = formatSeconds(estSeconds);
+        abTotalTimeLabelEl.textContent = formatHMS(estSeconds);
 
-        utter.onend = function () {
-          state.isPlaying = false;
-          stopWebSpeech();
-          updatePlayerUI();
-          if (state.autoNext) playAdjacentTrack(1);
-        };
-        utter.onerror = function () {
-          state.isPlaying = false;
-          stopWebSpeech();
-          updatePlayerUI();
-        };
+        playerSubEl.textContent = (book.author || "Tủ Sách Tinh Hoa") + " • Bộ đọc tự động tiếng Việt";
+        if (state.activeAudiobookSlug === book.slug) {
+          abNowChapterTitleEl.textContent = chapterTitle || book.title;
+          abNowModeLabelEl.textContent = "🔊 Tự đọc văn bản tiếng Việt (" + segments.length + " đoạn)";
+        }
 
-        window.speechSynthesis.speak(utter);
-        playerSubEl.textContent = book.author + " • Đọc trực tiếp bằng Web Speech tiếng Việt";
+        function speakSegmentAt(segIdx) {
+          if (token !== state.speechQueueToken) return;
+          if (segIdx >= segments.length) {
+            state.isPlaying = false;
+            const slugSnap = state.currentSlug;
+            const chSnap = state.currentChapterIndex;
+            stopWebSpeech();
+            updatePlayerUI();
+            if (slugSnap && chSnap >= 0) {
+              scheduleNextEpisodeAdvance(slugSnap, chSnap);
+            } else if (state.autoNext) {
+              playAdjacentTrack(1);
+            }
+            return;
+          }
+          const utter = new SpeechSynthesisUtterance(segments[segIdx]);
+          utter.lang = "vi-VN";
+          utter.rate = state.playbackRate;
+          if (viVoice) utter.voice = viVoice;
+          state.speechUtterance = utter;
+          utter.onend = function () {
+            if (token === state.speechQueueToken) speakSegmentAt(segIdx + 1);
+          };
+          utter.onerror = function () {
+            if (token === state.speechQueueToken) {
+              state.isPlaying = false;
+              stopWebSpeech();
+              updatePlayerUI();
+            }
+          };
+          window.speechSynthesis.speak(utter);
+        }
+
+        speakSegmentAt(0);
 
         state.speechTimer = setInterval(function () {
-          if (!state.isPlaying) return;
+          if (!state.isPlaying || token !== state.speechQueueToken) return;
           const elapsed = (Date.now() - state.speechStartTimestamp) / 1000;
           currentTimeLabelEl.textContent = formatSeconds(Math.min(elapsed, estSeconds));
           seekSliderEl.value = Math.min(100, (elapsed / estSeconds) * 100);
+          if (state.activeAudiobookSlug === book.slug) {
+            abCurrentTimeLabelEl.textContent = formatHMS(Math.min(elapsed, estSeconds));
+            abSeekSliderEl.value = seekSliderEl.value;
+          }
         }, 500);
 
         updatePlayerUI();
@@ -2728,6 +3343,7 @@
         audioEl.pause();
         state.currentSlug = slug;
         state.currentChapterIndex = -1;
+        state.pendingResumeSec = 0;
         if (getBookStatus(slug) === "unread") setBookStatus(slug, "listening");
 
         playerTitleEl.textContent = book.title;
@@ -2751,41 +3367,168 @@
         }
       }
 
-      function playBookChapter(slug, chIndex) {
+      function playBookChapter(slug, chIndex, resumeSec) {
         const book = BOOKS.find((b) => b.slug === slug);
         if (!book || !Array.isArray(book.chapters) || !book.chapters[chIndex]) return;
-        if (state.currentSlug === slug && state.currentChapterIndex === chIndex) { togglePlayPause(); return; }
+        if (state.currentSlug === slug && state.currentChapterIndex === chIndex && !resumeSec) { togglePlayPause(); return; }
 
         const ch = book.chapters[chIndex];
         stopWebSpeech();
         audioEl.pause();
+        const switchingBookOrChapter = (state.currentSlug !== slug || state.currentChapterIndex !== chIndex);
         state.currentSlug = slug;
         state.currentChapterIndex = chIndex;
+        state.pendingResumeSec = Math.max(0, Number(resumeSec) || 0);
         if (getBookStatus(slug) === "unread") setBookStatus(slug, "listening");
+        saveAbProgress(slug, chIndex, state.pendingResumeSec, switchingBookOrChapter);
 
-        playerTitleEl.textContent = book.title + " — " + (ch.title || ("Chương " + (chIndex + 1)));
+        const chLabel = ch.title || ("Chương " + (chIndex + 1));
+        playerTitleEl.textContent = book.title + " — " + chLabel;
         playerSubEl.textContent =
-          (ch.bgm_mixed ? "🧘 Nhạc nền thiền 12% Intro/Outro" : "🎧 Sách nói theo chương") +
-          " • Thời lượng: " + (ch.duration || "00:00");
-        currentTimeLabelEl.textContent = "00:00";
+          (book.narrator_name ? ("🎙️ " + book.narrator_name) : "🎧 Sách nói") +
+          (ch.bgm_mixed ? " • Thiền BGM 12%" : "") +
+          " • " + (ch.duration || "00:00");
+        currentTimeLabelEl.textContent = formatSeconds(state.pendingResumeSec);
         durationLabelEl.textContent = ch.duration || "00:00";
         seekSliderEl.value = 0;
 
-        const relMp3 = "./" + String(ch.audio_file || "").replace(/^\.?\//, "");
-        audioEl.src = relMp3;
-        audioEl.playbackRate = state.playbackRate;
-        const playPromise = audioEl.play();
-        state.isPlaying = true;
-        updatePlayerUI();
+        if (state.activeAudiobookSlug === slug) {
+          abNowChapterTitleEl.textContent = chLabel;
+          abTotalTimeLabelEl.textContent = formatHMS(ch.duration_sec || 0);
+          abCurrentTimeLabelEl.textContent = formatHMS(state.pendingResumeSec);
+          abNowModeLabelEl.textContent = ch.has_audio
+            ? ("🎙️ MP3 " + (book.narrator_name || "Sách Nói") + (ch.bgm_mixed ? " • Nhạc nền thiền 12%" : ""))
+            : "🔊 Web Speech tiếng Việt (dự phòng)";
+          renderAudiobookChaptersList(book);
+        }
+
+        if (ch.has_audio && ch.audio_file) {
+          const relMp3 = "./" + String(ch.audio_file).replace(/^\.?\//, "");
+          audioEl.src = relMp3;
+          audioEl.playbackRate = state.playbackRate;
+          const playPromise = audioEl.play();
+          state.isPlaying = true;
+          updatePlayerUI();
+          if (playPromise !== undefined) {
+            playPromise.catch(function () {
+              startWebSpeechFallback(book, ch.text_preview || book.audio_script, chLabel);
+            });
+          }
+        } else {
+          startWebSpeechFallback(book, ch.text_preview || book.audio_script || book.core_message, chLabel);
+        }
+
         if (modalEl.classList.contains("open")) {
           openKnowledgeModal(slug);
         }
-        if (playPromise !== undefined) {
-          playPromise.catch(function () {
-            state.isPlaying = false;
-            updatePlayerUI();
-          });
+      }
+
+      function populateAbFilters(currentBook) {
+        const cats = [...new Set(BOOKS.map((b) => b.category).filter(Boolean))];
+        abNavCategoryEl.innerHTML = '<option value="all">Danh Mục ▾ (Tất cả)</option>' +
+          cats.map((c) => '<option value="' + escapeHtml(c) + '"' + (c === (currentBook && currentBook.category) ? " selected" : "") + '>' + escapeHtml(c) + '</option>').join("");
+
+        const genres = [...new Set(BOOKS.flatMap((b) => b.tags || []).filter(Boolean))].slice(0, 60);
+        abNavGenreEl.innerHTML = '<option value="all">Thể Loại ▾ (Tất cả)</option>' +
+          genres.map((g) => '<option value="' + escapeHtml(g) + '">#' + escapeHtml(g) + '</option>').join("");
+
+        const authors = [...new Set(BOOKS.map((b) => b.author).filter(Boolean))].sort();
+        abNavAuthorEl.innerHTML = '<option value="all">Tác Giả ▾ (Tất cả)</option>' +
+          authors.map((a) => '<option value="' + escapeHtml(a) + '"' + (a === (currentBook && currentBook.author) ? " selected" : "") + '>' + escapeHtml(a) + '</option>').join("");
+
+        abNavNarratorEl.value = state.narratorFilter || "all";
+
+        // Sách ưu tiên có chương PDF/MP3 lên đầu danh sách chọn nhanh
+        const sortedQuick = [...BOOKS].sort((a, b) => (b.mp3_chapters_count || 0) - (a.mp3_chapters_count || 0) || (b.chapter_count || 0) - (a.chapter_count || 0));
+        abQuickBookPickerEl.innerHTML = '<option value="">📚 Chuyển nhanh sách...</option>' +
+          sortedQuick.map((b) => {
+            const label = (b.mp3_chapters_count ? "🎧 " : "") + b.title + (b.chapter_count ? (" (" + b.chapter_count + " ch)") : "");
+            return '<option value="' + escapeHtml(b.slug) + '"' + (currentBook && b.slug === currentBook.slug ? " selected" : "") + '>' + escapeHtml(label) + '</option>';
+          }).join("");
+      }
+
+      function renderAudiobookChaptersList(book) {
+        const chapters = Array.isArray(book.chapters) ? book.chapters : [];
+        const mp3Cnt = chapters.filter((c) => c.has_audio).length;
+        abChaptersCountBadgeEl.textContent = chapters.length + " chương" + (mp3Cnt ? (" (" + mp3Cnt + " MP3)") : "");
+
+        abChaptersListEl.innerHTML = chapters.map((ch, idx) => {
+          const isCurrent = state.currentSlug === book.slug && state.currentChapterIndex === idx;
+          const badgeTxt = ch.has_audio ? (ch.bgm_mixed ? "🎵 MP3 • Thiền 12%" : "🎙️ MP3") : "🔊 Đọc Web";
+          return (
+            '<button type="button" class="ab-chapter-item ' + (isCurrent ? "active" : "") + '" data-ab-ch-idx="' + idx + '">' +
+              '<span class="ab-ch-left">' +
+                '<span>' + (isCurrent && state.isPlaying ? "⏸" : "▶") + '</span>' +
+                '<span class="ab-ch-title">' + escapeHtml(ch.title || ("Chương " + (idx + 1))) + '</span>' +
+              '</span>' +
+              '<span class="ab-ch-right">' +
+                '<span class="ab-ch-tag">' + badgeTxt + '</span>' +
+                '<span>' + escapeHtml(ch.duration || "00:00") + '</span>' +
+              '</span>' +
+            '</button>'
+          );
+        }).join("");
+      }
+
+      function openAudiobookView(slug, autoPlay) {
+        const book = BOOKS.find((b) => b.slug === slug);
+        if (!book) return;
+        state.activeAudiobookSlug = slug;
+        populateAbFilters(book);
+
+        const saved = abProgressMap[slug] || { chapterIndex: 0, currentTime: 0, listens: 0 };
+        const chapters = Array.isArray(book.chapters) ? book.chapters : [];
+        const initIdx = Math.min(Math.max(0, saved.chapterIndex || 0), Math.max(0, chapters.length - 1));
+
+        abCoverImgEl.onerror = function () {
+          abCoverImgEl.onerror = null;
+          abCoverImgEl.src = makeSvgCoverDataUri(book.title, book.author);
+        };
+        abCoverImgEl.src = getCoverImageSrc(book);
+        abCoverImgEl.alt = "Bìa sách " + (book.title || "");
+        const totalDur = book.total_duration || book.total_audio_duration || "00:00:00";
+        abDurationBadgeEl.textContent = "🕒 " + totalDur;
+        abListenStatsEl.textContent = (saved.listens || 0) + " lượt nghe • " + chapters.length + " chương";
+
+        abBookTitleEl.textContent = book.title || "";
+        abMetaCategoryEl.textContent = book.category || "Sách tinh hoa";
+        abMetaGenreEl.textContent = (book.tags || []).slice(0, 4).map((t) => "#" + t).join(" • ") || book.category;
+        abMetaAuthorEl.textContent = book.author || "Đang cập nhật";
+        abMetaNarratorEl.textContent = (book.narrator_name || "Hoài My") + " • Giọng đồng nhất";
+        abSummaryEl.textContent = book.core_message || book.summary_short || "";
+
+        if (state.currentSlug !== slug || state.currentChapterIndex < 0) {
+          const initCh = chapters[initIdx] || {};
+          abNowChapterTitleEl.textContent = initCh.title || "Chọn một chương để nghe";
+          abCurrentTimeLabelEl.textContent = formatHMS(saved.currentTime || 0);
+          abTotalTimeLabelEl.textContent = formatHMS(initCh.duration_sec || 0);
+          abSeekSliderEl.value = 0;
+          abNowModeLabelEl.textContent = saved.currentTime > 2
+            ? ("⏱️ Tiếp tục từ " + formatHMS(saved.currentTime))
+            : (initCh.has_audio ? ("🎙️ MP3 " + (book.narrator_name || "Hoài My")) : "🔊 Sẵn sàng phát");
+        } else {
+          const activeCh = chapters[state.currentChapterIndex] || {};
+          abNowChapterTitleEl.textContent = activeCh.title || book.title;
+          abNowModeLabelEl.textContent = activeCh.has_audio ? ("🎙️ Đang phát MP3 " + (book.narrator_name || "")) : "🔊 Web Speech tiếng Việt";
         }
+
+        abSpeedSelectEl.value = String(state.playbackRate);
+        abAutoNextCheckboxEl.checked = state.autoNext;
+        renderAudiobookChaptersList(book);
+
+        abModalEl.classList.add("open");
+        abModalEl.scrollTop = 0;
+        syncBodyScrollLock();
+        updatePlayerUI();
+
+        if (autoPlay) {
+          playBookChapter(slug, initIdx, saved.currentTime || 0);
+        }
+      }
+
+      function closeAudiobookView() {
+        abModalEl.classList.remove("open");
+        syncBodyScrollLock();
       }
 
       function togglePlayPause() {
@@ -2835,6 +3578,11 @@
 
       function updatePlayerUI() {
         playPauseBtnEl.textContent = state.isPlaying ? "⏸ Tạm dừng" : "▶ Phát";
+        abPlayPauseBtnEl.textContent = state.isPlaying ? "⏸" : "▶";
+        if (state.activeAudiobookSlug) {
+          const abBook = BOOKS.find((b) => b.slug === state.activeAudiobookSlug);
+          if (abBook) renderAudiobookChaptersList(abBook);
+        }
         renderBooksGrid();
       }
 
@@ -3008,10 +3756,108 @@
         const action = actionEl.dataset.action;
         const slug = actionEl.dataset.slug;
         if (action === "play-audio") playBookBySlug(slug);
-        else if (action === "play-chapter") playBookChapter(slug, parseInt(actionEl.dataset.chIdx || "0", 10));
+        else if (action === "open-audiobook") openAudiobookView(slug, false);
+        else if (action === "play-chapter") { openAudiobookView(slug, false); playBookChapter(slug, parseInt(actionEl.dataset.chIdx || "0", 10)); }
         else if (action === "read-card") openKnowledgeModal(slug);
         else if (action === "open-flipbook") openFlipbookModal(slug, "3d");
       });
+
+      abCloseBtnEl.addEventListener("click", closeAudiobookView);
+      abOpenFlipbookBtnEl.addEventListener("click", function () {
+        if (state.activeAudiobookSlug) openFlipbookModal(state.activeAudiobookSlug, "3d");
+      });
+      abOpenKnowledgeBtnEl.addEventListener("click", function () {
+        if (state.activeAudiobookSlug) openKnowledgeModal(state.activeAudiobookSlug);
+      });
+      abChaptersListEl.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-ab-ch-idx]");
+        if (!btn || !state.activeAudiobookSlug) return;
+        const idx = parseInt(btn.dataset.abChIdx || "0", 10);
+        if (!isNaN(idx)) playBookChapter(state.activeAudiobookSlug, idx, 0);
+      });
+      abPlayPauseBtnEl.addEventListener("click", function () {
+        const slug = state.activeAudiobookSlug;
+        if (!slug) { togglePlayPause(); return; }
+        if (state.currentSlug !== slug || state.currentChapterIndex < 0) {
+          const saved = abProgressMap[slug] || { chapterIndex: 0, currentTime: 0 };
+          playBookChapter(slug, saved.chapterIndex || 0, saved.currentTime || 0);
+        } else {
+          togglePlayPause();
+        }
+      });
+      abPrevChapterBtnEl.addEventListener("click", function () {
+        const slug = state.activeAudiobookSlug || state.currentSlug;
+        const book = BOOKS.find((b) => b.slug === slug);
+        if (!book || !Array.isArray(book.chapters) || !book.chapters.length) return;
+        const idx = state.currentSlug === slug && state.currentChapterIndex > 0 ? state.currentChapterIndex - 1 : 0;
+        playBookChapter(slug, idx, 0);
+      });
+      abNextChapterBtnEl.addEventListener("click", function () {
+        const slug = state.activeAudiobookSlug || state.currentSlug;
+        const book = BOOKS.find((b) => b.slug === slug);
+        if (!book || !Array.isArray(book.chapters) || !book.chapters.length) return;
+        const next = state.currentSlug === slug && state.currentChapterIndex >= 0 ? state.currentChapterIndex + 1 : 0;
+        if (next < book.chapters.length) playBookChapter(slug, next, 0);
+      });
+      abRewind15BtnEl.addEventListener("click", function () {
+        if (!state.usingWebSpeech && audioEl.src) audioEl.currentTime = Math.max(0, audioEl.currentTime - 15);
+      });
+      abForward15BtnEl.addEventListener("click", function () {
+        if (!state.usingWebSpeech && audioEl.src && isFinite(audioEl.duration)) {
+          audioEl.currentTime = Math.min(audioEl.duration, audioEl.currentTime + 15);
+        }
+      });
+      abSeekSliderEl.addEventListener("input", function () {
+        if (!state.usingWebSpeech && isFinite(audioEl.duration) && audioEl.duration > 0) {
+          audioEl.currentTime = (parseFloat(abSeekSliderEl.value) / 100) * audioEl.duration;
+        }
+      });
+      abSpeedSelectEl.addEventListener("change", function () {
+        state.playbackRate = parseFloat(abSpeedSelectEl.value) || 1.0;
+        speedSelectEl.value = String(state.playbackRate);
+        safeSetStorage(LS_SPEED, String(state.playbackRate));
+        audioEl.playbackRate = state.playbackRate;
+      });
+      abSleepTimerSelectEl.addEventListener("change", function () {
+        if (state.sleepTimerId) { clearTimeout(state.sleepTimerId); state.sleepTimerId = null; }
+        const mins = parseInt(abSleepTimerSelectEl.value || "0", 10);
+        if (mins > 0) {
+          abNowModeLabelEl.textContent = "⏰ Đã hẹn giờ tắt sau " + mins + " phút";
+          state.sleepTimerId = setTimeout(function () {
+            state.sleepTimerId = null;
+            stopWebSpeech();
+            audioEl.pause();
+            state.isPlaying = false;
+            updatePlayerUI();
+            abSleepTimerSelectEl.value = "0";
+            abNowModeLabelEl.textContent = "⏰ Đã tự động tắt theo hẹn giờ";
+          }, mins * 60 * 1000);
+        }
+      });
+      abAutoNextCheckboxEl.addEventListener("change", function () {
+        state.autoNext = abAutoNextCheckboxEl.checked;
+        safeSetStorage(LS_AUTONEXT, state.autoNext ? "1" : "0");
+        syncAutoNextButton();
+      });
+      abQuickBookPickerEl.addEventListener("change", function () {
+        if (abQuickBookPickerEl.value) openAudiobookView(abQuickBookPickerEl.value, false);
+      });
+      function jumpByAbFilter(filterType, val) {
+        if (val === "all") return;
+        let match = null;
+        if (filterType === "cat") match = BOOKS.find((b) => b.category === val);
+        else if (filterType === "genre") match = BOOKS.find((b) => (b.tags || []).includes(val));
+        else if (filterType === "author") match = BOOKS.find((b) => b.author === val);
+        else if (filterType === "narrator") {
+          state.narratorFilter = val;
+          match = BOOKS.find((b) => (b.narrator_name || "").includes(val));
+        }
+        if (match) openAudiobookView(match.slug, false);
+      }
+      abNavCategoryEl.addEventListener("change", function () { jumpByAbFilter("cat", abNavCategoryEl.value); });
+      abNavGenreEl.addEventListener("change", function () { jumpByAbFilter("genre", abNavGenreEl.value); });
+      abNavAuthorEl.addEventListener("change", function () { jumpByAbFilter("author", abNavAuthorEl.value); });
+      abNavNarratorEl.addEventListener("change", function () { jumpByAbFilter("narrator", abNavNarratorEl.value); });
 
       booksGridEl.addEventListener("change", function (e) {
         const sel = e.target.closest('select[data-action="status"]');
@@ -3025,7 +3871,8 @@
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
           if (state.flipbookOpen) { e.preventDefault(); closeFlipbookModal(); return; }
-          if (modalEl.classList.contains("open")) { e.preventDefault(); closeKnowledgeModal(); }
+          if (modalEl.classList.contains("open")) { e.preventDefault(); closeKnowledgeModal(); return; }
+          if (abModalEl.classList.contains("open")) { e.preventDefault(); closeAudiobookView(); }
         } else if (state.flipbookOpen && state.pageFlipInstance && state.activeViewMode === "3d") {
           if (document.activeElement === fbPageJumpInputEl) return;
           if (e.key === "ArrowRight") state.pageFlipInstance.flipNext();
@@ -3047,11 +3894,28 @@
         }
       });
 
-      audioEl.addEventListener("loadedmetadata", function () { durationLabelEl.textContent = formatSeconds(audioEl.duration); });
+      audioEl.addEventListener("loadedmetadata", function () {
+        durationLabelEl.textContent = formatSeconds(audioEl.duration);
+        abTotalTimeLabelEl.textContent = formatHMS(audioEl.duration);
+        if (state.pendingResumeSec > 1 && isFinite(audioEl.duration) && state.pendingResumeSec < audioEl.duration - 2) {
+          audioEl.currentTime = state.pendingResumeSec;
+        }
+        state.pendingResumeSec = 0;
+      });
       audioEl.addEventListener("timeupdate", function () {
         currentTimeLabelEl.textContent = formatSeconds(audioEl.currentTime);
+        abCurrentTimeLabelEl.textContent = formatHMS(audioEl.currentTime);
         if (isFinite(audioEl.duration) && audioEl.duration > 0) {
-          seekSliderEl.value = (audioEl.currentTime / audioEl.duration) * 100;
+          const pct = (audioEl.currentTime / audioEl.duration) * 100;
+          seekSliderEl.value = pct;
+          abSeekSliderEl.value = pct;
+        }
+        if (state.currentSlug && state.currentChapterIndex >= 0) {
+          const now = Date.now();
+          if (now - state.lastSavedProgressAt > 1500) {
+            state.lastSavedProgressAt = now;
+            saveAbProgress(state.currentSlug, state.currentChapterIndex, audioEl.currentTime, false);
+          }
         }
       });
       audioEl.addEventListener("pause", function () {
@@ -3061,11 +3925,8 @@
       audioEl.addEventListener("ended", function () {
         state.isPlaying = false;
         if (state.currentSlug && state.currentChapterIndex >= 0) {
-          const curBook = BOOKS.find((b) => b.slug === state.currentSlug);
-          if (curBook && Array.isArray(curBook.chapters) && state.currentChapterIndex + 1 < curBook.chapters.length) {
-            playBookChapter(state.currentSlug, state.currentChapterIndex + 1);
-            return;
-          }
+          scheduleNextEpisodeAdvance(state.currentSlug, state.currentChapterIndex);
+          return;
         }
         state.currentChapterIndex = -1;
         updatePlayerUI();
@@ -3098,6 +3959,8 @@
       function syncAutoNextButton() {
         autoNextBtnEl.classList.toggle("active", state.autoNext);
         autoNextBtnEl.textContent = state.autoNext ? "🔁 Tự chuyển: Bật" : "🔁 Tự chuyển: Tắt";
+        abAutoNextCheckboxEl.checked = state.autoNext;
+        abAutoReadStatusLabelEl.textContent = state.autoNext ? "Tự động đọc liên hoàn: BẬT" : "Tự động đọc liên hoàn: TẮT";
       }
       syncAutoNextButton();
       autoNextBtnEl.addEventListener("click", function () {

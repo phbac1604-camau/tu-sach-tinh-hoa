@@ -95,7 +95,18 @@ def verify_gitignore_and_nojekyll() -> None:
     if GITIGNORE_PATH.exists():
         existing_lines = [line.strip() for line in GITIGNORE_PATH.read_text(encoding="utf-8").splitlines()]
 
-    missing = [entry for entry in REQUIRED_IGNORE_ENTRIES if entry not in existing_lines]
+    # Rào chắn an toàn dung lượng GitHub Pages: nếu audio_chapters/ > 400 MB thì giữ phát cục bộ/dự phòng
+    audio_ch_dir = BASE_DIR / "audio_chapters"
+    required = list(REQUIRED_IGNORE_ENTRIES)
+    if audio_ch_dir.exists():
+        total_bytes = sum(p.stat().st_size for p in audio_ch_dir.rglob("*") if p.is_file())
+        total_mb = total_bytes / (1024 * 1024)
+        if total_mb > 400.0:
+            print(f"[WARN] audio_chapters/ đạt {total_mb:.1f} MB (> 400 MB) -> Tự động bỏ qua khỏi GitHub để tránh vượt giới hạn Pages (vẫn chạy cục bộ + Web Speech fallback).", flush=True)
+            if "audio_chapters/" not in required:
+                required.append("audio_chapters/")
+
+    missing = [entry for entry in required if entry not in existing_lines]
     if missing:
         backup_file_if_exists(GITIGNORE_PATH)
         updated = existing_lines + missing

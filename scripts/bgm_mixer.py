@@ -52,7 +52,8 @@ class BgmMixConfig:
     outro_tail_sec: float = 4.5         # Ngân vang thêm 4.5s sau khi dứt lời đọc
     outro_fade_out_sec: float = 2.0     # Fade-out 12% -> 0% trong 2.0s cuối
     sample_rate: int = 44100
-    bitrate: str = "96k"
+    channels: int = 1                   # Mono 64k-96k giúp giọng ấm rõ & dung lượng gọn nhẹ
+    bitrate: str = "64k"
 
 
 def find_ffmpeg_executable() -> str:
@@ -322,7 +323,109 @@ def mix_chapter_bgm(
     t_intro_end_nominal = intro_lead + intro_bed + intro_fo  # 8.5s
     t_outro_start_nominal = t_voice_end - outro_pre
 
-    # Đảm bảo không đè pha nếu gặp đoạn thử nghiệm rất ngắn (< 9s)
+    # Đường dẫn siêu tốc cho tập sách nói dài (>= 20s):
+    # Chỉ trộn BGM trên Intro (6s đầu giọng -> 8.5s) và Outro (3s cuối giọng -> 7.5s),
+    # cắt phần giữa tinh khiết bằng -c copy (nếu cùng chuẩn) và ghép concat -c copy trong ~1-2 giây!
+    intro_voice_cut = intro_bed + intro_fo  # 6.0s đầu giọng đọc
+    if d_voice >= 20.0 and cfg.channels == 1 and int(cfg.sample_rate) == 44100:
+        tmp_dir = out_path.parent / f"_bgm_tmp_{out_path.stem}"
+        tmp_dir.mkdir(parents=True, exist_ok=True)
+        intro_seg = tmp_dir / "01_intro.mp3"
+        mid_seg = tmp_dir / "02_mid.mp3"
+        outro_seg = tmp_dir / "03_outro.mp3"
+        concat_txt = tmp_dir / "concat.txt"
+        try:
+            tail_start = max(intro_voice_cut + 1.0, d_voice - outro_pre)
+            d_outro = outro_pre + outro_tail
+            intro_fc = (
+                f"[0:a]aformat=sample_fmts=fltp:sample_rates={cfg.sample_rate}:channel_layouts=stereo,"
+                f"atrim=start=0:end={intro_voice_cut:.3f},asetpts=PTS-STARTPTS,"
+                f"adelay={voice_delay_ms}|{voice_delay_ms}[vh];"
+                f"[1:a]aformat=sample_fmts=fltp:sample_rates={cfg.sample_rate}:channel_layouts=stereo,"
+                f"volume={vol:.4f},atrim=start=0:end={t_intro_end_nominal:.3f},asetpts=PTS-STARTPTS,"
+                f"afade=t=in:st=0:d={intro_fi:.3f},"
+                f"afade=t=out:st={(t_intro_end_nominal - intro_fo):.3f}:d={intro_fo:.3f}[bi];"
+                f"[vh][bi]amix=inputs=2:duration=longest:normalize=0,"
+                f"atrim=start=0:end={t_intro_end_nominal:.3f},asetpts=PTS-STARTPTS[out]"
+            )
+            p1 = subprocess.run(
+                [ffmpeg_exe, "-y", "-hide_banner", "-loglevel", "error",
+                 "-i", str(voice_path), "-stream_loop", "-1", "-t", f"{t_intro_end_nominal + 1:.2f}", "-i", str(bgm_path),
+                 "-filter_complex", intro_fc, "-map", "[out]",
+                 "-ar", str(cfg.sample_rate), "-ac", "1", "-b:a", cfg.bitrate, "-codec:a", "libmp3lame", str(intro_seg)],
+                capture_output=True, text=True, encoding="utf-8", errors="replace",
+            )
+            if p1.returncode != 0:
+                raise RuntimeError(f"FFmpeg intro thất bại: {p1.stderr}")
+
+            # Trích phần giữa nguyên gốc (từ 6.0s đến D_voice - 3.0s)
+            v_info = MP3(str(voice_path)).info
+            same_fmt = (getattr(v_info, "sample_rate", 0) == cfg.sample_rate and getattr(v_info, "channels", 0) == 1)
+            mid_cmd = [
+                ffmpeg_exe, "-y", "-hide_banner", "-loglevel", "error",
+                "-ss", f"{intro_voice_cut:.3f}", "-to", f"{tail_start:.3f}", "-i", str(voice_path),
+            ]
+            if same_fmt:
+                mid_cmd += ["-c", "copy", str(mid_seg)]
+            else:
+                mid_cmd += ["-ar", str(cfg.sample_rate), "-ac", "1", "-b:a", cfg.bitrate, "-compression_level", "7", "-codec:a", "libmp3lame", str(mid_seg)]
+            p2 = subprocess.run(mid_cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+            if p2.returncode != 0:
+                raise RuntimeError(f"FFmpeg mid thất bại: {p2.stderr}")
+
+            outro_fc = (
+                f"[0:a]aformat=sample_fmts=fltp:sample_rates={cfg.sample_rate}:channel_layouts=stereo,"
+                f"asetpts=PTS-STARTPTS[vt];"
+                f"[1:a]aformat=sample_fmts=fltp:sample_rates={cfg.sample_rate}:channel_layouts=stereo,"
+                f"volume={vol:.4f},atrim=start=0:end={d_outro:.3f},asetpts=PTS-STARTPTS,"
+                f"afade=t=in:st=0:d={outro_fi:.3f},"
+                f"afade=t=out:st={(d_outro - outro_fo):.3f}:d={outro_fo:.3f}[bo];"
+                f"[vt][bo]amix=inputs=2:duration=longest:normalize=0,"
+                f"atrim=start=0:end={d_outro:.3f},asetpts=PTS-STARTPTS[out]"
+            )
+            p3 = subprocess.run(
+                [ffmpeg_exe, "-y", "-hide_banner", "-loglevel", "error",
+                 "-ss", f"{tail_start:.3f}", "-i", str(voice_path),
+                 "-stream_loop", "-1", "-t", f"{d_outro + 1:.2f}", "-i", str(bgm_path),
+                 "-filter_complex", outro_fc, "-map", "[out]",
+                 "-ar", str(cfg.sample_rate), "-ac", "1", "-b:a", cfg.bitrate, "-codec:a", "libmp3lame", str(outro_seg)],
+                capture_output=True, text=True, encoding="utf-8", errors="replace",
+            )
+            if p3.returncode != 0:
+                raise RuntimeError(f"FFmpeg outro thất bại: {p3.stderr}")
+
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            tmp_out = out_path.with_suffix(".mix_tmp.mp3")
+            tmp_out.unlink(missing_ok=True)
+            concat_txt.write_text(
+                f"file '{intro_seg.as_posix()}'\nfile '{mid_seg.as_posix()}'\nfile '{outro_seg.as_posix()}'\n",
+                encoding="utf-8",
+            )
+            p4 = subprocess.run(
+                [ffmpeg_exe, "-y", "-hide_banner", "-loglevel", "error",
+                 "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c", "copy", str(tmp_out)],
+                capture_output=True, text=True, encoding="utf-8", errors="replace",
+            )
+            if p4.returncode != 0 or not tmp_out.exists() or tmp_out.stat().st_size < 1024:
+                raise RuntimeError(f"FFmpeg concat thất bại: {p4.stderr}")
+
+            d_mixed = get_audio_duration_seconds(tmp_out)
+            tmp_out.replace(out_path)
+            size_kb = round(out_path.stat().st_size / 1024, 1)
+            return {
+                "voice_duration_sec": round(d_voice, 3),
+                "mixed_duration_sec": round(d_mixed, 3),
+                "delta_sec": round(d_mixed - d_voice, 3),
+                "duration_display": format_mm_ss(d_mixed),
+                "bgm_file": bgm_path.name,
+                "bgm_volume": vol,
+                "output_path": str(out_path),
+                "size_kb": size_kb,
+            }
+        finally:
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+
+    # Đảm bảo không đè pha nếu gặp đoạn thử nghiệm ngắn (< 20s)
     if t_outro_start_nominal >= t_intro_end_nominal:
         t_intro_end = t_intro_end_nominal
         t_outro_start = t_outro_start_nominal
@@ -335,25 +438,44 @@ def mix_chapter_bgm(
     intro_fo_start = max(intro_fi_eff, t_intro_end - intro_fo_eff)
 
     d_outro = max(1.0, d_total - t_outro_start)
+    gap_sec = max(0.0, t_outro_start - t_intro_end)
     outro_fi_eff = min(outro_fi, max(0.3, d_outro * 0.35))
     outro_fo_eff = min(outro_fo, max(0.4, d_outro - outro_fi_eff))
     outro_fo_start = max(outro_fi_eff, d_outro - outro_fo_eff)
-    outro_delay_ms = int(round(t_outro_start * 1000))
+
+    # Dùng concat (Intro + Khoảng lặng + Outro) để đường tiếng BGM hữu hạn và trộn siêu nhanh cho tập dài 60+ phút
+    bgm_loop_limit = max(15.0, t_intro_end + 1.0, d_outro + 1.0)
+    if gap_sec > 0.02:
+        bgm_chain = (
+            f"[bgm_in_src]atrim=start=0:end={t_intro_end:.3f},asetpts=PTS-STARTPTS,"
+            f"afade=t=in:st=0:d={intro_fi_eff:.3f},"
+            f"afade=t=out:st={intro_fo_start:.3f}:d={intro_fo_eff:.3f}[bgm_intro];"
+            f"anullsrc=channel_layout=stereo:sample_rate={cfg.sample_rate},"
+            f"aformat=sample_fmts=fltp:sample_rates={cfg.sample_rate}:channel_layouts=stereo,"
+            f"atrim=start=0:end={gap_sec:.3f},asetpts=PTS-STARTPTS[bgm_gap];"
+            f"[bgm_out_src]atrim=start=0:end={d_outro:.3f},asetpts=PTS-STARTPTS,"
+            f"afade=t=in:st=0:d={outro_fi_eff:.3f},"
+            f"afade=t=out:st={outro_fo_start:.3f}:d={outro_fo_eff:.3f}[bgm_outro];"
+            f"[bgm_intro][bgm_gap][bgm_outro]concat=n=3:v=0:a=1[bgm];"
+        )
+    else:
+        bgm_chain = (
+            f"[bgm_in_src]atrim=start=0:end={t_intro_end:.3f},asetpts=PTS-STARTPTS,"
+            f"afade=t=in:st=0:d={intro_fi_eff:.3f},"
+            f"afade=t=out:st={intro_fo_start:.3f}:d={intro_fo_eff:.3f}[bgm_intro];"
+            f"[bgm_out_src]atrim=start=0:end={d_outro:.3f},asetpts=PTS-STARTPTS,"
+            f"afade=t=in:st=0:d={outro_fi_eff:.3f},"
+            f"afade=t=out:st={outro_fo_start:.3f}:d={outro_fo_eff:.3f}[bgm_outro];"
+            f"[bgm_intro][bgm_outro]concat=n=2:v=0:a=1[bgm];"
+        )
 
     filter_complex = (
         f"[0:a]aformat=sample_fmts=fltp:sample_rates={cfg.sample_rate}:channel_layouts=stereo,"
         f"adelay={voice_delay_ms}|{voice_delay_ms}[voice];"
         f"[1:a]aformat=sample_fmts=fltp:sample_rates={cfg.sample_rate}:channel_layouts=stereo,"
         f"volume={vol:.4f},asplit=2[bgm_in_src][bgm_out_src];"
-        f"[bgm_in_src]atrim=start=0:end={t_intro_end:.3f},asetpts=PTS-STARTPTS,"
-        f"afade=t=in:st=0:d={intro_fi_eff:.3f},"
-        f"afade=t=out:st={intro_fo_start:.3f}:d={intro_fo_eff:.3f}[bgm_intro];"
-        f"[bgm_out_src]atrim=start=0:end={d_outro:.3f},asetpts=PTS-STARTPTS,"
-        f"afade=t=in:st=0:d={outro_fi_eff:.3f},"
-        f"afade=t=out:st={outro_fo_start:.3f}:d={outro_fo_eff:.3f},"
-        f"adelay={outro_delay_ms}|{outro_delay_ms}[bgm_outro];"
-        f"[bgm_intro][bgm_outro]amix=inputs=2:duration=longest:normalize=0[bgm];"
-        f"[voice][bgm]amix=inputs=2:duration=longest:normalize=0,"
+        + bgm_chain
+        + f"[voice][bgm]amix=inputs=2:duration=longest:normalize=0,"
         f"atrim=start=0:end={d_total:.3f},asetpts=PTS-STARTPTS[out]"
     )
 
@@ -371,6 +493,8 @@ def mix_chapter_bgm(
         str(voice_path),
         "-stream_loop",
         "-1",
+        "-t",
+        f"{bgm_loop_limit:.2f}",
         "-i",
         str(bgm_path),
         "-filter_complex",
@@ -380,7 +504,7 @@ def mix_chapter_bgm(
         "-ar",
         str(cfg.sample_rate),
         "-ac",
-        "2",
+        str(int(cfg.channels)),
         "-b:a",
         cfg.bitrate,
         "-codec:a",
