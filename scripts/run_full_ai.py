@@ -25,12 +25,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = BASE_DIR / "scripts"
 
 STEPS = [
-    ("1/6", "Quét đệ quy 100% danh sách sách PDF từ Google Drive", ["sync_drive_full.py"]),
-    ("2/6", "Phân loại 6 chủ đề & tóm tắt AI chuyên sâu (lưu checkpoint)", ["ai_orchestrator.py", "--batch-size", "15"]),
-    ("3/6", "Trích xuất bìa gốc & tách tập toàn bộ kho sách PDF", ["chapter_splitter.py"]),
-    ("4/6", "Chuyển đổi 100% các tập sang giọng Vbee AIVoice đồng nhất + BGM thiền 12%", ["chapter_tts_engine.py"]),
-    ("5/6", "Đóng gói Website tĩnh index.html & books_data.js", ["build_web.py"]),
-    ("6/6", "Kiểm tra bảo mật .gitignore, đồng bộ Drive (>450MB) & Xuất bản GitHub Pages", ["deploy_github.py"]),
+    ("1/5", "Quét đệ quy 100% danh sách sách PDF từ Google Drive", ["sync_drive_full.py"]),
+    ("2/5", "Phân loại 6 chủ đề & tóm tắt AI chuyên sâu (lưu checkpoint)", ["ai_orchestrator.py", "--batch-size", "15"]),
+    ("3/5", "Tách tập PDF + Tạo Sách Nói Edge Neural 100% miễn phí & BGM 12%", ["batch_audiobook_worker.py", "--skip-sync"]),
+    ("4/5", "Đóng gói Website tĩnh index.html & books_data.js", ["build_web.py"]),
+    ("5/5", "Kiểm tra bảo mật .gitignore, đồng bộ Drive (>450MB) & Xuất bản GitHub Pages", ["deploy_github.py"]),
 ]
 
 

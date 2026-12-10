@@ -406,7 +406,7 @@ def enable_github_pages(owner: str, repo: str) -> str:
     return f"https://{owner}.github.io/{repo}/"
 
 
-def wait_for_pages_live(pages_url: str, timeout_sec: int = 180) -> bool:
+def wait_for_pages_live(pages_url: str, timeout_sec: int = 180, marker_text: str = "Sách Nói Edge Neural Truyền Cảm") -> bool:
     print(f"[INFO] Đang chờ GitHub Pages triển khai trực tuyến tại: {pages_url}")
     deadline = time.time() + timeout_sec
     attempt = 0
@@ -414,12 +414,12 @@ def wait_for_pages_live(pages_url: str, timeout_sec: int = 180) -> bool:
         attempt += 1
         try:
             resp = requests.get(
-                pages_url,
+                f"{pages_url}?nocache={int(time.time())}",
                 timeout=10,
                 headers={"Cache-Control": "no-cache", "Pragma": "no-cache"},
             )
-            if resp.status_code == 200 and "Tủ Sách Tinh Hoa" in resp.text:
-                print(f"[OK] GitHub Pages đã hoạt động hoàn hảo (HTTP 200 OK sau lần kiểm tra #{attempt})!")
+            if resp.status_code == 200 and "Tủ Sách Tinh Hoa" in resp.text and (not marker_text or marker_text in resp.text):
+                print(f"[OK] GitHub Pages đã hoạt động hoàn hảo với bản dựng mới (HTTP 200 OK sau lần kiểm tra #{attempt})!")
                 return True
             print(f"  [WAIT #{attempt}] Trạng thái hiện tại: HTTP {resp.status_code} (đang build CDN)...")
         except Exception as exc:

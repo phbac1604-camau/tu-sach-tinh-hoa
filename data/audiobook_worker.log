@@ -1,0 +1,25 @@
+[2026-12-10 22:19:43] ====================================================================
+[2026-12-10 22:19:43] KHỞI ĐỘNG WORKER SẢN XUẤT SÁCH NÓI TUẦN TỰ (EDGE NEURAL + BGM 12%)
+[2026-12-10 22:19:43] ====================================================================
+[2026-12-10 22:31:56] ====================================================================
+[2026-12-10 22:31:56] KHỞI ĐỘNG WORKER SẢN XUẤT SÁCH NÓI TUẦN TỰ (EDGE NEURAL + BGM 12%)
+[2026-12-10 22:31:56] ====================================================================
+[2026-12-10 22:35:34] [Cuốn 01/01] Kế hoạch Bí ngô | Tập 01/12 (8%) | Giọng: Nam Minh (Đĩnh Đạc) | Thời lượng: 46:22 | Hoàn tất!
+[2026-12-10 22:39:04] [Cuốn 01/01] Kế hoạch Bí ngô | Tập 02/12 (17%) | Giọng: Nam Minh (Đĩnh Đạc) | Thời lượng: 45:18 | Hoàn tất!
+[2026-12-10 22:41:19]   [RETRY 1/3] Kế hoạch Bí ngô | Tập 03/12: RuntimeError: gTTS lỗi sau 3 lần thử: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+[2026-12-10 22:42:36]   [RETRY 2/3] Kế hoạch Bí ngô | Tập 03/12: RuntimeError: gTTS lỗi sau 3 lần thử: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+[2026-12-10 22:48:25] ====================================================================
+[2026-12-10 22:48:25] KHỞI ĐỘNG WORKER SẢN XUẤT SÁCH NÓI TUẦN TỰ (EDGE NEURAL + BGM 12%)
+[2026-12-10 22:48:25] ====================================================================
+[2026-12-10 22:50:38] [Cuốn 01/01] Kế hoạch Bí ngô | Tập 03/12 (25%) | Giọng: Nam Minh (Đĩnh Đạc) | Thời lượng: 28:23 | Hoàn tất!
+[2026-12-10 22:52:03] [Cuốn 01/01] Kế hoạch Bí ngô | Tập 04/12 (33%) | Giọng: Nam Minh (Đĩnh Đạc) | Thời lượng: 23:24 | Hoàn tất!
+[2026-12-10 22:53:48] [Cuốn 01/01] Kế hoạch Bí ngô | Tập 05/12 (42%) | Giọng: Nam Minh (Đĩnh Đạc) | Thời lượng: 28:30 | Hoàn tất!
+[2026-12-10 22:55:54] [Cuốn 01/01] Kế hoạch Bí ngô | Tập 06/12 (50%) | Giọng: Nam Minh (Đĩnh Đạc) | Thời lượng: 33:39 | Hoàn tất!
+[2026-12-10 22:57:36] [Cuốn 01/01] Kế hoạch Bí ngô | Tập 07/12 (58%) | Giọng: Nam Minh (Đĩnh Đạc) | Thời lượng: 27:41 | Hoàn tất!
+[2026-12-10 22:59:30] [Cuốn 01/01] Kế hoạch Bí ngô | Tập 08/12 (67%) | Giọng: Nam Minh (Đĩnh Đạc) | Thời lượng: 31:41 | Hoàn tất!
+[2026-12-10 23:02:01] [Cuốn 01/01] Kế hoạch Bí ngô | Tập 09/12 (75%) | Giọng: Nam Minh (Đĩnh Đạc) | Thời lượng: 33:10 | Hoàn tất!
+[2026-12-10 23:03:34] [Cuốn 01/01] Kế hoạch Bí ngô | Tập 10/12 (83%) | Giọng: Nam Minh (Đĩnh Đạc) | Thời lượng: 25:19 | Hoàn tất!
+[2026-12-10 23:05:27] [Cuốn 01/01] Kế hoạch Bí ngô | Tập 11/12 (92%) | Giọng: Nam Minh (Đĩnh Đạc) | Thời lượng: 30:34 | Hoàn tất!
+[2026-12-10 23:07:42] [Cuốn 01/01] Kế hoạch Bí ngô | Tập 12/12 (100%) | Giọng: Nam Minh (Đĩnh Đạc) | Thời lượng: 36:49 | Hoàn tất!
+[2026-12-10 23:07:43] [XONG CUỐN 01/01] Kế hoạch Bí ngô | 12/12 tập MP3 Ready | Tổng thời lượng: 06:30:49 | Giọng: Nam Minh (Đĩnh Đạc)
+[2026-12-10 23:07:44]   [WEB OK] Đã xuất lại index.html & books_data.js cho 'Kế hoạch Bí ngô'.

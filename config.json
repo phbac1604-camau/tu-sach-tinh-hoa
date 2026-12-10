@@ -1,80 +1,118 @@
 {
-  "project_name": "Tủ Sách Tinh Hoa - Phạm Hoàng",
-  "drive_folder_name": "Sách quý PTBT_THAY TUAN TU TE TU TAM",
-  "github_repo_name": "tu-sach-tinh-hoa",
-  "flipbook_engine": "self_hosted_pdfjs_stpageflip",
-  "books_per_page": 12,
-  "tts_voice_female": "vi-VN-HoaiMyNeural",
-  "tts_voice_male": "vi-VN-NamMinhNeural",
-  "categories": [
-    "Tư duy & Tâm lý hành vi",
-    "Kinh doanh & Chiến lược",
-    "Bán hàng & Nghệ thuật thuyết phục",
-    "Phát triển bản thân & Năng suất",
-    "Tâm hồn & Lẽ sống",
-    "Kỹ năng & Giao tiếp"
-  ],
-  "github_repo_url": "https://github.com/phbac1604-camau/tu-sach-tinh-hoa",
-  "github_pages_url": "https://phbac1604-camau.github.io/tu-sach-tinh-hoa/",
-  "default_tts_voice": "hn_female_ngochuyen_full_48k-fhg",
-  "summary_mode": "expert_deep_analysis_v2",
-  "audio_script_words": "900-1200",
-  "radiosach_mode": {
-    "append_end_tag": "(End)",
-    "covers_folder": "D:\\Projects\\TuSach_TinhHoa\\covers",
-    "episode_target_minutes": 45,
-    "auto_play_next_episode": true,
-    "enabled": true
-  },
-  "tts_provider": "vbee",
-  "vbee_referral_url": "https://vbee.vn/?aff=4790a28b-4f57-4f3d-b7c8-8118608e3781",
-  "vbee_voice_mapping": {
-    "Tâm hồn & Lẽ sống": {
-      "voice_code": "hn_female_ngochuyen_full_48k-fhg",
-      "narrator_name": "Ngọc Huyền",
-      "studio_name": "HN - Ngọc Huyền",
-      "display_name": "Ngọc Huyền (Vbee - Truyền cảm)",
-      "speed": 0.95
-    },
-    "Tư duy & Tâm lý hành vi": {
-      "voice_code": "sg_female_thaotrinh_full_48k-fhg",
-      "narrator_name": "Thảo Trinh",
-      "studio_name": "SG - Thảo Trinh",
-      "display_name": "Thảo Trinh (Vbee - Sâu lắng)",
-      "speed": 0.96
-    },
-    "Kinh doanh & Chiến lược": {
-      "voice_code": "hn_male_manhdung_news_48k-fhg",
-      "narrator_name": "Mạnh Dũng",
-      "studio_name": "HN - Mạnh Dũng",
-      "display_name": "Mạnh Dũng (Vbee - Đĩnh đạc)",
-      "speed": 1.0
-    },
-    "Bán hàng & Nghệ thuật thuyết phục": {
-      "voice_code": "sg_male_minhhoang_full_48k-fhg",
-      "narrator_name": "Minh Hoàng",
-      "studio_name": "SG - Minh Hoàng",
-      "display_name": "Minh Hoàng (Vbee - Cuốn hút)",
-      "speed": 1.02
-    },
-    "Phát triển bản thân & Năng suất": {
-      "voice_code": "hn_female_maiphuong_vdts_48k-fhg",
-      "narrator_name": "Mai Phương",
-      "studio_name": "HN - Mai Phương",
-      "display_name": "Mai Phương (Vbee - Năng lượng)",
-      "speed": 1.0
-    },
-    "Kỹ năng & Giao tiếp": {
-      "voice_code": "hue_female_huonggiang_full_48k-fhg",
-      "narrator_name": "Hương Giang",
-      "studio_name": "Huế - Hương Giang",
-      "display_name": "Hương Giang (Vbee - Ấm áp)",
-      "speed": 0.98
-    }
-  },
-  "vbee_studio_url": "https://studio.vbee.vn/studio/text-to-speech?aff=4790a28b-4f57-4f3d-b7c8-8118608e3781",
-  "vbee_api_url": "https://vbee.vn/api/v1/tts",
-  "vbee_cdp_url": "http://127.0.0.1:9222",
-  "vbee_chrome_profile_dir": "D:\\Chrome_Profiles\\Vbee_Auto",
-  "vbee_bgm_volume": 0.12
+    "project_name":  "Tủ Sách Tinh Hoa - Phạm Hoàng",
+    "drive_folder_name":  "Sách quý PTBT_THAY TUAN TU TE TU TAM",
+    "github_repo_name":  "tu-sach-tinh-hoa",
+    "flipbook_engine":  "self_hosted_pdfjs_stpageflip",
+    "books_per_page":  12,
+    "tts_voice_female":  "vi-VN-HoaiMyNeural",
+    "tts_voice_male":  "vi-VN-NamMinhNeural",
+    "categories":  [
+                       "Tư duy \u0026 Tâm lý hành vi",
+                       "Kinh doanh \u0026 Chiến lược",
+                       "Bán hàng \u0026 Nghệ thuật thuyết phục",
+                       "Phát triển bản thân \u0026 Năng suất",
+                       "Tâm hồn \u0026 Lẽ sống",
+                       "Kỹ năng \u0026 Giao tiếp"
+                   ],
+    "github_repo_url":  "https://github.com/phbac1604-camau/tu-sach-tinh-hoa",
+    "github_pages_url":  "https://phbac1604-camau.github.io/tu-sach-tinh-hoa/",
+    "default_tts_voice":  "hn_female_ngochuyen_full_48k-fhg",
+    "summary_mode":  "expert_deep_analysis_v2",
+    "audio_script_words":  "900-1200",
+    "radiosach_mode":  {
+                           "append_end_tag":  "(End)",
+                           "covers_folder":  "D:\\Projects\\TuSach_TinhHoa\\covers",
+                           "episode_target_minutes":  45,
+                           "auto_play_next_episode":  true,
+                           "enabled":  true
+                       },
+    "vbee_referral_url":  "https://vbee.vn/?aff=4790a28b-4f57-4f3d-b7c8-8118608e3781",
+    "vbee_voice_mapping":  {
+                               "Tâm hồn \u0026 Lẽ sống":  {
+                                                              "voice_code":  "hn_female_ngochuyen_full_48k-fhg",
+                                                              "narrator_name":  "Ngọc Huyền",
+                                                              "studio_name":  "HN - Ngọc Huyền",
+                                                              "display_name":  "Ngọc Huyền (Vbee - Truyền cảm)",
+                                                              "speed":  0.95
+                                                          },
+                               "Tư duy \u0026 Tâm lý hành vi":  {
+                                                                    "voice_code":  "sg_female_thaotrinh_full_48k-fhg",
+                                                                    "narrator_name":  "Thảo Trinh",
+                                                                    "studio_name":  "SG - Thảo Trinh",
+                                                                    "display_name":  "Thảo Trinh (Vbee - Sâu lắng)",
+                                                                    "speed":  0.96
+                                                                },
+                               "Kinh doanh \u0026 Chiến lược":  {
+                                                                    "voice_code":  "hn_male_manhdung_news_48k-fhg",
+                                                                    "narrator_name":  "Mạnh Dũng",
+                                                                    "studio_name":  "HN - Mạnh Dũng",
+                                                                    "display_name":  "Mạnh Dũng (Vbee - Đĩnh đạc)",
+                                                                    "speed":  1.0
+                                                                },
+                               "Bán hàng \u0026 Nghệ thuật thuyết phục":  {
+                                                                              "voice_code":  "sg_male_minhhoang_full_48k-fhg",
+                                                                              "narrator_name":  "Minh Hoàng",
+                                                                              "studio_name":  "SG - Minh Hoàng",
+                                                                              "display_name":  "Minh Hoàng (Vbee - Cuốn hút)",
+                                                                              "speed":  1.02
+                                                                          },
+                               "Phát triển bản thân \u0026 Năng suất":  {
+                                                                            "voice_code":  "hn_female_maiphuong_vdts_48k-fhg",
+                                                                            "narrator_name":  "Mai Phương",
+                                                                            "studio_name":  "HN - Mai Phương",
+                                                                            "display_name":  "Mai Phương (Vbee - Năng lượng)",
+                                                                            "speed":  1.0
+                                                                        },
+                               "Kỹ năng \u0026 Giao tiếp":  {
+                                                                "voice_code":  "hue_female_huonggiang_full_48k-fhg",
+                                                                "narrator_name":  "Hương Giang",
+                                                                "studio_name":  "Huế - Hương Giang",
+                                                                "display_name":  "Hương Giang (Vbee - Ấm áp)",
+                                                                "speed":  0.98
+                                                            }
+                           },
+    "vbee_studio_url":  "https://studio.vbee.vn/studio/text-to-speech?aff=4790a28b-4f57-4f3d-b7c8-8118608e3781",
+    "vbee_api_url":  "https://vbee.vn/api/v1/tts",
+    "vbee_cdp_url":  "http://127.0.0.1:9222",
+    "vbee_chrome_profile_dir":  "D:\\Chrome_Profiles\\Vbee_Auto",
+    "vbee_bgm_volume":  0.12,
+    "tts_provider":  "edge_neural_expressive",
+    "expressive_voice_profiles":  {
+                                      "Kỹ năng \u0026 Giao tiếp":  {
+                                                                       "pitch":  "+0Hz",
+                                                                       "voice_id":  "vi-VN-HoaiMyNeural",
+                                                                       "rate":  "-3%",
+                                                                       "narrator_name":  "Hoài My (Truyền Cảm)"
+                                                                   },
+                                      "Kinh doanh \u0026 Chiến lược":  {
+                                                                           "pitch":  "-3Hz",
+                                                                           "voice_id":  "vi-VN-NamMinhNeural",
+                                                                           "rate":  "-2%",
+                                                                           "narrator_name":  "Nam Minh (Đĩnh Đạc)"
+                                                                       },
+                                      "Tâm hồn \u0026 Lẽ sống":  {
+                                                                     "pitch":  "-2Hz",
+                                                                     "voice_id":  "vi-VN-HoaiMyNeural",
+                                                                     "rate":  "-6%",
+                                                                     "narrator_name":  "Hoài My (Trầm Ấm)"
+                                                                 },
+                                      "Tư duy \u0026 Tâm lý hành vi":  {
+                                                                           "pitch":  "-1Hz",
+                                                                           "voice_id":  "vi-VN-HoaiMyNeural",
+                                                                           "rate":  "-4%",
+                                                                           "narrator_name":  "Hoài My (Sâu Lắng)"
+                                                                       },
+                                      "Bán hàng \u0026 Nghệ thuật thuyết phục":  {
+                                                                                     "pitch":  "-2Hz",
+                                                                                     "voice_id":  "vi-VN-NamMinhNeural",
+                                                                                     "rate":  "-1%",
+                                                                                     "narrator_name":  "Nam Minh (Cuốn Hút)"
+                                                                                 },
+                                      "Phát triển bản thân \u0026 Năng suất":  {
+                                                                                   "pitch":  "-2Hz",
+                                                                                   "voice_id":  "vi-VN-NamMinhNeural",
+                                                                                   "rate":  "+0%",
+                                                                                   "narrator_name":  "Nam Minh (Năng Lượng)"
+                                                                               }
+                                  }
 }
