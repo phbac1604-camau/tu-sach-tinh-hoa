@@ -1,16 +1,16 @@
 {
   "state": "running",
-  "current_book_index": 9,
+  "current_book_index": 12,
   "total_books": 241,
-  "current_book_id": "1tfKAA9SOboHbe3-lkg7WPEukX6QyRal1",
-  "current_book_title": "451 Độ Fahrenheit",
-  "narrator_name": "Hoài My (Trầm Ấm)",
+  "current_book_id": "1fL2VlW9TAvz9tQZZWUp8Z8VyqUDYWFaU",
+  "current_book_title": "Bí Mật Tư Duy Triệu Phú",
+  "narrator_name": "Hoài My (Sâu Lắng)",
   "current_episode": 11,
   "total_episodes": 11,
   "episode_percent": 100,
-  "episodes_created_this_run": 106,
-  "books_completed_this_run": 8,
-  "total_mp3_ready_episodes": 118,
-  "last_episode_duration": "17:04",
-  "updated_at": "2026-12-10T18:58:58.239923+00:00"
+  "episodes_created_this_run": 157,
+  "books_completed_this_run": 11,
+  "total_mp3_ready_episodes": 169,
+  "last_episode_duration": "36:54",
+  "updated_at": "2026-12-10T20:20:14.960621+00:00"
 }
