@@ -18,3 +18,4 @@ __pycache__/
 Thumbs.db
 books_raw.json
 data/books_raw.json
+audio_chapters/

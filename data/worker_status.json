@@ -1,16 +1,16 @@
 {
   "state": "running",
-  "current_book_index": 1,
-  "total_books": 1,
-  "current_book_id": "1eP1nc8XuCVjE_FFN9aYzmUR-ntbakWGS",
-  "current_book_title": "Kế hoạch Bí ngô",
-  "narrator_name": "Nam Minh (Đĩnh Đạc)",
-  "current_episode": 12,
-  "total_episodes": 12,
+  "current_book_index": 3,
+  "total_books": 241,
+  "current_book_id": "1o3130gCZs3E2eqvUK8z6iCmC6QY3uHkO",
+  "current_book_title": "10 Nghịch Lý Cuộc Sống",
+  "narrator_name": "Hoài My (Trầm Ấm)",
+  "current_episode": 2,
+  "total_episodes": 2,
   "episode_percent": 100,
-  "episodes_created_this_run": 10,
-  "books_completed_this_run": 0,
-  "total_mp3_ready_episodes": 12,
-  "last_episode_duration": "36:49",
-  "updated_at": "2026-12-10T16:07:43.351533+00:00"
+  "episodes_created_this_run": 31,
+  "books_completed_this_run": 2,
+  "total_mp3_ready_episodes": 43,
+  "last_episode_duration": "21:37",
+  "updated_at": "2026-12-10T17:05:50.021751+00:00"
 }

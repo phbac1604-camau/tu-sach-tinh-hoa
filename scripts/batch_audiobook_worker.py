@@ -189,26 +189,30 @@ def run_sequential_worker(
     refresh_book_audiobook_durations(books, cfg=cfg)
     save_library(payload, books)
 
-    # Sắp xếp tuần tự thông minh
-    candidates = sorted(books, key=_book_priority_key)
-    if book_ids:
-        candidates = [b for b in candidates if (b.get("book_id") or "") in book_ids]
-    if slugs:
-        candidates = [b for b in candidates if (b.get("slug") or "") in slugs]
+    candidate_ids = []
+    for b in sorted(books, key=_book_priority_key):
+        bid = (b.get("book_id") or b.get("drive_file_id") or b.get("slug") or "").strip()
+        if not bid:
+            continue
+        if book_ids and bid not in book_ids:
+            continue
+        if slugs and (b.get("slug") or "") not in slugs:
+            continue
+        candidate_ids.append(bid)
     if max_books is not None:
-        candidates = candidates[:max_books]
+        candidate_ids = candidate_ids[:max_books]
 
-    total_books = len(candidates)
+    total_books = len(candidate_ids)
     books_completed_in_run = 0
     episodes_created_in_run = 0
     failed_books: List[str] = []
     completed_since_deploy = 0
 
-    for b_idx, book in enumerate(candidates, start=1):
-        bid = (book.get("book_id") or book.get("drive_file_id") or book.get("slug") or "").strip()
-        title = (book.get("title") or bid).strip()
-        if not bid:
+    for b_idx, bid in enumerate(candidate_ids, start=1):
+        book = next((x for x in books if (x.get("book_id") or x.get("drive_file_id") or x.get("slug") or "").strip() == bid), None)
+        if book is None:
             continue
+        title = (book.get("title") or bid).strip()
 
         profile = get_locked_expressive_profile(book, cfg)
         narrator_disp = profile["narrator_name"]
@@ -245,6 +249,7 @@ def run_sequential_worker(
 
         # Đồng bộ ngược lại kế hoạch tập mới nhất vào book["chapters"] ngay từ đầu cuốn
         ready_count = 0
+        created_for_this_book = 0
         book_had_error = False
 
         for ep_idx, ep in enumerate(plan, start=1):
@@ -289,6 +294,7 @@ def run_sequential_worker(
                         ep["total_chunks"] = res.get("total_chunks", 0)
                         success = True
                         episodes_created_in_run += 1
+                        created_for_this_book += 1
                         ready_count += 1
                         append_worker_log(
                             f"[Cuốn {b_idx:02d}/{total_books:02d}] {title} | Tập {ep_idx:02d}/{total_eps:02d} ({pct}%) | "
@@ -340,7 +346,7 @@ def run_sequential_worker(
         save_library(payload, books)
 
         all_ready = (total_eps > 0) and all(_is_episode_mp3_ready(bid, c) for c in (book.get("chapters") or []))
-        if all_ready and not book_had_error:
+        if all_ready and not book_had_error and created_for_this_book > 0:
             books_completed_in_run += 1
             completed_since_deploy += 1
             append_worker_log(
@@ -372,7 +378,7 @@ def run_sequential_worker(
     except Exception as web_exc:
         append_worker_log(f"[WARN] build_web cuối phiên lỗi: {web_exc}")
 
-    if completed_since_deploy > 0 or books_completed_in_run > 0:
+    if completed_since_deploy > 0:
         try:
             deploy_to_github(
                 commit_message="Hoàn thiện Sách Nói Edge Neural + BGM thiền 12% cho Tủ Sách Tinh Hoa",
