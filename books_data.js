@@ -60,7 +60,7 @@ window.TUSACH_META = {
   },
   "audio_chapters_mb": 218.73,
   "audio_over_limit": false,
-  "built_at": "2026-12-10T16:07:44.040186+00:00",
+  "built_at": "2026-12-10T16:08:51.618204+00:00",
   "total_books": 241
 };
 
