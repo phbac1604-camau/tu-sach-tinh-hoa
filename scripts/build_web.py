@@ -2388,22 +2388,25 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           '</svg>';
         return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
       }
+      window.__tuSachFallbackCover = makeSvgCoverDataUri;
 
       function buildOriginalCoverHtml(book, mode) {
         const src = getCoverImageSrc(book);
-        const svgFallback = makeSvgCoverDataUri(book.title, book.author);
         const alt = "Bìa sách gốc " + String(book.title || "");
+        const fbTitle = escapeHtml(book.title || "");
+        const fbAuthor = escapeHtml(book.author || "");
+        const onerrAttr = ' onerror="this.onerror=null;if(window.__tuSachFallbackCover){this.src=window.__tuSachFallbackCover(this.dataset.fbTitle,this.dataset.fbAuthor);}"';
         if (mode === "flip") {
           return (
             '<div class="fb-cover-original">' +
-              '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" onerror="this.onerror=null;this.src=\'' + escapeHtml(svgFallback) + '\';" />' +
+              '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" data-fb-title="' + fbTitle + '" data-fb-author="' + fbAuthor + '"' + onerrAttr + ' />' +
             '</div>'
           );
         }
         return (
           '<div class="book-cover-frame">' +
             '<div class="book-spine-crease"></div>' +
-            '<img class="book-cover-img" src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + escapeHtml(svgFallback) + '\';" />' +
+            '<img class="book-cover-img" src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" loading="lazy" decoding="async" data-fb-title="' + fbTitle + '" data-fb-author="' + fbAuthor + '"' + onerrAttr + ' />' +
           '</div>'
         );
       }

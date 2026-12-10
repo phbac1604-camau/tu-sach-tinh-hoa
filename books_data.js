@@ -13,7 +13,7 @@ window.TUSACH_META = {
   "books_per_page": 12,
   "flipbook_engine": "self_hosted_pdfjs_stpageflip",
   "apps_script_reader_url": "",
-  "built_at": "2026-12-10T12:51:52.533812+00:00",
+  "built_at": "2026-12-10T12:55:19.752272+00:00",
   "total_books": 241
 };
 
