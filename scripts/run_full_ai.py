@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Trình điều phối 1-Click cho Chay_Toan_Bo_AI.bat (Giải pháp 3: Thư viện Lật Trang 3D Tự Chủ):
-1. Quét đệ quy 100% sách PDF từ Google Drive (sync_drive_full.py)
-2. Phân loại 6 chủ đề & tóm tắt AI theo lô có checkpoint (ai_orchestrator.py)
-3. Sinh giọng đọc MP3 cho các cuốn ưu tiên (tts_generator.py --limit 0 nếu chỉ giữ bản hiện có, hoặc tạo mới nếu truyền)
-4. Đóng gói lại index.html & books_data.js (build_web.py)
-5. Đẩy cập nhật sạch lên GitHub Pages (deploy_github.py)
+Trình điều phối 1-Click cho Chay_Toan_Bo_AI.bat (Giải pháp Vbee AIVoice + Sách Lật 3D Toàn Văn):
+1. Quét đệ quy 100% sách PDF từ thư mục Google Drive (sync_drive_full.py)
+2. Phân loại 6 chủ đề & tóm tắt AI chuyên sâu theo lô có checkpoint (ai_orchestrator.py)
+3. Trích xuất ảnh bìa gốc & tách toàn bộ sách thành các tập cân đối Tập 1..N (End) (chapter_splitter.py — không giới hạn số cuốn)
+4. Khóa giọng Vbee theo chủ đề & chuyển đổi toàn bộ 100% tập sang MP3 Vbee + BGM thiền 12% (chapter_tts_engine.py — không giới hạn)
+5. Đóng gói Website tĩnh index.html & books_data.js chuẩn UTF-8 (build_web.py)
+6. Kiểm tra bảo mật .gitignore, đồng bộ Drive nếu >450MB & xuất bản GitHub Pages (deploy_github.py)
 """
 
 from __future__ import annotations
@@ -25,17 +26,17 @@ SCRIPTS_DIR = BASE_DIR / "scripts"
 
 STEPS = [
     ("1/6", "Quét đệ quy 100% danh sách sách PDF từ Google Drive", ["sync_drive_full.py"]),
-    ("2/6", "Phân loại 6 chủ đề & tóm tắt AI theo lô (lưu checkpoint)", ["ai_orchestrator.py", "--batch-size", "15"]),
-    ("3/6", "Tách chương PDF thông minh & tiền xử lý văn bản (chapter_splitter.py)", ["chapter_splitter.py", "--max-books", "10"]),
-    ("4/6", "Tạo giọng đọc Sách Nói từng chương đồng nhất + BGM 12%", ["chapter_tts_engine.py", "--max-books", "5"]),
-    ("5/6", "Đóng gói Website tĩnh index.html & books_data.js (Sách Nói + Sách Lật 3D)", ["build_web.py"]),
-    ("6/6", "Kiểm tra bảo mật .gitignore & Xuất bản lên GitHub Pages", ["deploy_github.py"]),
+    ("2/6", "Phân loại 6 chủ đề & tóm tắt AI chuyên sâu (lưu checkpoint)", ["ai_orchestrator.py", "--batch-size", "15"]),
+    ("3/6", "Trích xuất bìa gốc & tách tập toàn bộ kho sách PDF", ["chapter_splitter.py"]),
+    ("4/6", "Chuyển đổi 100% các tập sang giọng Vbee AIVoice đồng nhất + BGM thiền 12%", ["chapter_tts_engine.py"]),
+    ("5/6", "Đóng gói Website tĩnh index.html & books_data.js", ["build_web.py"]),
+    ("6/6", "Kiểm tra bảo mật .gitignore, đồng bộ Drive (>450MB) & Xuất bản GitHub Pages", ["deploy_github.py"]),
 ]
 
 
 def main() -> int:
     print("====================================================================", flush=True)
-    print("  TỦ SÁCH TINH HOA - PHẠM HOÀNG | CHẠY TOÀN BỘ AI & XUẤT BẢN 3D", flush=True)
+    print("  TỦ SÁCH TINH HOA - PHẠM HOÀNG | VBEE AIVOICE + SÁCH LẬT 3D", flush=True)
     print("====================================================================", flush=True)
 
     for step_no, title, args in STEPS:

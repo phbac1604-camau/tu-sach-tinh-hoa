@@ -601,7 +601,6 @@ def orchestrate_deep_analysis(
                     flush=True,
                 )
                 if with_chapters and slug:
-                    import asyncio as _asyncio
                     try:
                         from chapter_splitter import CHAPTERS_DATA_DIR, split_pdf_to_chapters
                         if not extraction.is_scanned_pdf:
@@ -612,7 +611,7 @@ def orchestrate_deep_analysis(
                             )
                     except Exception as sp_exc:
                         print(f"  [WARN] Tách chương PDF cho {slug} bỏ qua: {sp_exc}", flush=True)
-                    _asyncio.run(generate_chapters_for_books(slugs=[slug], overwrite=bool(force)))
+                    generate_chapters_for_books(slugs=[slug], overwrite=bool(force))
         except Exception as exc:
             failed += 1
             print(f"  [ERROR] '{title}': {exc}", flush=True)

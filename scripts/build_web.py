@@ -26,11 +26,19 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8")
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from vbee_tts_engine import get_locked_vbee_voice_for_book, load_vbee_voice_mapping  # noqa: E402
+
+BASE_DIR = SCRIPT_DIR.parent
 CONFIG_PATH = BASE_DIR / "config.json"
 LIBRARY_JSON_PATH = BASE_DIR / "data" / "books_library.json"
+AUDIO_CLOUD_MAP_PATH = BASE_DIR / "data" / "audio_cloud_map.json"
 AUDIO_DIR = BASE_DIR / "audio"
 AUDIO_CHAPTERS_DIR = BASE_DIR / "audio_chapters"
+AUDIO_OVER_LIMIT_MB = 450.0
 BOOKS_DATA_JS_PATH = BASE_DIR / "books_data.js"
 INDEX_HTML_PATH = BASE_DIR / "index.html"
 
@@ -1748,8 +1756,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           </select>
           <select id="abNavNarrator" class="ab-nav-select" aria-label="Giọng Đọc">
             <option value="all">Giọng Đọc ▾</option>
-            <option value="Hoài My">Giọng Đọc: Hoài My</option>
-            <option value="Nam Minh">Giọng Đọc: Nam Minh</option>
           </select>
           <select id="abQuickBookPicker" class="ab-nav-select" aria-label="Chọn sách nói">
             <option value="">📚 Chuyển sách...</option>
@@ -1778,7 +1784,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               <div class="ab-meta-row"><span>📂</span><span class="ab-meta-label">Danh Mục:</span><span class="ab-meta-orange" id="abMetaCategory">-</span></div>
               <div class="ab-meta-row"><span>🏷️</span><span class="ab-meta-label">Thể Loại:</span><span class="ab-meta-orange" id="abMetaGenre">-</span></div>
               <div class="ab-meta-row"><span>✍️</span><span class="ab-meta-label">Tác Giả:</span><span class="ab-meta-orange" id="abMetaAuthor">-</span></div>
-              <div class="ab-meta-row"><span>🎙️</span><span class="ab-meta-label">Giọng Đọc:</span><span class="ab-meta-orange" id="abMetaNarrator">Hoài My</span></div>
+              <div class="ab-meta-row"><span>🎙️</span><span class="ab-meta-label">Giọng Đọc:</span><span class="ab-meta-orange" id="abMetaNarrator">Ngọc Huyền</span></div>
             </div>
             <p class="ab-summary" style="margin-top:14px;">
               <span id="abSummary"></span>
@@ -1847,7 +1853,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <div class="audio-inner">
       <div class="track-info">
         <div class="track-title" id="playerTitle">Chọn một cuốn sách để nghe tóm tắt</div>
-        <div class="track-sub" id="playerSub">Đồng bộ 1 giọng đọc tiếng Việt duy nhất cho toàn bộ kho sách</div>
+        <div class="track-sub" id="playerSub">Đồng bộ giọng đọc Vbee AIVoice chuyên sâu cho từng nhóm sách</div>
       </div>
 
       <div class="player-center">
@@ -1960,6 +1966,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         activeAudiobookSlug: null,
         narratorFilter: "all",
         pendingResumeSec: 0,
+        currentChapterCloudUrl: "",
+        currentChapterTextFallback: "",
         lastSavedProgressAt: 0,
         speechQueueToken: 0,
         sleepTimerId: null,
@@ -2215,20 +2223,22 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       /* Render Hero Stats & Category Chips */
       function renderHeroStats() {
         const total = BOOKS.length;
-        const mp3Count = BOOKS.filter((b) => b.has_audio).length;
         const chapterBooks = BOOKS.filter((b) => b.has_chapters && Array.isArray(b.chapters) && b.chapters.length > 0);
         const totalChapters = chapterBooks.reduce((acc, b) => acc + b.chapters.length, 0);
+        const vbeeEpisodes = BOOKS.reduce((acc, b) => acc + (b.vbee_chapters_count || 0), 0);
+        const anyMp3Episodes = BOOKS.reduce((acc, b) => acc + (b.mp3_chapters_count || 0), 0);
+        const mp3ReadyBooks = BOOKS.filter((b) => (b.vbee_chapters_count || 0) > 0 || (b.mp3_chapters_count || 0) > 0 || b.has_audio).length;
         const favCount = BOOKS.filter((b) => getBookStatus(b.slug) === "favorite").length;
         const listeningCount = BOOKS.filter((b) => getBookStatus(b.slug) === "listening").length;
 
         const chapterPill = chapterBooks.length
-          ? '<div class="stat-pill">🧘 Sách nói thiền 12%: <strong>' + chapterBooks.length + ' cuốn (' + totalChapters + ' chương)</strong></div>'
+          ? '<div class="stat-pill">🧘 Tập MP3 + Thiền 12%: <strong>' + vbeeEpisodes + ' Vbee / ' + anyMp3Episodes + ' MP3 (' + totalChapters + ' tập)</strong></div>'
           : '';
 
         heroStatsEl.innerHTML =
           '<div class="stat-pill">📚 Kho sách PDF: <strong>' + total + ' cuốn</strong></div>' +
-          '<div class="stat-pill">📖 Đọc Sách Lật Toàn Văn: <strong>' + total + '/' + total + ' sẵn sàng</strong></div>' +
-          '<div class="stat-pill">🎙️ Audio MP3 (1 giọng Hoài My Neural): <strong>' + mp3Count + '/' + total + ' cuốn</strong></div>' +
+          '<div class="stat-pill">📖 Đọc Sách Lật 3D Toàn Văn: <strong>' + total + '/' + total + ' sẵn sàng</strong></div>' +
+          '<div class="stat-pill">🎙️ Sách Nói Vbee AIVoice (6 nghệ sĩ): <strong>' + mp3ReadyBooks + '/' + total + ' cuốn có MP3</strong></div>' +
           chapterPill +
           '<div class="stat-pill">🔥 Đang nghe: <strong>' + listeningCount + '</strong></div>' +
           '<div class="stat-pill">❤️ Tâm đắc: <strong>' + favCount + '</strong></div>';
@@ -2435,13 +2445,17 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             const statusClass = st === "favorite" ? "st-favorite" : (st === "listening" ? "st-listening" : "");
             const tagsHtml = (book.tags || []).slice(0, 3).map((t) => '<span class="tag-item">#' + escapeHtml(t) + "</span>").join("");
 
-            const audioBadge = book.has_audio
-              ? '<span class="audio-ready-tag">🎙️ MP3 Hoài My</span>'
-              : '<span class="audio-ready-tag">🔊 Giọng Việt</span>';
+            const artistName = book.narrator_name || "Ngọc Huyền";
+            const totalEpCnt = Array.isArray(book.chapters) ? book.chapters.length : 0;
+            const vbeeEpCnt = Array.isArray(book.chapters) ? book.chapters.filter((c) => c.has_audio && c.tts_engine === "vbee").length : 0;
+            const anyMp3Cnt = Array.isArray(book.chapters) ? book.chapters.filter((c) => c.has_audio).length : 0;
+            const audioBadge = vbeeEpCnt > 0
+              ? '<span class="audio-ready-tag">🎙️ MP3 Vbee • ' + escapeHtml(artistName) + '</span>'
+              : '<span class="audio-ready-tag">🎙️ Vbee • ' + escapeHtml(artistName) + '</span>';
 
-            const chapterBadge = book.has_chapters && Array.isArray(book.chapters) && book.chapters.length
-              ? '<span class="audio-ready-tag" style="cursor:pointer;" data-action="play-chapter" data-slug="' + escapeHtml(slug) + '" data-ch-idx="0" title="Phát Chương 1 với nhạc nền thiền Intro/Outro 12%">🧘 ' +
-                book.chapters.length + ' chương • ' + escapeHtml(book.total_audio_duration || "00:00:00") + '</span>'
+            const chapterBadge = totalEpCnt > 0
+              ? '<span class="audio-ready-tag" style="cursor:pointer;" data-action="play-chapter" data-slug="' + escapeHtml(slug) + '" data-ch-idx="0" title="Phát Tập 1 với nhạc nền thiền Intro/Outro 12%">🎧 ' +
+                totalEpCnt + ' chương (' + (vbeeEpCnt || anyMp3Cnt) + '/' + totalEpCnt + ' ' + (vbeeEpCnt > 0 ? 'MP3 Vbee' : (anyMp3Cnt > 0 ? 'MP3 Cũ' : 'MP3 Vbee')) + ') • ' + escapeHtml(book.total_audio_duration || "00:00:00") + '</span>'
               : '';
 
             return (
@@ -2474,7 +2488,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                   '<div class="card-actions">' +
                     '<button type="button" class="btn btn-audiobook" data-action="open-audiobook" data-slug="' + escapeHtml(slug) + '">' +
                       (isCurrentPlaying ? "⏸ Đang phát Sách Nói" : "🎧 Nghe Sách Nói") +
-                      (book.chapter_count ? (' <span style="opacity:0.88;font-weight:600;">(' + book.chapter_count + ' chương • ' + escapeHtml(book.total_duration || book.total_audio_duration || "00:00:00") + ')</span>') : '') +
+                      (totalEpCnt ? (' <span style="opacity:0.88;font-weight:600;">(' + totalEpCnt + ' chương (' + (vbeeEpCnt || anyMp3Cnt) + '/' + totalEpCnt + ' ' + (vbeeEpCnt > 0 ? 'MP3 Vbee' : (anyMp3Cnt > 0 ? 'MP3' : 'MP3 Vbee')) + '))</span>') : '') +
                     '</button>' +
                     '<button type="button" class="btn btn-pdf" data-action="open-flipbook" data-slug="' + escapeHtml(slug) + '">' +
                       '📖 Đọc Sách Lật 3D' +
@@ -3327,10 +3341,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         durationLabelEl.textContent = formatSeconds(estSeconds);
         abTotalTimeLabelEl.textContent = formatHMS(estSeconds);
 
-        playerSubEl.textContent = (book.author || "Tủ Sách Tinh Hoa") + " • Bộ đọc tự động tiếng Việt";
+        const wsArtist = book.narrator_name || "Ngọc Huyền";
+        playerSubEl.textContent = "🔊 Đọc Web (Dự phòng Vbee • " + wsArtist + ") • " + (book.author || "Tủ Sách Tinh Hoa");
         if (state.activeAudiobookSlug === book.slug) {
           abNowChapterTitleEl.textContent = chapterTitle || book.title;
-          abNowModeLabelEl.textContent = "🔊 Tự đọc văn bản tiếng Việt (" + segments.length + " đoạn)";
+          abNowModeLabelEl.textContent = "🔊 Đọc Web (Chờ MP3 Vbee • " + wsArtist + " • " + segments.length + " đoạn)";
         }
 
         function speakSegmentAt(segIdx) {
@@ -3421,6 +3436,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         if (state.currentSlug === slug && state.currentChapterIndex === chIndex && !resumeSec) { togglePlayPause(); return; }
 
         const ch = book.chapters[chIndex];
+        const artist = book.narrator_name || "Ngọc Huyền";
         stopWebSpeech();
         audioEl.pause();
         const switchingBookOrChapter = (state.currentSlug !== slug || state.currentChapterIndex !== chIndex);
@@ -3433,8 +3449,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         const chLabel = ch.title || ("Chương " + (chIndex + 1));
         playerTitleEl.textContent = book.title + " — " + chLabel;
         playerSubEl.textContent =
-          (book.narrator_name ? ("🎙️ " + book.narrator_name) : "🎧 Sách nói") +
-          (ch.bgm_mixed ? " • Thiền BGM 12%" : "") +
+          (ch.tts_engine === "vbee" ? "🎙️ MP3 Vbee • " : "🎙️ MP3 • ") + artist +
+          (ch.bgm_mixed ? " • Thiền 12%" : "") +
           " • " + (ch.duration || "00:00");
         currentTimeLabelEl.textContent = formatSeconds(state.pendingResumeSec);
         durationLabelEl.textContent = ch.duration || "00:00";
@@ -3445,25 +3461,40 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           abTotalTimeLabelEl.textContent = formatHMS(ch.duration_sec || 0);
           abCurrentTimeLabelEl.textContent = formatHMS(state.pendingResumeSec);
           abNowModeLabelEl.textContent = ch.has_audio
-            ? ("🎙️ MP3 " + (book.narrator_name || "Sách Nói") + (ch.bgm_mixed ? " • Nhạc nền thiền 12%" : ""))
-            : "🔊 Web Speech tiếng Việt (dự phòng)";
+            ? ((ch.tts_engine === "vbee" ? "🎙️ MP3 Vbee • " : "🎙️ MP3 • ") + artist + (ch.bgm_mixed ? " • Nhạc nền thiền 12%" : ""))
+            : ("🔊 Đọc Web (Dự phòng Vbee • " + artist + ")");
           renderAudiobookChaptersList(book);
         }
 
-        if (ch.has_audio && ch.audio_file) {
-          const relMp3 = "./" + String(ch.audio_file).replace(/^\\.?\\//, "");
-          audioEl.src = relMp3;
+        const relMp3 = ch.audio_file ? ("./" + String(ch.audio_file).replace(/^\\.?\\//, "")) : "";
+        const cloudMp3 = ch.audio_cloud_url || "";
+        const isLocalProto = window.location.protocol === "file:" || /^(localhost|127\\.0\\.0\\.1)$/i.test(window.location.hostname || "");
+        const primarySrc = (!isLocalProto && META.audio_over_limit && cloudMp3) ? cloudMp3 : (relMp3 || cloudMp3);
+        state.currentChapterCloudUrl = (primarySrc === relMp3 && cloudMp3) ? cloudMp3 : "";
+        state.currentChapterTextFallback = ch.text_preview || book.audio_script || book.core_message || book.title;
+
+        if ((ch.has_audio && primarySrc) || primarySrc) {
+          audioEl.src = primarySrc;
           audioEl.playbackRate = state.playbackRate;
           const playPromise = audioEl.play();
           state.isPlaying = true;
           updatePlayerUI();
           if (playPromise !== undefined) {
             playPromise.catch(function () {
-              startWebSpeechFallback(book, ch.text_preview || book.audio_script, chLabel);
+              if (state.currentChapterCloudUrl) {
+                const retryUrl = state.currentChapterCloudUrl;
+                state.currentChapterCloudUrl = "";
+                audioEl.src = retryUrl;
+                audioEl.play().catch(function () {
+                  startWebSpeechFallback(book, state.currentChapterTextFallback, chLabel);
+                });
+              } else {
+                startWebSpeechFallback(book, state.currentChapterTextFallback, chLabel);
+              }
             });
           }
         } else {
-          startWebSpeechFallback(book, ch.text_preview || book.audio_script || book.core_message, chLabel);
+          startWebSpeechFallback(book, state.currentChapterTextFallback, chLabel);
         }
 
         if (modalEl.classList.contains("open")) {
@@ -3484,25 +3515,39 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         abNavAuthorEl.innerHTML = '<option value="all">Tác Giả ▾ (Tất cả)</option>' +
           authors.map((a) => '<option value="' + escapeHtml(a) + '"' + (a === (currentBook && currentBook.author) ? " selected" : "") + '>' + escapeHtml(a) + '</option>').join("");
 
-        abNavNarratorEl.value = state.narratorFilter || "all";
+        const artists = [...new Set(BOOKS.map((b) => b.narrator_name).filter(Boolean))];
+        const curArtist = (currentBook && currentBook.narrator_name) ? currentBook.narrator_name : (state.narratorFilter || "all");
+        abNavNarratorEl.innerHTML = '<option value="all">Giọng Đọc ▾ (Tất cả)</option>' +
+          artists.map((n) => '<option value="' + escapeHtml(n) + '"' + (n === curArtist ? " selected" : "") + '>Giọng Đọc: ' + escapeHtml(n) + '</option>').join("");
+        if (curArtist && curArtist !== "all") {
+          state.narratorFilter = curArtist;
+          abNavNarratorEl.value = curArtist;
+        }
 
         // Sách ưu tiên có chương PDF/MP3 lên đầu danh sách chọn nhanh
-        const sortedQuick = [...BOOKS].sort((a, b) => (b.mp3_chapters_count || 0) - (a.mp3_chapters_count || 0) || (b.chapter_count || 0) - (a.chapter_count || 0));
+        const sortedQuick = [...BOOKS].sort((a, b) => (b.vbee_chapters_count || b.mp3_chapters_count || 0) - (a.vbee_chapters_count || a.mp3_chapters_count || 0) || (b.chapter_count || 0) - (a.chapter_count || 0));
         abQuickBookPickerEl.innerHTML = '<option value="">📚 Chuyển nhanh sách...</option>' +
           sortedQuick.map((b) => {
-            const label = (b.mp3_chapters_count ? "🎧 " : "") + b.title + (b.chapter_count ? (" (" + b.chapter_count + " ch)") : "");
+            const cntMp3 = b.vbee_chapters_count || b.mp3_chapters_count || 0;
+            const label = (cntMp3 ? "🎙️ " : "") + b.title + (b.chapter_count ? (" (" + b.chapter_count + " ch)") : "");
             return '<option value="' + escapeHtml(b.slug) + '"' + (currentBook && b.slug === currentBook.slug ? " selected" : "") + '>' + escapeHtml(label) + '</option>';
           }).join("");
       }
 
       function renderAudiobookChaptersList(book) {
         const chapters = Array.isArray(book.chapters) ? book.chapters : [];
+        const vbeeCnt = chapters.filter((c) => c.has_audio && c.tts_engine === "vbee").length;
         const mp3Cnt = chapters.filter((c) => c.has_audio).length;
-        abChaptersCountBadgeEl.textContent = chapters.length + " chương" + (mp3Cnt ? (" (" + mp3Cnt + " MP3)") : "");
+        const shownMp3 = vbeeCnt > 0 ? vbeeCnt : mp3Cnt;
+        const engineTag = vbeeCnt > 0 ? "MP3 Vbee" : (mp3Cnt > 0 ? "MP3 Cũ" : "MP3 Vbee");
+        abChaptersCountBadgeEl.textContent = chapters.length + " chương (" + shownMp3 + "/" + chapters.length + " " + engineTag + ")";
 
         abChaptersListEl.innerHTML = chapters.map((ch, idx) => {
           const isCurrent = state.currentSlug === book.slug && state.currentChapterIndex === idx;
-          const badgeTxt = ch.has_audio ? (ch.bgm_mixed ? "🎵 MP3 • Thiền 12%" : "🎙️ MP3") : "🔊 Đọc Web";
+          let badgeTxt = "🔊 Đọc Web";
+          if (ch.has_audio) {
+            badgeTxt = (ch.tts_engine === "vbee" ? "🎙️ MP3" : "🎵 MP3 (Cũ)") + (ch.bgm_mixed ? " • Thiền 12%" : "");
+          }
           return (
             '<button type="button" class="ab-chapter-item ' + (isCurrent ? "active" : "") + '" data-ab-ch-idx="' + idx + '">' +
               '<span class="ab-ch-left">' +
@@ -3524,6 +3569,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         state.activeAudiobookSlug = slug;
         populateAbFilters(book);
 
+        const artist = book.narrator_name || "Ngọc Huyền";
         const saved = abProgressMap[slug] || { chapterIndex: 0, currentTime: 0, listens: 0 };
         const chapters = Array.isArray(book.chapters) ? book.chapters : [];
         const initIdx = Math.min(Math.max(0, saved.chapterIndex || 0), Math.max(0, chapters.length - 1));
@@ -3542,7 +3588,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         abMetaCategoryEl.textContent = book.category || "Sách tinh hoa";
         abMetaGenreEl.textContent = (book.tags || []).slice(0, 4).map((t) => "#" + t).join(" • ") || book.category;
         abMetaAuthorEl.textContent = book.author || "Đang cập nhật";
-        abMetaNarratorEl.textContent = (book.narrator_name || "Hoài My") + " • Giọng đồng nhất";
+        abMetaNarratorEl.textContent = artist + " • Giọng đồng nhất Vbee";
         abSummaryEl.textContent = book.core_message || book.summary_short || "";
 
         if (state.currentSlug !== slug || state.currentChapterIndex < 0) {
@@ -3552,12 +3598,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           abTotalTimeLabelEl.textContent = formatHMS(initCh.duration_sec || 0);
           abSeekSliderEl.value = 0;
           abNowModeLabelEl.textContent = saved.currentTime > 2
-            ? ("⏱️ Tiếp tục từ " + formatHMS(saved.currentTime))
-            : (initCh.has_audio ? ("🎙️ MP3 " + (book.narrator_name || "Hoài My")) : "🔊 Sẵn sàng phát");
+            ? ("⏱️ Tiếp tục từ " + formatHMS(saved.currentTime) + " • 🎙️ Vbee • " + artist)
+            : (initCh.has_audio ? ("🎙️ MP3 Vbee • " + artist) : ("🔊 Đọc Web (Dự phòng • Vbee: " + artist + ")"));
         } else {
           const activeCh = chapters[state.currentChapterIndex] || {};
           abNowChapterTitleEl.textContent = activeCh.title || book.title;
-          abNowModeLabelEl.textContent = activeCh.has_audio ? ("🎙️ Đang phát MP3 " + (book.narrator_name || "")) : "🔊 Web Speech tiếng Việt";
+          abNowModeLabelEl.textContent = activeCh.has_audio
+            ? ((activeCh.tts_engine === "vbee" ? "🎙️ MP3 Vbee • " : "🎙️ MP3 • ") + artist)
+            : ("🔊 Đọc Web (Dự phòng Vbee • " + artist + ")");
         }
 
         abSpeedSelectEl.value = String(state.playbackRate);
@@ -3983,7 +4031,16 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       audioEl.addEventListener("error", function () {
         if (state.currentSlug && !state.usingWebSpeech) {
           const book = BOOKS.find((b) => b.slug === state.currentSlug);
-          if (book) startWebSpeechFallback(book);
+          if (state.currentChapterCloudUrl) {
+            const retryUrl = state.currentChapterCloudUrl;
+            state.currentChapterCloudUrl = "";
+            audioEl.src = retryUrl;
+            audioEl.play().catch(function () {
+              if (book) startWebSpeechFallback(book, state.currentChapterTextFallback);
+            });
+            return;
+          }
+          if (book) startWebSpeechFallback(book, state.currentChapterTextFallback);
         }
       });
 
@@ -4030,16 +4087,32 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 """
 
 
+def _load_audio_cloud_map() -> Dict[str, str]:
+    if AUDIO_CLOUD_MAP_PATH.exists():
+        try:
+            data = json.loads(AUDIO_CLOUD_MAP_PATH.read_text(encoding="utf-8-sig"))
+            if isinstance(data, dict):
+                return {str(k): str(v) for k, v in data.items()}
+        except Exception:
+            pass
+    return {}
+
+
 def build_web() -> None:
     cfg: Dict[str, Any] = {}
     if CONFIG_PATH.exists():
-        cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+        cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8-sig"))
 
     if not LIBRARY_JSON_PATH.exists():
         raise FileNotFoundError(f"Chưa tìm thấy {LIBRARY_JSON_PATH}.")
 
     payload = json.loads(LIBRARY_JSON_PATH.read_text(encoding="utf-8-sig"))
     raw_books: List[Dict[str, Any]] = payload.get("books", []) if isinstance(payload, dict) else payload
+    audio_cloud_map = _load_audio_cloud_map()
+    audio_chapters_mb = round(
+        sum(p.stat().st_size for p in AUDIO_CHAPTERS_DIR.rglob("*.mp3") if p.is_file()) / (1024 * 1024),
+        2,
+    ) if AUDIO_CHAPTERS_DIR.exists() else 0.0
 
     # Đóng gói danh sách sạch cho giao diện Web:
     # KHÔNG xuất drive_view_url / drive_download_url / drive_url để tuyệt đối không cho phép mở trực tiếp file Drive gốc
@@ -4047,6 +4120,7 @@ def build_web() -> None:
     pdfs_dir = BASE_DIR / "pdfs"
     covers_dir = BASE_DIR / "covers"
     for book in raw_books:
+        profile = get_locked_vbee_voice_for_book(book, cfg)
         slug = (book.get("slug") or "").strip()
         book_id = (book.get("book_id") or book.get("drive_file_id") or slug).strip()
         mp3_file = AUDIO_DIR / f"{slug}.mp3"
@@ -4090,31 +4164,39 @@ def build_web() -> None:
                         ch_mp3 = alt_mp3
                         rel_ch_audio = f"audio_chapters/{slug}/{fname}"
                 has_ch_mp3 = ch_mp3.exists() and ch_mp3.stat().st_size > 1024
+                cloud_url = ch.get("audio_cloud_url") or audio_cloud_map.get(rel_ch_audio, "")
+                tts_engine = ch.get("tts_engine") or ("legacy_tts" if has_ch_mp3 else "")
                 web_chapters.append({
                     "chapter_index": c_idx,
                     "chapter_number": c_idx,
                     "title": ch.get("title") or ch.get("episode_title") or ch.get("chapter_title") or f"Tập {c_idx}",
                     "file_name": fname,
                     "audio_file": rel_ch_audio if has_ch_mp3 else "",
-                    "has_audio": has_ch_mp3,
+                    "audio_cloud_url": cloud_url,
+                    "has_audio": has_ch_mp3 or bool(cloud_url),
                     "duration": ch.get("duration", "00:00"),
                     "duration_sec": ch.get("duration_sec", 0.0),
                     "word_count": ch.get("word_count", 0),
                     "is_end": bool(ch.get("is_end", idx == len(raw_chapters))),
                     "bgm_mixed": bool(ch.get("bgm_mixed", False)),
                     "bgm_file": ch.get("bgm_file", ""),
+                    "tts_engine": tts_engine,
+                    "voice_code": profile["voice_code"],
+                    "narrator_name": profile["narrator_name"],
                     "text_preview": ch.get("text_preview") or split_preview_map.get(c_idx) or "",
                 })
         elif has_valid_mp3:
             est_sec = max(30.0, float(book.get("total_audio_duration_sec") or 0.0) or round(mp3_file.stat().st_size / 8000.0, 1))
             m_i, s_i = divmod(int(round(est_sec)), 60)
             b_title = book.get("title") or slug
+            rel_sum = f"audio/{slug}.mp3"
             web_chapters.append({
                 "chapter_index": 1,
                 "chapter_number": 1,
                 "title": f"{b_title} - Trọn Bộ (End)",
                 "file_name": f"{slug}.mp3",
-                "audio_file": f"audio/{slug}.mp3",
+                "audio_file": rel_sum,
+                "audio_cloud_url": audio_cloud_map.get(rel_sum, ""),
                 "has_audio": True,
                 "duration": f"{m_i:02d}:{s_i:02d}",
                 "duration_sec": round(est_sec, 1),
@@ -4122,12 +4204,14 @@ def build_web() -> None:
                 "is_end": True,
                 "bgm_mixed": False,
                 "bgm_file": "",
+                "tts_engine": book.get("tts_engine") or "legacy_tts",
+                "voice_code": profile["voice_code"],
+                "narrator_name": profile["narrator_name"],
                 "text_preview": book.get("audio_script") or book.get("core_message") or "",
             })
 
-        cat_l = (book.get("category") or "").lower()
-        default_narrator = "Hoài My" if any(k in cat_l for k in ("tâm hồn", "lẽ sống", "tâm lý")) else "Nam Minh"
         mp3_ch_count = sum(1 for c in web_chapters if c.get("has_audio"))
+        vbee_ch_count = sum(1 for c in web_chapters if c.get("has_audio") and c.get("tts_engine") == "vbee")
         total_dur_str = book.get("total_duration") or book.get("total_audio_duration") or (
             f"00:{web_chapters[0]['duration']}" if len(web_chapters) == 1 else "00:00:00"
         )
@@ -4160,12 +4244,16 @@ def build_web() -> None:
             "book_blueprint": book.get("book_blueprint") or (book.get("knowledge_card") or {}).get("book_blueprint") or {},
             "audio_file": f"audio/{slug}.mp3",
             "has_audio": has_valid_mp3,
-            "audio_voice": book.get("narrator_voice") or book.get("audio_voice", "vi-VN-HoaiMyNeural"),
-            "narrator_name": book.get("narrator_name") or default_narrator,
+            "audio_voice": profile["voice_code"],
+            "voice_code": profile["voice_code"],
+            "narrator_name": profile["narrator_name"],
+            "narrator_label": profile["narrator_label"],
+            "tts_engine": "vbee" if vbee_ch_count > 0 else book.get("tts_engine", ""),
             "chapters": web_chapters,
             "has_chapters": len(web_chapters) > 0,
             "chapter_count": len(web_chapters),
             "mp3_chapters_count": mp3_ch_count,
+            "vbee_chapters_count": vbee_ch_count,
             "total_audio_duration_sec": book.get("total_audio_duration_sec", 0.0),
             "total_duration": total_dur_str,
             "total_audio_duration": total_dur_str,
@@ -4184,6 +4272,10 @@ def build_web() -> None:
         "books_per_page": cfg.get("books_per_page", 12),
         "flipbook_engine": cfg.get("flipbook_engine", "self_hosted_pdfjs_stpageflip"),
         "apps_script_reader_url": cfg.get("apps_script_reader_url", ""),
+        "tts_provider": "vbee",
+        "vbee_voice_mapping": load_vbee_voice_mapping(cfg),
+        "audio_chapters_mb": audio_chapters_mb,
+        "audio_over_limit": audio_chapters_mb > AUDIO_OVER_LIMIT_MB,
         "built_at": datetime.now(timezone.utc).isoformat(),
         "total_books": len(web_books),
     }

@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Module 5: Tự động kiểm tra bảo mật, khởi tạo/cập nhật kho GitHub Public và kích hoạt GitHub Pages.
-- Chốt chặn bảo mật bắt buộc: kiểm tra .gitignore, .nojekyll và danh sách file staged để đảm bảo
-  tuyệt đối không đẩy .env, credentials.json, token.json, .venv/, backup/ lên GitHub Public.
-- Tự động tạo kho lưu trữ Public mới (tu-sach-tinh-hoa hoặc thêm hậu tố nếu đã tồn tại) lần đầu,
-  và tự động commit & push cập nhật trong các lần chạy tiếp theo.
-- Bật GitHub Pages (nhánh main, thư mục / root) qua GitHub API và chờ xác nhận HTTP 200 OK.
+Module 5: Kiểm tra bảo mật, đồng bộ kho Audio lớn (>450 MB) lên Google Drive & Xuất bản GitHub Pages.
+- Rào chắn bảo mật bắt buộc: kiểm tra .gitignore, .nojekyll và git staged files để tuyệt đối
+  không đẩy .env, VBEE_TOKEN, GEMINI_API_KEY, credentials.json, token.json, .venv/, backup/, temp_pdfs/.
+- Quản lý dung lượng audio_chapters/:
+  + <= 450 MB: đẩy kèm MP3 lên GitHub Pages bình thường.
+  + > 450 MB: tự động đồng bộ các file MP3 lên Google Drive (qua ổ G: hoặc Drive API nếu sẵn sàng),
+    lưu link stream trực tiếp audio_cloud_url vào data/audio_cloud_map.json -> build_web.py -> books_data.js
+    và đưa audio_chapters/ vào .gitignore để không làm phình dung lượng kho GitHub.
+- Khởi tạo/đẩy lên nhánh main kho GitHub Public, kích hoạt GitHub Pages và kiểm tra HTTP 200 OK.
 """
 
 from __future__ import annotations
@@ -29,16 +32,23 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8")
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+BASE_DIR = SCRIPT_DIR.parent
 CONFIG_PATH = BASE_DIR / "config.json"
 BACKUP_DIR = BASE_DIR / "backup"
 GITIGNORE_PATH = BASE_DIR / ".gitignore"
 NOJEKYLL_PATH = BASE_DIR / ".nojekyll"
+AUDIO_CHAPTERS_DIR = BASE_DIR / "audio_chapters"
+AUDIO_CLOUD_MAP_PATH = BASE_DIR / "data" / "audio_cloud_map.json"
+AUDIO_SIZE_LIMIT_MB = 450.0
+DRIVE_AUDIO_FOLDER_NAME = "TuSach_TinhHoa_Audio_Vbee"
 
 REQUIRED_IGNORE_ENTRIES = [
     ".venv/",
     ".env",
+    ".env.*",
     "credentials.json",
+    "*credentials*.json",
     "token.json",
     "backup/",
     "temp_pdfs/",
@@ -86,6 +96,135 @@ def backup_file_if_exists(path: Path) -> None:
         shutil.copy2(path, dest)
 
 
+def get_audio_chapters_size_mb() -> float:
+    if not AUDIO_CHAPTERS_DIR.exists():
+        return 0.0
+    total_bytes = sum(p.stat().st_size for p in AUDIO_CHAPTERS_DIR.rglob("*.mp3") if p.is_file())
+    return round(total_bytes / (1024 * 1024), 2)
+
+
+def _load_audio_cloud_map() -> Dict[str, str]:
+    if AUDIO_CLOUD_MAP_PATH.exists():
+        try:
+            data = json.loads(AUDIO_CLOUD_MAP_PATH.read_text(encoding="utf-8-sig"))
+            if isinstance(data, dict):
+                return {str(k): str(v) for k, v in data.items()}
+        except Exception:
+            pass
+    return {}
+
+
+def _save_audio_cloud_map(cloud_map: Dict[str, str]) -> None:
+    AUDIO_CLOUD_MAP_PATH.parent.mkdir(parents=True, exist_ok=True)
+    AUDIO_CLOUD_MAP_PATH.write_text(
+        json.dumps(cloud_map, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
+def sync_large_audio_to_google_drive() -> bool:
+    """
+    Khi audio_chapters/ vượt > 450 MB:
+    1) Ưu tiên Google Drive API v3 (credentials.json + token.json) upload MP3 lên thư mục Drive công khai đọc
+       và lưu link stream trực tiếp vào data/audio_cloud_map.json.
+    2) Hoặc đồng bộ vào thư mục Google Drive for Desktop trên ổ G:\\ nếu được gắn.
+    """
+    cloud_map = _load_audio_cloud_map()
+    mp3_files = sorted(AUDIO_CHAPTERS_DIR.rglob("*.mp3"))
+    if not mp3_files:
+        return False
+
+    creds_path = BASE_DIR / "credentials.json"
+    token_path = BASE_DIR / "token.json"
+
+    if creds_path.exists() and token_path.exists():
+        try:
+            from google.oauth2.credentials import Credentials  # type: ignore
+            from googleapiclient.discovery import build  # type: ignore
+            from googleapiclient.http import MediaFileUpload  # type: ignore
+
+            creds = Credentials.from_authorized_user_file(
+                str(token_path),
+                ["https://www.googleapis.com/auth/drive"],
+            )
+            service = build("drive", "v3", credentials=creds, cache_discovery=False)
+
+            q_root = f"mimeType='application/vnd.google-apps.folder' and name='{DRIVE_AUDIO_FOLDER_NAME}' and trashed=false"
+            res = service.files().list(q=q_root, spaces="drive", fields="files(id,name)").execute()
+            folders = res.get("files", [])
+            if folders:
+                root_id = folders[0]["id"]
+            else:
+                meta = {"name": DRIVE_AUDIO_FOLDER_NAME, "mimeType": "application/vnd.google-apps.folder"}
+                root_id = service.files().create(body=meta, fields="id").execute()["id"]
+
+            book_folder_cache: Dict[str, str] = {}
+            uploaded = 0
+            for mp3 in mp3_files:
+                rel_key = mp3.relative_to(BASE_DIR).as_posix()
+                if cloud_map.get(rel_key):
+                    continue
+                book_id = mp3.parent.name
+                if book_id not in book_folder_cache:
+                    q_sub = (
+                        f"mimeType='application/vnd.google-apps.folder' and name='{book_id}' "
+                        f"and '{root_id}' in parents and trashed=false"
+                    )
+                    sub_res = service.files().list(q=q_sub, spaces="drive", fields="files(id)").execute()
+                    if sub_res.get("files"):
+                        book_folder_cache[book_id] = sub_res["files"][0]["id"]
+                    else:
+                        sub_meta = {
+                            "name": book_id,
+                            "mimeType": "application/vnd.google-apps.folder",
+                            "parents": [root_id],
+                        }
+                        book_folder_cache[book_id] = service.files().create(body=sub_meta, fields="id").execute()["id"]
+
+                parent_id = book_folder_cache[book_id]
+                media = MediaFileUpload(str(mp3), mimetype="audio/mpeg", resumable=True)
+                created = service.files().create(
+                    body={"name": mp3.name, "parents": [parent_id]},
+                    media_body=media,
+                    fields="id",
+                ).execute()
+                fid = created["id"]
+                service.permissions().create(
+                    fileId=fid,
+                    body={"type": "anyone", "role": "reader"},
+                ).execute()
+                cloud_map[rel_key] = f"https://drive.google.com/uc?export=download&id={fid}"
+                uploaded += 1
+                _save_audio_cloud_map(cloud_map)
+
+            print(f"[DRIVE SYNC] Đã đồng bộ {uploaded} file MP3 lên Drive API ({len(cloud_map)} link stream).", flush=True)
+            return True
+        except Exception as exc:
+            print(f"[WARN] Không thể upload audio lên Drive API: {exc}", flush=True)
+
+    # Thử ổ G: (Google Drive for Desktop)
+    for base_g in [Path(r"G:\My Drive"), Path(r"G:\Drive của tôi")]:
+        if base_g.exists():
+            dest_root = base_g / DRIVE_AUDIO_FOLDER_NAME
+            dest_root.mkdir(parents=True, exist_ok=True)
+            copied = 0
+            for mp3 in mp3_files:
+                target = dest_root / mp3.parent.name / mp3.name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                if not target.exists() or target.stat().st_size != mp3.stat().st_size:
+                    shutil.copy2(mp3, target)
+                    copied += 1
+            print(f"[DRIVE DESKTOP] Đã đồng bộ {copied} MP3 vào {dest_root}.", flush=True)
+            return True
+
+    print(
+        "[WARN] audio_chapters/ > 450 MB nhưng máy chưa gắn ổ G: hoặc credentials.json/token.json Drive API; "
+        "tạm ẩn audio_chapters/ khỏi GitHub và giữ phát cục bộ + Web Speech trên GitHub Pages.",
+        flush=True,
+    )
+    return False
+
+
 def verify_gitignore_and_nojekyll() -> None:
     if not NOJEKYLL_PATH.exists():
         NOJEKYLL_PATH.write_text("", encoding="utf-8")
@@ -95,16 +234,24 @@ def verify_gitignore_and_nojekyll() -> None:
     if GITIGNORE_PATH.exists():
         existing_lines = [line.strip() for line in GITIGNORE_PATH.read_text(encoding="utf-8").splitlines()]
 
-    # Rào chắn an toàn dung lượng GitHub Pages: nếu audio_chapters/ > 400 MB thì giữ phát cục bộ/dự phòng
-    audio_ch_dir = BASE_DIR / "audio_chapters"
+    total_mb = get_audio_chapters_size_mb()
     required = list(REQUIRED_IGNORE_ENTRIES)
-    if audio_ch_dir.exists():
-        total_bytes = sum(p.stat().st_size for p in audio_ch_dir.rglob("*") if p.is_file())
-        total_mb = total_bytes / (1024 * 1024)
-        if total_mb > 400.0:
-            print(f"[WARN] audio_chapters/ đạt {total_mb:.1f} MB (> 400 MB) -> Tự động bỏ qua khỏi GitHub để tránh vượt giới hạn Pages (vẫn chạy cục bộ + Web Speech fallback).", flush=True)
-            if "audio_chapters/" not in required:
-                required.append("audio_chapters/")
+    if total_mb > AUDIO_SIZE_LIMIT_MB:
+        print(
+            f"[INFO] audio_chapters/ đạt {total_mb:.1f} MB (> {AUDIO_SIZE_LIMIT_MB:.0f} MB) -> "
+            "Đồng bộ lên Google Drive & bỏ qua audio_chapters/ khỏi GitHub.",
+            flush=True,
+        )
+        sync_large_audio_to_google_drive()
+        if "audio_chapters/" not in required:
+            required.append("audio_chapters/")
+        try:
+            if str(SCRIPT_DIR) not in sys.path:
+                sys.path.insert(0, str(SCRIPT_DIR))
+            from build_web import build_web
+            build_web()
+        except Exception as exc:
+            print(f"[WARN] Không rebuild lại books_data.js sau khi đồng bộ Drive: {exc}", flush=True)
 
     missing = [entry for entry in required if entry not in existing_lines]
     if missing:
@@ -130,7 +277,6 @@ def assert_no_sensitive_files_staged() -> List[str]:
         fpath = parts[-1].strip()
         staged_files.append(fpath)
 
-        # Cho phép xóa (D) khỏi Git index đối với các tệp vừa được đưa vào .gitignore
         if status_code.startswith("D"):
             continue
 
@@ -287,7 +433,7 @@ def wait_for_pages_live(pages_url: str, timeout_sec: int = 180) -> bool:
 def deploy_to_github(commit_message: Optional[str] = None, wait_live: bool = True) -> Dict[str, str]:
     cfg: Dict[str, Any] = {}
     if CONFIG_PATH.exists():
-        cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+        cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8-sig"))
 
     verify_gitignore_and_nojekyll()
     gh_user = get_github_username()
@@ -295,12 +441,11 @@ def deploy_to_github(commit_message: Optional[str] = None, wait_live: bool = Tru
 
     ensure_git_initialized(gh_user)
 
-    # Git add và kiểm tra an toàn bắt buộc trước khi commit
     run_cmd(["git", "add", "-A"])
     staged = assert_no_sensitive_files_staged()
 
     if staged:
-        msg = commit_message or f"Cập nhật Tủ Sách Tinh Hoa - Phạm Hoàng ({dt.datetime.now().strftime('%Y-%m-%d %H:%M')})"
+        msg = commit_message or f"Cập nhật Tủ Sách Tinh Hoa Vbee ({dt.datetime.now().strftime('%Y-%m-%d %H:%M')})"
         run_cmd(["git", "commit", "-m", msg])
         print(f"[OK] Đã tạo commit UTF-8 ({len(staged)} tệp thay đổi).")
     else:
@@ -329,7 +474,7 @@ def deploy_to_github(commit_message: Optional[str] = None, wait_live: bool = Tru
                     repo_name,
                     "--public",
                     "--description",
-                    "Tủ Sách Tinh Hoa - Phạm Hoàng | Thẻ tri thức 5 phút & Audio tóm tắt sách tiếng Việt",
+                    "Tủ Sách Tinh Hoa - Phạm Hoàng | Sách Nói Vbee & Sách Lật 3D",
                     "--source=.",
                     "--remote=origin",
                     "--push",
