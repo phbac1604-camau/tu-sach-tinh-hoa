@@ -1,16 +1,16 @@
 {
   "state": "running",
-  "current_book_index": 12,
+  "current_book_index": 15,
   "total_books": 241,
-  "current_book_id": "1fL2VlW9TAvz9tQZZWUp8Z8VyqUDYWFaU",
-  "current_book_title": "Bí Mật Tư Duy Triệu Phú",
-  "narrator_name": "Hoài My (Sâu Lắng)",
+  "current_book_id": "1EwKWWsb99K1R396fsEW-aA098mH1MXQ-",
+  "current_book_title": "Đắc Nhân Tâm",
+  "narrator_name": "Hoài My (Truyền Cảm)",
   "current_episode": 11,
   "total_episodes": 11,
   "episode_percent": 100,
-  "episodes_created_this_run": 157,
-  "books_completed_this_run": 11,
-  "total_mp3_ready_episodes": 169,
-  "last_episode_duration": "36:54",
-  "updated_at": "2026-12-10T20:20:14.960621+00:00"
+  "episodes_created_this_run": 214,
+  "books_completed_this_run": 14,
+  "total_mp3_ready_episodes": 226,
+  "last_episode_duration": "20:13",
+  "updated_at": "2026-12-10T21:46:03.702311+00:00"
 }
