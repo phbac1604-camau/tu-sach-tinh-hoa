@@ -1,16 +1,16 @@
 {
   "state": "running",
-  "current_book_index": 9,
+  "current_book_index": 12,
   "total_books": 241,
-  "current_book_id": "1cDJ1CXvaUTzMrEvY4GiRm7kRFdgyAfrC",
-  "current_book_title": "Atomic Habits — Thay Đổi Tí Hon Hiệu Quả Bất Ngờ",
-  "narrator_name": "Nam Minh (Năng Lượng)",
-  "current_episode": 13,
-  "total_episodes": 13,
+  "current_book_id": "1_3b6_KJVp4Xjf4MUK4Rv7RmLudvESJcK",
+  "current_book_title": "Bậc Thầy Giao Dịch — Cứ Thích Là Bán",
+  "narrator_name": "Nam Minh (Cuốn Hút)",
+  "current_episode": 12,
+  "total_episodes": 12,
   "episode_percent": 100,
-  "episodes_created_this_run": 85,
-  "books_completed_this_run": 8,
-  "total_mp3_ready_episodes": 346,
-  "last_episode_duration": "10:36",
-  "updated_at": "2026-12-11T17:34:31.792990+00:00"
+  "episodes_created_this_run": 112,
+  "books_completed_this_run": 11,
+  "total_mp3_ready_episodes": 373,
+  "last_episode_duration": "25:28",
+  "updated_at": "2026-12-11T18:14:52.319301+00:00"
 }
