@@ -1,0 +1,100 @@
+name: Tu Sach Tinh Hoa - Scheduled Book Pipeline
+
+on:
+  schedule:
+    # 04:00 gio Viet Nam (UTC+7)
+    - cron: '0 21 * * *'
+    # 06:00 gio Viet Nam (UTC+7) - Kiem tra & chay lai sach chua hoan thanh
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+    inputs:
+      book_id:
+        description: 'Optional book_id to process specifically'
+        required: false
+        default: ''
+      mode:
+        description: 'Podcast mode (5_min | 15_min | 20_min | 45_min)'
+        required: false
+        default: '20_min'
+      max_books:
+        description: 'Maximum books per run'
+        required: false
+        default: '1'
+
+concurrency:
+  group: tusach-book-pipeline
+  cancel-in-progress: false
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg & Tesseract OCR (vie + eng)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg tesseract-ocr tesseract-ocr-vie tesseract-ocr-eng
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Restore private Google Drive credentials if configured
+        env:
+          GOOGLE_DRIVE_CREDENTIALS_B64: ${{ secrets.GOOGLE_DRIVE_CREDENTIALS_B64 }}
+          GOOGLE_DRIVE_TOKEN_B64: ${{ secrets.GOOGLE_DRIVE_TOKEN_B64 }}
+        run: |
+          if [ -n "$GOOGLE_DRIVE_CREDENTIALS_B64" ]; then
+            echo "$GOOGLE_DRIVE_CREDENTIALS_B64" | base64 -d > credentials.json
+          fi
+          if [ -n "$GOOGLE_DRIVE_TOKEN_B64" ]; then
+            echo "$GOOGLE_DRIVE_TOKEN_B64" | base64 -d > token.json
+          fi
+
+      - name: Execute 14-state Book Pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          TTS_VOICE: ${{ vars.TTS_VOICE || 'vi-VN-HoaiMyNeural' }}
+          TTS_RATE: ${{ vars.TTS_RATE || '-8%' }}
+          TTS_PITCH: ${{ vars.TTS_PITCH || '-3Hz' }}
+          TTS_VOLUME: ${{ vars.TTS_VOLUME || '+0%' }}
+          AUDIO_BITRATE: '128k'
+          AUDIO_SAMPLE_RATE: '24000'
+          PARAGRAPH_PAUSE_MS: '800'
+          CHAPTER_PAUSE_MS: '1500'
+          TARGET_LOUDNESS: '-16'
+          AZURE_SPEECH_ENABLED: ${{ vars.AZURE_SPEECH_ENABLED || 'false' }}
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ vars.AZURE_SPEECH_REGION || 'southeastasia' }}
+          DAILY_COST_LIMIT_USD: ${{ vars.DAILY_COST_LIMIT_USD || '5.0' }}
+          MONTHLY_COST_LIMIT_USD: ${{ vars.MONTHLY_COST_LIMIT_USD || '50.0' }}
+          MAX_BOOKS_PER_RUN: ${{ inputs.max_books || vars.MAX_BOOKS_PER_RUN || '1' }}
+          PYTHONPATH: '.'
+        run: |
+          EXTRA_ARGS=""
+          if [ "${{ github.event.schedule }}" = "0 23 * * *" ]; then
+            EXTRA_ARGS="--retry-incomplete"
+          fi
+          if [ -n "${{ inputs.book_id }}" ]; then
+            EXTRA_ARGS="$EXTRA_ARGS --book-id ${{ inputs.book_id }}"
+          fi
+          python -m backend.app.workers.cli_runner --migrate --mode "${{ inputs.mode || '20_min' }}" $EXTRA_ARGS
+
+      - name: Cleanup sensitive temp credentials
+        if: always()
+        run: rm -f credentials.json token.json
