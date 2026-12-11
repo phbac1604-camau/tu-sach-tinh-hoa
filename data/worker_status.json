@@ -1,16 +1,16 @@
 {
   "state": "running",
-  "current_book_index": 15,
+  "current_book_index": 18,
   "total_books": 241,
-  "current_book_id": "1QsqjlersYCM81gxD5WpQT00dtxoH8IA4",
-  "current_book_title": "Bắt Trẻ Đồng Xanh",
+  "current_book_id": "1fUI387ks0FxrdyG14nSWiTFoRpoQOgr9",
+  "current_book_title": "Bí Mật Của Nước",
   "narrator_name": "Hoài My (Trầm Ấm)",
-  "current_episode": 12,
-  "total_episodes": 12,
+  "current_episode": 5,
+  "total_episodes": 5,
   "episode_percent": 100,
-  "episodes_created_this_run": 149,
-  "books_completed_this_run": 14,
-  "total_mp3_ready_episodes": 410,
-  "last_episode_duration": "41:04",
-  "updated_at": "2026-12-11T19:13:47.420586+00:00"
+  "episodes_created_this_run": 166,
+  "books_completed_this_run": 17,
+  "total_mp3_ready_episodes": 427,
+  "last_episode_duration": "37:53",
+  "updated_at": "2026-12-11T19:39:14.125840+00:00"
 }
