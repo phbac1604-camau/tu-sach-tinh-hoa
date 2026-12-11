@@ -1,16 +1,16 @@
 {
   "state": "running",
-  "current_book_index": 18,
+  "current_book_index": 21,
   "total_books": 241,
-  "current_book_id": "1fUI387ks0FxrdyG14nSWiTFoRpoQOgr9",
-  "current_book_title": "Bí Mật Của Nước",
-  "narrator_name": "Hoài My (Trầm Ấm)",
+  "current_book_id": "16EUA2nfqXZOtXSozTgvMyTs_j7BW7yGl",
+  "current_book_title": "Bàn Về Binh Pháp Tôn Tử",
+  "narrator_name": "Nam Minh (Đĩnh Đạc)",
   "current_episode": 5,
   "total_episodes": 5,
   "episode_percent": 100,
-  "episodes_created_this_run": 166,
-  "books_completed_this_run": 17,
-  "total_mp3_ready_episodes": 427,
-  "last_episode_duration": "37:53",
-  "updated_at": "2026-12-11T19:39:14.125840+00:00"
+  "episodes_created_this_run": 179,
+  "books_completed_this_run": 20,
+  "total_mp3_ready_episodes": 440,
+  "last_episode_duration": "22:37",
+  "updated_at": "2026-12-11T19:57:55.423780+00:00"
 }
