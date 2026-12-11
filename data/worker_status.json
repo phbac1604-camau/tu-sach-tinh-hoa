@@ -1,16 +1,16 @@
 {
   "state": "running",
-  "current_book_index": 21,
+  "current_book_index": 24,
   "total_books": 241,
-  "current_book_id": "16EUA2nfqXZOtXSozTgvMyTs_j7BW7yGl",
-  "current_book_title": "Bàn Về Binh Pháp Tôn Tử",
-  "narrator_name": "Nam Minh (Đĩnh Đạc)",
-  "current_episode": 5,
-  "total_episodes": 5,
+  "current_book_id": "192QHrrfL3hxcXIPUcSX88JXzTuaTlBUr",
+  "current_book_title": "Bạn Có Thể Đàm Phán Bất Cứ Điều Gì",
+  "narrator_name": "Hoài My (Truyền Cảm)",
+  "current_episode": 13,
+  "total_episodes": 13,
   "episode_percent": 100,
-  "episodes_created_this_run": 179,
-  "books_completed_this_run": 20,
-  "total_mp3_ready_episodes": 440,
-  "last_episode_duration": "22:37",
-  "updated_at": "2026-12-11T19:57:55.423780+00:00"
+  "episodes_created_this_run": 207,
+  "books_completed_this_run": 23,
+  "total_mp3_ready_episodes": 468,
+  "last_episode_duration": "36:04",
+  "updated_at": "2026-12-11T20:44:13.314409+00:00"
 }
