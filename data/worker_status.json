@@ -1,16 +1,16 @@
 {
   "state": "running",
-  "current_book_index": 24,
+  "current_book_index": 27,
   "total_books": 241,
-  "current_book_id": "192QHrrfL3hxcXIPUcSX88JXzTuaTlBUr",
-  "current_book_title": "Bạn Có Thể Đàm Phán Bất Cứ Điều Gì",
-  "narrator_name": "Hoài My (Truyền Cảm)",
-  "current_episode": 13,
-  "total_episodes": 13,
+  "current_book_id": "1urGgnU-l0fq9uF835DpGfZAWcs_XElYA",
+  "current_book_title": "Chicken Soup For The Soul – Tập 2",
+  "narrator_name": "Hoài My (Trầm Ấm)",
+  "current_episode": 3,
+  "total_episodes": 3,
   "episode_percent": 100,
-  "episodes_created_this_run": 207,
-  "books_completed_this_run": 23,
-  "total_mp3_ready_episodes": 468,
-  "last_episode_duration": "36:04",
-  "updated_at": "2026-12-11T20:44:13.314409+00:00"
+  "episodes_created_this_run": 227,
+  "books_completed_this_run": 26,
+  "total_mp3_ready_episodes": 488,
+  "last_episode_duration": "42:08",
+  "updated_at": "2026-12-11T21:17:43.950848+00:00"
 }
