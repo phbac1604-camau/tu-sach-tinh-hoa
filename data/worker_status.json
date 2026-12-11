@@ -1,16 +1,16 @@
 {
   "state": "running",
-  "current_book_index": 6,
+  "current_book_index": 9,
   "total_books": 241,
-  "current_book_id": "1Do5VB-2H-9pvQ_XlTrZ4F-Uy-xIWheSG",
-  "current_book_title": "Am Mây Ngủ",
-  "narrator_name": "Hoài My (Trầm Ấm)",
-  "current_episode": 8,
-  "total_episodes": 8,
+  "current_book_id": "1cDJ1CXvaUTzMrEvY4GiRm7kRFdgyAfrC",
+  "current_book_title": "Atomic Habits — Thay Đổi Tí Hon Hiệu Quả Bất Ngờ",
+  "narrator_name": "Nam Minh (Năng Lượng)",
+  "current_episode": 13,
+  "total_episodes": 13,
   "episode_percent": 100,
-  "episodes_created_this_run": 57,
-  "books_completed_this_run": 5,
-  "total_mp3_ready_episodes": 318,
-  "last_episode_duration": "22:47",
-  "updated_at": "2026-12-11T16:47:44.365254+00:00"
+  "episodes_created_this_run": 85,
+  "books_completed_this_run": 8,
+  "total_mp3_ready_episodes": 346,
+  "last_episode_duration": "10:36",
+  "updated_at": "2026-12-11T17:34:31.792990+00:00"
 }
