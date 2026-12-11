@@ -1,16 +1,16 @@
 {
   "state": "running",
-  "current_book_index": 12,
+  "current_book_index": 15,
   "total_books": 241,
-  "current_book_id": "1_3b6_KJVp4Xjf4MUK4Rv7RmLudvESJcK",
-  "current_book_title": "Bậc Thầy Giao Dịch — Cứ Thích Là Bán",
-  "narrator_name": "Nam Minh (Cuốn Hút)",
+  "current_book_id": "1QsqjlersYCM81gxD5WpQT00dtxoH8IA4",
+  "current_book_title": "Bắt Trẻ Đồng Xanh",
+  "narrator_name": "Hoài My (Trầm Ấm)",
   "current_episode": 12,
   "total_episodes": 12,
   "episode_percent": 100,
-  "episodes_created_this_run": 112,
-  "books_completed_this_run": 11,
-  "total_mp3_ready_episodes": 373,
-  "last_episode_duration": "25:28",
-  "updated_at": "2026-12-11T18:14:52.319301+00:00"
+  "episodes_created_this_run": 149,
+  "books_completed_this_run": 14,
+  "total_mp3_ready_episodes": 410,
+  "last_episode_duration": "41:04",
+  "updated_at": "2026-12-11T19:13:47.420586+00:00"
 }
