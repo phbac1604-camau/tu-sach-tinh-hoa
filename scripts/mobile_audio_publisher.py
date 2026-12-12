@@ -105,7 +105,7 @@ def normalize_single_mp3(mp3_path: Path, *, force_reencode: bool = False) -> str
                 "-ar",
                 "44100",
                 "-b:a",
-                "64k",
+                "128k",
                 "-ac",
                 "1",
                 "-write_xing",
@@ -114,7 +114,7 @@ def normalize_single_mp3(mp3_path: Path, *, force_reencode: bool = False) -> str
                 "3",
                 str(tmp_out),
             ]
-            mode = "reencoded_64k_44k_xing_id3v23"
+            mode = "reencoded_128k_44k_xing_id3v23"
         else:
             # Codec 44100Hz mono 64k + Xing đã đạt chuẩn: remux nhanh ID3v2.3 không làm giảm chất lượng
             cmd = [
@@ -146,7 +146,7 @@ def normalize_single_mp3(mp3_path: Path, *, force_reencode: bool = False) -> str
 
 def normalize_all_mp3s(*, force_reencode: bool = False, workers: int = 4) -> Dict[str, int]:
     mp3s = sorted(p for p in AUDIO_CHAPTERS_DIR.rglob("*.mp3") if p.is_file() and not p.name.startswith("._"))
-    stats = {"total": len(mp3s), "already_compliant": 0, "remuxed_id3v23_xing": 0, "reencoded_64k_44k_xing_id3v23": 0}
+    stats = {"total": len(mp3s), "already_compliant": 0, "remuxed_id3v23_xing": 0, "reencoded_128k_44k_xing_id3v23": 0}
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
         futs = {ex.submit(normalize_single_mp3, p, force_reencode=force_reencode): p for p in mp3s}
         for fut in concurrent.futures.as_completed(futs):
@@ -198,11 +198,32 @@ def _ensure_release_and_fetch_assets(repo: str, token: str) -> Tuple[str, Dict[s
         if not batch:
             break
         for a in batch:
-            assets[a["name"]] = {"id": a["id"], "url": a["url"], "size": int(a["size"])}
+            assets[a["name"]] = {"id": a["id"], "url": a["url"], "size": int(a["size"]), "state": a.get("state", "uploaded")}
         if len(batch) < 100:
             break
         page += 1
-    return upload_base, assets
+    return upload_base, assets, f"https://api.github.com/repos/{repo}/releases/{rel_id}/assets"
+
+
+def _delete_broken_asset_by_name(assets_api_url: str, asset_name: str, expected_size: int, headers: Dict[str, str]) -> bool:
+    """Tìm asset trùng tên trên Release: trả True nếu đã hoàn hảo, False sau khi xóa bản lỗi/cũ."""
+    page = 1
+    while True:
+        ar = requests.get(assets_api_url, params={"per_page": 100, "page": page}, headers=headers, timeout=20)
+        if ar.status_code != 200:
+            return False
+        batch = ar.json()
+        if not batch:
+            return False
+        for a in batch:
+            if a.get("name") == asset_name:
+                if a.get("state") == "uploaded" and int(a.get("size", 0)) == expected_size:
+                    return True
+                requests.delete(a["url"], headers=headers, timeout=20)
+                return False
+        if len(batch) < 100:
+            return False
+        page += 1
 
 
 def _upload_asset_with_retry(
@@ -211,9 +232,10 @@ def _upload_asset_with_retry(
     upload_base: str,
     existing: Optional[Dict[str, Any]],
     token: str,
+    assets_api_url: str = "",
 ) -> str:
     expected_size = mp3_path.stat().st_size
-    if existing and existing.get("size") == expected_size:
+    if existing and existing.get("state", "uploaded") == "uploaded" and existing.get("size") == expected_size:
         return "skipped"
 
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
@@ -221,24 +243,36 @@ def _upload_asset_with_retry(
         requests.delete(existing["url"], headers=headers, timeout=20)
 
     last_err = ""
-    raw_bytes = mp3_path.read_bytes()
-    for attempt in range(1, 4):
+    for attempt in range(1, 6):
         try:
-            up = requests.post(
-                upload_base,
-                params={"name": asset_name},
-                headers={**headers, "Content-Type": "audio/mpeg"},
-                data=raw_bytes,
-                timeout=180,
-            )
+            with open(mp3_path, "rb") as fh:
+                up = requests.post(
+                    upload_base,
+                    params={"name": asset_name},
+                    headers={
+                        **headers,
+                        "Content-Type": "audio/mpeg",
+                        "Content-Length": str(expected_size),
+                    },
+                    data=fh,
+                    timeout=360,
+                )
             if up.status_code in (200, 201):
-                return "uploaded"
-            if up.status_code == 422 and "already_exists" in up.text:
-                return "skipped"
-            last_err = f"HTTP {up.status_code}: {up.text[:200]}"
+                up_data = up.json()
+                if up_data.get("state") == "uploaded" and int(up_data.get("size", 0)) == expected_size:
+                    return "uploaded"
+                last_err = f"Asset state/size mismatch: {up_data.get('state')} {up_data.get('size')}"
+            elif up.status_code == 422 and "already_exists" in up.text:
+                if assets_api_url and _delete_broken_asset_by_name(assets_api_url, asset_name, expected_size, headers):
+                    return "skipped"
+                last_err = f"HTTP 422 already_exists (cleaned up for retry)"
+            else:
+                last_err = f"HTTP {up.status_code}: {up.text[:200]}"
         except Exception as exc:
             last_err = str(exc)
-    raise RuntimeError(f"Upload thất bại {asset_name} sau 3 lần thử: {last_err}")
+        import time as _t
+        _t.sleep(min(15, 2 * attempt))
+    raise RuntimeError(f"Upload thất bại {asset_name} sau 5 lần thử: {last_err}")
 
 
 def sync_audio_cdn_and_gitignore(upload_workers: int = 4) -> Dict[str, Any]:
@@ -265,7 +299,7 @@ def sync_audio_cdn_and_gitignore(upload_workers: int = 4) -> Dict[str, Any]:
 
     repo = _get_repo_slug()
     token = subprocess.check_output(["gh", "auth", "token"], text=True).strip()
-    upload_base, existing_assets = _ensure_release_and_fetch_assets(repo, token)
+    upload_base, existing_assets, assets_api_url = _ensure_release_and_fetch_assets(repo, token)
 
     cloud_map: Dict[str, str] = {}
     if AUDIO_CLOUD_MAP_PATH.exists():
@@ -291,7 +325,7 @@ def sync_audio_cdn_and_gitignore(upload_workers: int = 4) -> Dict[str, Any]:
     done = 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=upload_workers) as ex:
         fut_map = {
-            ex.submit(_upload_asset_with_retry, mp3, asset_name, upload_base, ex_info, token): asset_name
+            ex.submit(_upload_asset_with_retry, mp3, asset_name, upload_base, ex_info, token, assets_api_url): asset_name
             for mp3, asset_name, _, ex_info in tasks
         }
         for fut in concurrent.futures.as_completed(fut_map):
@@ -301,7 +335,7 @@ def sync_audio_cdn_and_gitignore(upload_workers: int = 4) -> Dict[str, Any]:
                 uploaded += 1
             else:
                 skipped += 1
-            if done % 25 == 0 or done == len(tasks):
+            if done % 15 == 0 or done == len(tasks):
                 print(f"[CDN UPLOAD] {done}/{len(tasks)} | mới upload: {uploaded} | giữ nguyên: {skipped}", flush=True)
 
     AUDIO_CLOUD_MAP_PATH.parent.mkdir(parents=True, exist_ok=True)

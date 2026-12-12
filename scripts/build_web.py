@@ -2307,6 +2307,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             this.unlockAllAudioChannels(false);
           };
           window.addEventListener("pointerdown", onFirstGesture, { capture: true, once: true, passive: true });
+          window.addEventListener("click", onFirstGesture, { capture: true, once: true, passive: true });
           window.addEventListener("keydown", onFirstGesture, { capture: true, once: true, passive: true });
         }
 
@@ -2418,7 +2419,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           const rawBgm = this.getActiveBgmRawUrl();
           const cached = this.registry.get("bgm:" + rawBgm);
           const chosen = cached || rawBgm;
-          if (!this.bgmEl.getAttribute("src") || this.bgmEl.getAttribute("src") === this.SILENT_WAV_URI) {
+          const curAttr = this.bgmEl.getAttribute("src") || "";
+          if (!curAttr || curAttr === this.SILENT_WAV_URI || (cached && curAttr !== cached && this.bgmEl.paused)) {
             this.bgmEl.src = chosen;
             this.bgmEl.load();
           }
@@ -2584,7 +2586,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
       const blobRegistry = new BlobAudioRegistry();
       const dualMixer = new DualChannelAudioMixer(chVoiceEl, chBgmEl, blobRegistry, META.bgm_tracks);
-      window.TuSachAudio = { blobRegistry, dualMixer };
+      window.BlobAudioRegistry = BlobAudioRegistry;
+      window.DualChannelAudioMixer = DualChannelAudioMixer;
+      window.unlockAllAudioChannels = function () { return dualMixer.unlockAllAudioChannels(false); };
+      window.TuSachAudio = { blobRegistry, dualMixer, unlockAllAudioChannels: window.unlockAllAudioChannels };
 
       const abModalEl = document.getElementById("audiobookModal");
       const abNavCategoryEl = document.getElementById("abNavCategory");

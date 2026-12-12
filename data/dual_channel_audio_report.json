@@ -2,7 +2,7 @@
   "bgm_tracks": [
     {
       "file": "bgm_thien_528hz.mp3",
-      "action": "normalized_128k_lufs16",
+      "action": "already_compliant",
       "valid": true,
       "compliant": true,
       "codec": "mp3",
@@ -16,7 +16,7 @@
     },
     {
       "file": "bgm_thien_432hz.mp3",
-      "action": "normalized_128k_lufs16",
+      "action": "already_compliant",
       "valid": true,
       "compliant": true,
       "codec": "mp3",
@@ -32,22 +32,22 @@
   "audio_summary": {
     "label": "AUDIO_SUMMARY",
     "total": 241,
-    "already_compliant": 0,
-    "normalized": 241,
+    "already_compliant": 241,
+    "normalized": 0,
     "errors": []
   },
   "audio_preview": {
     "label": "AUDIO_PREVIEW",
     "total": 1,
-    "already_compliant": 0,
-    "normalized": 1,
+    "already_compliant": 1,
+    "normalized": 0,
     "errors": []
   },
   "audio_chapters": {
     "label": "AUDIO_CHAPTERS",
     "total": 261,
-    "already_compliant": 261,
-    "normalized": 0,
+    "already_compliant": 0,
+    "normalized": 261,
     "errors": []
   },
   "links_sync": {

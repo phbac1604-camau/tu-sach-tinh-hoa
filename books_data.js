@@ -86,9 +86,9 @@ window.TUSACH_META = {
       "pitch": "-2Hz"
     }
   },
-  "audio_chapters_mb": 3331.76,
+  "audio_chapters_mb": 6663.05,
   "audio_over_limit": true,
-  "built_at": "2026-12-12T13:44:20.287844+00:00",
+  "built_at": "2026-12-12T15:38:33.602548+00:00",
   "total_books": 241
 };
 

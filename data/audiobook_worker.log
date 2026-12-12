@@ -324,3 +324,12 @@
 [2026-12-11 05:31:57] [Cuốn 17/241] 7 Thói Quen Để Thành Đạt | Tập 11/22 (50%) | Giọng: Nam Minh (Năng Lượng) | Thời lượng: 22:47 | Hoàn tất!
 [2026-12-11 05:33:47] [Cuốn 17/241] 7 Thói Quen Để Thành Đạt | Tập 12/22 (55%) | Giọng: Nam Minh (Năng Lượng) | Thời lượng: 33:25 | Hoàn tất!
 [2026-12-11 05:35:08] [Cuốn 17/241] 7 Thói Quen Để Thành Đạt | Tập 13/22 (59%) | Giọng: Nam Minh (Năng Lượng) | Thời lượng: 23:49 | Hoàn tất!
+[2026-12-12 21:03:30] ====================================================================
+[2026-12-12 21:03:30] KHỞI ĐỘNG WORKER SẢN XUẤT SÁCH NÓI TUẦN TỰ (EDGE NEURAL + BGM 12%)
+[2026-12-12 21:03:30] ====================================================================
+[2026-12-12 21:04:01]   [RETRY 1/3] Kế hoạch Bí ngô | Tập 01/12: NameError: name 'book_id' is not defined
+[2026-12-12 21:04:04]   [RETRY 2/3] Kế hoạch Bí ngô | Tập 01/12: NameError: name 'book_id' is not defined
+[2026-12-12 21:04:09]   [RETRY 3/3] Kế hoạch Bí ngô | Tập 01/12: NameError: name 'book_id' is not defined
+[2026-12-12 21:04:16]   [LỖI TẬP] Kế hoạch Bí ngô | Tập 01/12: Bỏ qua tạm thời để tiếp tục lô (NameError: name 'book_id' is not defined)
+[2026-12-12 21:04:17]   [RETRY 1/3] Kế hoạch Bí ngô | Tập 02/12: NameError: name 'book_id' is not defined
+[2026-12-12 21:04:19]   [RETRY 2/3] Kế hoạch Bí ngô | Tập 02/12: NameError: name 'book_id' is not defined

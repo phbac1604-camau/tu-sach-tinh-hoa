@@ -17,6 +17,7 @@ import argparse
 import concurrent.futures
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -127,11 +128,40 @@ def inspect_mp3_file(mp3_path: Path, *, min_bitrate_bps: int = 112000) -> Dict[s
     }
 
 
+def _measure_ebur128_lufs(src_path: Path) -> Optional[float]:
+    res = subprocess.run(
+        [FFMPEG_BIN, "-hide_banner", "-i", str(src_path), "-af", "ebur128=framelog=quiet", "-f", "null", "NUL" if os.name == "nt" else "/dev/null"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=180,
+    )
+    matches = re.findall(r"I:\s*(-?\d+(?:\.\d+)?)\s*LUFS", res.stderr or "")
+    if not matches:
+        return None
+    try:
+        return float(matches[-1])
+    except ValueError:
+        return None
+
+
 def transcode_to_dual_channel_mp3(src_path: Path, dst_path: Path, *, loudness_target: float = -16.0) -> Dict[str, Any]:
     """Chuyển đổi an toàn qua file tạm sang 44100Hz / 128kbps / mono / Xing / ID3v2.3 / -16 LUFS."""
     dst_path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = dst_path.with_name(f"._dc_norm_{dst_path.stem}.mp3")
     try:
+        src_size = src_path.stat().st_size if src_path.exists() else 0
+        if src_size > 5 * 1024 * 1024:
+            cur_lufs = _measure_ebur128_lufs(src_path)
+            if cur_lufs is not None:
+                gain_db = max(-12.0, min(12.0, round(loudness_target - cur_lufs, 2)))
+                af_filter = f"volume={gain_db:+.2f}dB,alimiter=limit=0.841:level=false:attack=5:release=50"
+            else:
+                af_filter = f"loudnorm=I={loudness_target}:TP=-1.5:LRA=11"
+        else:
+            af_filter = f"loudnorm=I={loudness_target}:TP=-1.5:LRA=11"
+
         cmd = [
             FFMPEG_BIN,
             "-y",
@@ -142,7 +172,7 @@ def transcode_to_dual_channel_mp3(src_path: Path, dst_path: Path, *, loudness_ta
             str(src_path),
             "-vn",
             "-af",
-            f"loudnorm=I={loudness_target}:TP=-1.5:LRA=11",
+            af_filter,
             "-c:a",
             "libmp3lame",
             "-ar",
@@ -157,7 +187,7 @@ def transcode_to_dual_channel_mp3(src_path: Path, dst_path: Path, *, loudness_ta
             "3",
             str(tmp_path),
         ]
-        res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+        res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=480)
         if res.returncode != 0 or not tmp_path.exists():
             raise RuntimeError(f"FFmpeg chuyển đổi thất bại ({src_path.name}): {res.stderr.strip()}")
 
@@ -240,7 +270,7 @@ def _process_mp3_group(
                 stats[res] = stats.get(res, 0) + 1
             except Exception as exc:
                 stats["errors"].append({"file": str(src), "error": str(exc)})
-            if done % 50 == 0 or done == len(files):
+            if done % 15 == 0 or done == len(files):
                 print(
                     f"[{label}] {done}/{len(files)} | đạt chuẩn sẵn: {stats['already_compliant']} | mới chuẩn hóa: {stats['normalized']} | lỗi: {len(stats['errors'])}",
                     flush=True,
@@ -282,7 +312,7 @@ def _sync_summary_audio_metadata() -> int:
 
 def run_sync_dual_channel_audio(
     *,
-    strict_128k_chapters: bool = False,
+    strict_128k_chapters: bool = True,
     force: bool = False,
     workers: int = 6,
 ) -> Dict[str, Any]:
@@ -314,13 +344,12 @@ def run_sync_dual_channel_audio(
         workers=1,
         label="AUDIO_PREVIEW",
     )
-    # Các file chương hiện đã có sẵn 44100Hz + Xing + ID3v2.3 ở 64k (3.3 GB trên CDN); chỉ re-encode 128k nếu thiếu chuẩn tương thích hoặc bật --strict-128k-chapters
     chapter_min_br = 112000 if strict_128k_chapters else 60000
     chapter_stats = _process_mp3_group(
         chapter_files,
         min_bitrate_bps=chapter_min_br,
         force_reencode=force,
-        workers=max(2, min(workers, 4)),
+        workers=workers,
         label="AUDIO_CHAPTERS",
     )
 
@@ -343,13 +372,13 @@ def run_sync_dual_channel_audio(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Chuẩn hóa & đồng bộ âm thanh Dual-Channel cho Tủ Sách Tinh Hoa")
-    parser.add_argument("--strict-128k-chapters", action="store_true", help="Ép nâng cấp toàn bộ audio_chapters lên 128kbps -16 LUFS")
+    parser.add_argument("--skip-128k-chapters", action="store_true", help="Bỏ qua nâng cấp 64k->128k nếu file chương đã đạt 44100Hz + Xing + ID3v2.3")
     parser.add_argument("--force", action="store_true", help="Ép mã hóa lại toàn bộ kể cả file đã đạt chuẩn")
     parser.add_argument("--workers", type=int, default=6, help="Số luồng FFmpeg song song (mặc định: 6)")
     args = parser.parse_args()
 
     report = run_sync_dual_channel_audio(
-        strict_128k_chapters=args.strict_128k_chapters,
+        strict_128k_chapters=not args.skip_128k_chapters,
         force=args.force,
         workers=args.workers,
     )

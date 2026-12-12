@@ -279,14 +279,14 @@ def run_sequential_worker(
                     else:
                         full_text = raw_narration or ep_title
 
-                    tts_cfg = TTSConfig.from_env()
+                    tts_cfg = TTSConfig.from_env(sample_rate=44100)
                     res = synthesize_episode_neural(
                         text=full_text,
                         output_mp3_path=out_mp3,
-                        book_id=book_id,
+                        book_id=bid,
                         episode_id=f"tap_{ep['episode_index']:02d}",
                         title_meta=ep_title,
-                        config_overrides=None,
+                        config_overrides={"sample_rate": 44100},
                         concurrency=concurrency,
                         allow_reuse=True,
                     )
@@ -298,7 +298,7 @@ def run_sequential_worker(
                         ep["size_kb"] = round(out_mp3.stat().st_size / 1024, 1)
                         ep["has_audio"] = True
                         ep["has_mp3"] = True
-                        ep["audio_url"] = f"./audio_chapters/{book_id}/{out_mp3.name}"
+                        ep["audio_url"] = f"./audio_chapters/{bid}/{out_mp3.name}"
                         ep["audio_file"] = ep["audio_url"]
                         ep["mp3_path"] = ep["audio_url"]
                         ep["status"] = "mp3_ready"

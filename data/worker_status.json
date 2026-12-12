@@ -1,16 +1,16 @@
 {
   "state": "running",
-  "current_book_index": 17,
+  "current_book_index": 1,
   "total_books": 241,
-  "current_book_id": "1KgpG3eDjCbg-cDx-FKZIq9OLK3V9_u5L",
-  "current_book_title": "7 Thói Quen Để Thành Đạt",
-  "narrator_name": "Nam Minh (Năng Lượng)",
-  "current_episode": 13,
-  "total_episodes": 22,
-  "episode_percent": 59,
-  "episodes_created_this_run": 249,
-  "books_completed_this_run": 16,
-  "total_mp3_ready_episodes": 261,
-  "last_episode_duration": "23:49",
-  "updated_at": "2026-12-10T22:35:08.515472+00:00"
+  "current_book_id": "1eP1nc8XuCVjE_FFN9aYzmUR-ntbakWGS",
+  "current_book_title": "Kế hoạch Bí ngô",
+  "narrator_name": "Hoài My (vi-VN-HoaiMyNeural, -8%, -3Hz)",
+  "current_episode": 1,
+  "total_episodes": 12,
+  "episode_percent": 8,
+  "episodes_created_this_run": 0,
+  "books_completed_this_run": 0,
+  "total_mp3_ready_episodes": 0,
+  "last_episode_duration": "46:22",
+  "updated_at": "2026-12-12T14:04:17.109867+00:00"
 }
