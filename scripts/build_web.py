@@ -31,6 +31,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from expressive_tts_processor import get_locked_expressive_profile, load_expressive_profiles  # noqa: E402
+from neural_tts_engine import TTSConfig, probe_mp3 as neural_probe_mp3  # noqa: E402
 
 BASE_DIR = SCRIPT_DIR.parent
 CONFIG_PATH = BASE_DIR / "config.json"
@@ -257,6 +258,46 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
 
     .stat-pill strong { color: #ffd596; font-weight: 700; }
+
+    .hero-preview-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .hero-preview-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 213, 150, 0.55);
+      background: linear-gradient(135deg, rgba(217, 155, 78, 0.28), rgba(156, 102, 40, 0.42));
+      color: #fff8ee;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .hero-preview-btn:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, rgba(217, 155, 78, 0.45), rgba(156, 102, 40, 0.6));
+      border-color: #ffd596;
+    }
+
+    .hero-preview-btn.is-playing {
+      background: linear-gradient(135deg, #d99b4e, #9c6628);
+      border-color: #fde68a;
+      color: #1f1a15;
+    }
+
+    .hero-preview-meta {
+      font-size: 0.82rem;
+      color: rgba(255, 240, 214, 0.85);
+    }
 
     /* Main Container & Filters */
     .container { max-width: 1280px; margin: 0 auto; padding: 22px 20px; }
@@ -1590,6 +1631,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         Kho tri thức tinh tuyển với trình đọc sách lật toàn văn tích hợp ngay trong trang, Thẻ tri thức 5 phút và hệ thống Audio tóm tắt tiếng Việt đồng bộ duy nhất một giọng đọc.
       </p>
       <div class="stats-row" id="heroStats"></div>
+      <div class="hero-preview-row" id="heroPreviewRow" style="display:none;">
+        <button type="button" class="hero-preview-btn" id="heroPreviewBtn">🎙️ Nghe thử giọng Hoài My (-8%, -3Hz, -16 LUFS)</button>
+        <span class="hero-preview-meta" id="heroPreviewMeta"></span>
+      </div>
     </div>
   </section>
 
@@ -1816,7 +1861,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
       <section class="ab-player-card" aria-label="Trình phát sách nói và danh sách tập">
         <div class="ab-top-seek-track">
-          <input type="range" id="abSeekSlider" class="ab-seek-slider" min="0" max="100" value="0" step="0.1" aria-label="Thanh tua tiến độ tập sách nói" />
+          <input type="range" id="abSeekSlider" class="ab-seek-slider" min="0" max="100" value="0" step="0.01" aria-label="Thanh tua tiến độ tập sách nói" />
         </div>
         <div class="ab-player-controls-box">
           <div class="ab-time-row">
@@ -1884,7 +1929,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         </div>
         <div class="timeline-row">
           <span id="currentTimeLabel">00:00</span>
-          <input type="range" id="seekSlider" min="0" max="100" value="0" step="0.1" aria-label="Thanh tua thời gian" />
+          <input type="range" id="seekSlider" min="0" max="100" value="0" step="0.01" aria-label="Thanh tua thời gian" />
           <span id="durationLabel">00:00</span>
         </div>
       </div>
@@ -2102,6 +2147,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const abAutoReadStatusLabelEl = document.getElementById("abAutoReadStatusLabel");
       const abChaptersCountBadgeEl = document.getElementById("abChaptersCountBadge");
       const abChaptersListEl = document.getElementById("abChaptersList");
+      const heroPreviewRowEl = document.getElementById("heroPreviewRow");
+      const heroPreviewBtnEl = document.getElementById("heroPreviewBtn");
+      const heroPreviewMetaEl = document.getElementById("heroPreviewMeta");
 
       const modalEl = document.getElementById("knowledgeModal");
       const modalCatBadgeEl = document.getElementById("modalCatBadge");
@@ -3760,10 +3808,122 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         syncBodyScrollLock();
       }
 
+      function resolvePreviewSources() {
+        const localUrl = toWebAudioUrl(META.preview_audio_url || "");
+        const cloudUrl = String(META.preview_cloud_url || "").trim();
+        const isLocalProto = window.location.protocol === "file:" || /^(localhost|127\\.0\\.0\\.1)$/i.test(window.location.hostname || "");
+        let primarySrc = "";
+        let alternateSrc = "";
+        if (isLocalProto) {
+          primarySrc = localUrl || cloudUrl;
+          alternateSrc = (cloudUrl && localUrl && cloudUrl !== localUrl) ? cloudUrl : "";
+        } else if (META.audio_over_limit && cloudUrl) {
+          primarySrc = cloudUrl;
+          alternateSrc = (localUrl && localUrl !== cloudUrl) ? localUrl : "";
+        } else {
+          primarySrc = localUrl || cloudUrl;
+          alternateSrc = (cloudUrl && cloudUrl !== primarySrc) ? cloudUrl : "";
+        }
+        return { hasPreview: Boolean(primarySrc), primarySrc, alternateSrc };
+      }
+
+      function updatePreviewButtonUI() {
+        if (!heroPreviewRowEl || !heroPreviewBtnEl) return;
+        const srcInfo = resolvePreviewSources();
+        if (!srcInfo.hasPreview) {
+          heroPreviewRowEl.style.display = "none";
+          return;
+        }
+        heroPreviewRowEl.style.display = "flex";
+        const durTxt = META.preview_duration || "00:30";
+        const isPreviewPlaying = state.currentSlug === "__preview__" && state.isPlaying;
+        heroPreviewBtnEl.classList.toggle("is-playing", isPreviewPlaying);
+        heroPreviewBtnEl.textContent = isPreviewPlaying
+          ? ("⏸ Tạm dừng nghe thử Hoài My (" + durTxt + ")")
+          : ("🎙️ Nghe thử giọng Hoài My (-8%, -3Hz, -16 LUFS • " + durTxt + ")");
+        if (heroPreviewMetaEl) {
+          heroPreviewMetaEl.textContent = "Mẫu chuẩn 24kHz • 128kbps MP3 • Chuyên sâu tiếng Việt";
+        }
+      }
+
+      function playPreviewSample() {
+        const srcInfo = resolvePreviewSources();
+        if (!srcInfo.hasPreview) return;
+        if (state.currentSlug === "__preview__") {
+          togglePlayPause();
+          return;
+        }
+        stopWebSpeech();
+        audioEl.pause();
+        const artist = "Hoài My (Neural TTS)";
+        const durTxt = META.preview_duration || "00:30";
+        state.currentSlug = "__preview__";
+        state.currentChapterIndex = -1;
+        state.currentChapterHasMp3 = true;
+        state.currentBookHasMp3 = true;
+        state.currentChapterArtist = artist;
+        state.currentChapterBgm = false;
+        state.currentChapterDurLabel = durTxt;
+        state.pendingResumeSec = 0;
+        state.currentChapterCloudUrl = srcInfo.alternateSrc;
+        state.currentChapterTextFallback = "";
+
+        audioEl.setAttribute("playsinline", "");
+        audioEl.setAttribute("webkit-playsinline", "true");
+        audioEl.src = srcInfo.primarySrc;
+        audioEl.playbackRate = state.playbackRate;
+        audioEl.load();
+        const playPromise = audioEl.play();
+        state.isPlaying = true;
+        playerTitleEl.textContent = "Mẫu nghe thử: Giọng đọc Hoài My (-16 LUFS)";
+        playerSubEl.textContent = "🎙️ MP3 • " + (META.preview_voice || "vi-VN-HoaiMyNeural") + " • " + durTxt;
+        currentTimeLabelEl.textContent = "00:00";
+        durationLabelEl.textContent = durTxt;
+        seekSliderEl.value = 0;
+        updatePlayerUI();
+
+        if (playPromise !== undefined) {
+          playPromise.catch(function (err) {
+            if (state.currentChapterCloudUrl) {
+              const retryUrl = state.currentChapterCloudUrl;
+              state.currentChapterCloudUrl = "";
+              audioEl.pause();
+              audioEl.src = retryUrl;
+              audioEl.load();
+              audioEl.play().catch(function () {
+                state.isPlaying = false;
+                playerSubEl.textContent = "⚠️ Chạm ▶ để nghe mẫu Hoài My • " + durTxt;
+                updatePlayerUI();
+              });
+            } else {
+              state.isPlaying = false;
+              playerSubEl.textContent = (err && err.name === "NotAllowedError")
+                ? ("▶ Chạm ▶ để nghe mẫu Hoài My • " + durTxt)
+                : ("⚠️ Không tải được mẫu preview_hoaimy.mp3");
+              updatePlayerUI();
+            }
+          });
+        }
+      }
+
       function togglePlayPause() {
         if (!state.currentSlug) {
           const first = state.filteredBooks[0] || BOOKS[0];
           if (first) playBookBySlug(first.slug);
+          return;
+        }
+        if (state.currentSlug === "__preview__") {
+          if (audioEl.paused) {
+            audioEl.playbackRate = state.playbackRate;
+            audioEl.play().then(function () { state.isPlaying = true; updatePlayerUI(); }).catch(function () {
+              state.isPlaying = false;
+              updatePlayerUI();
+            });
+          } else {
+            audioEl.pause();
+            state.isPlaying = false;
+            updatePlayerUI();
+          }
           return;
         }
         if (state.usingWebSpeech && "speechSynthesis" in window) {
@@ -3823,6 +3983,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       function updatePlayerUI() {
         playPauseBtnEl.textContent = state.isPlaying ? "⏸ Tạm dừng" : "▶ Phát";
         abPlayPauseBtnEl.textContent = state.isPlaying ? "⏸" : "▶";
+        updatePreviewButtonUI();
         if (state.activeAudiobookSlug) {
           const abBook = BOOKS.find((b) => b.slug === state.activeAudiobookSlug);
           if (abBook) renderAudiobookChaptersList(abBook);
@@ -4178,18 +4339,29 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         }
       });
 
-      audioEl.addEventListener("loadedmetadata", function () {
+      function syncAudioMetadataUI() {
         if (isFinite(audioEl.duration) && audioEl.duration > 0) {
-          durationLabelEl.textContent = formatSeconds(audioEl.duration);
+          const secTxt = formatSeconds(audioEl.duration);
+          state.currentChapterDurLabel = secTxt;
+          durationLabelEl.textContent = secTxt;
           abTotalTimeLabelEl.textContent = formatHMS(audioEl.duration);
           if (state.pendingResumeSec > 1 && state.pendingResumeSec < audioEl.duration - 2) {
             audioEl.currentTime = state.pendingResumeSec;
+            state.pendingResumeSec = 0;
+          } else if (state.pendingResumeSec > 0) {
+            state.pendingResumeSec = 0;
           }
         }
-        state.pendingResumeSec = 0;
-      });
+      }
+      audioEl.addEventListener("loadedmetadata", syncAudioMetadataUI);
+      audioEl.addEventListener("durationchange", syncAudioMetadataUI);
       audioEl.addEventListener("playing", function () {
         state.isPlaying = true;
+        if (state.currentSlug === "__preview__") {
+          playerSubEl.textContent = "🎙️ MP3 • " + (META.preview_voice || "vi-VN-HoaiMyNeural") + " • " + (state.currentChapterDurLabel || META.preview_duration || "00:30");
+          updatePlayerUI();
+          return;
+        }
         if (state.currentChapterHasMp3 || state.currentBookHasMp3) {
           const lockedBadge = "🎙️ MP3 • " + state.currentChapterArtist + (state.currentChapterBgm ? " • Nhạc nền thiền 12%" : "");
           if (state.activeAudiobookSlug === state.currentSlug) {
@@ -4214,7 +4386,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             abSeekSliderEl.value = pct;
           }
         }
-        if (state.currentSlug && state.currentChapterIndex >= 0) {
+        if (state.currentSlug && state.currentSlug !== "__preview__" && state.currentChapterIndex >= 0) {
           const now = Date.now();
           if (now - state.lastSavedProgressAt > 1500) {
             state.lastSavedProgressAt = now;
@@ -4228,6 +4400,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       audioEl.addEventListener("play", function () { state.isPlaying = true; updatePlayerUI(); });
       audioEl.addEventListener("ended", function () {
         state.isPlaying = false;
+        if (state.currentSlug === "__preview__") {
+          seekSliderEl.value = 0;
+          currentTimeLabelEl.textContent = "00:00";
+          updatePlayerUI();
+          return;
+        }
         if (state.currentSlug && state.currentChapterIndex >= 0) {
           scheduleNextEpisodeAdvance(state.currentSlug, state.currentChapterIndex);
           return;
@@ -4298,6 +4476,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       /* Initialize */
       applyTheme(safeGetStorage(LS_THEME, "light"));
       applyFontSize(safeGetStorage(LS_FONT, "normal"));
+      if (heroPreviewBtnEl) {
+        heroPreviewBtnEl.addEventListener("click", playPreviewSample);
+      }
+      updatePreviewButtonUI();
       renderHeroStats();
       renderCategoryBar();
       applyFiltersAndRender(true);
@@ -4319,10 +4501,25 @@ def _load_audio_cloud_map() -> Dict[str, str]:
     return {}
 
 
+def _probe_audio_sec_safe(mp3_path: Path, tts_cfg: TTSConfig) -> float:
+    try:
+        info = neural_probe_mp3(mp3_path, expected_sample_rate=tts_cfg.sample_rate)
+        if info.get("duration_sec"):
+            return float(info["duration_sec"])
+    except Exception:
+        pass
+    try:
+        from mutagen.mp3 import MP3 as _MutMP3
+        return float(_MutMP3(str(mp3_path)).info.length or 0.0)
+    except Exception:
+        return 0.0
+
+
 def build_web() -> None:
     cfg: Dict[str, Any] = {}
     if CONFIG_PATH.exists():
         cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8-sig"))
+    tts_cfg = TTSConfig.from_env()
 
     if not LIBRARY_JSON_PATH.exists():
         raise FileNotFoundError(f"Chưa tìm thấy {LIBRARY_JSON_PATH}.")
@@ -4387,7 +4584,18 @@ def build_web() -> None:
                 has_ch_mp3 = ch_mp3.exists() and ch_mp3.stat().st_size > 1024
                 web_rel_ch = f"./{rel_ch_audio}" if has_ch_mp3 else (ch.get("audio_url") or "")
                 cloud_url = ch.get("audio_cloud_url") or audio_cloud_map.get(rel_ch_audio) or audio_cloud_map.get(f"./{rel_ch_audio}", "")
-                tts_engine = ch.get("tts_engine") or ("edge_neural_expressive" if has_ch_mp3 else "")
+                tts_engine = ch.get("tts_engine") or book.get("tts_engine") or ("edge_neural_expressive" if has_ch_mp3 else "")
+                is_neural_ch = tts_engine == "neural_tts_engine"
+                ch_voice_id = ch.get("voice_id") or ch.get("voice") or (book.get("voice_id") if is_neural_ch else profile["voice_id"])
+                ch_narrator = ch.get("narrator_name") or (book.get("narrator_name") if is_neural_ch else profile["narrator_name"])
+                dur_sec = float(ch.get("duration_sec") or 0.0)
+                dur_label = ch.get("duration") or "00:00"
+                if has_ch_mp3 and (dur_sec <= 0.1 or dur_label == "00:00"):
+                    probed_sec = _probe_audio_sec_safe(ch_mp3, tts_cfg)
+                    if probed_sec > 0.1:
+                        dur_sec = round(probed_sec, 2)
+                        m_c, s_c = divmod(int(round(dur_sec)), 60)
+                        dur_label = f"{m_c:02d}:{s_c:02d}"
                 ep_status = "mp3_ready" if (has_ch_mp3 or bool(cloud_url)) else (ch.get("status") or "pending")
                 has_any_mp3 = bool(has_ch_mp3 or cloud_url)
                 web_chapters.append({
@@ -4402,16 +4610,16 @@ def build_web() -> None:
                     "has_mp3": has_any_mp3,
                     "has_audio": has_any_mp3,
                     "status": ep_status,
-                    "duration": ch.get("duration", "00:00"),
-                    "duration_sec": ch.get("duration_sec", 0.0),
+                    "duration": dur_label,
+                    "duration_sec": dur_sec,
                     "word_count": ch.get("word_count", 0),
                     "is_end": bool(ch.get("is_end", idx == len(raw_chapters))),
                     "bgm_mixed": bool(ch.get("bgm_mixed", False)),
                     "bgm_file": ch.get("bgm_file", ""),
                     "tts_engine": tts_engine,
-                    "voice_id": profile["voice_id"],
-                    "voice_code": profile["voice_id"],
-                    "narrator_name": profile["narrator_name"],
+                    "voice_id": ch_voice_id,
+                    "voice_code": ch_voice_id,
+                    "narrator_name": ch_narrator,
                     "text_preview": ch.get("text_preview") or split_preview_map.get(c_idx) or "",
                 })
         elif has_valid_mp3:
@@ -4452,9 +4660,21 @@ def build_web() -> None:
 
         mp3_ch_count = sum(1 for c in web_chapters if c.get("has_audio"))
         mp3_ready_cnt = sum(1 for c in web_chapters if c.get("has_audio") and c.get("status") == "mp3_ready")
-        total_dur_str = book.get("total_duration") or book.get("total_audio_duration") or (
-            f"00:{web_chapters[0]['duration']}" if len(web_chapters) == 1 else "00:00:00"
+        sum_ch_sec = sum(float(c.get("duration_sec") or 0.0) for c in web_chapters)
+        if sum_ch_sec > 0.1 and not book.get("total_duration"):
+            hh_t, rem_t = divmod(int(round(sum_ch_sec)), 3600)
+            mm_t, ss_t = divmod(rem_t, 60)
+            total_dur_str = f"{hh_t:02d}:{mm_t:02d}:{ss_t:02d}"
+        else:
+            total_dur_str = book.get("total_duration") or book.get("total_audio_duration") or (
+                f"00:{web_chapters[0]['duration']}" if len(web_chapters) == 1 else "00:00:00"
+            )
+        is_neural_book = book.get("tts_engine") == "neural_tts_engine" or any(
+            c.get("tts_engine") == "neural_tts_engine" for c in web_chapters
         )
+        book_voice_id = (book.get("voice_id") if is_neural_book else None) or profile["voice_id"]
+        book_narrator = (book.get("narrator_name") if is_neural_book else None) or profile["narrator_name"]
+        book_tts_engine = book.get("tts_engine") or ("neural_tts_engine" if is_neural_book else "edge_neural_expressive")
 
         clean_item: Dict[str, Any] = {
             "order": book.get("order", 0),
@@ -4487,18 +4707,18 @@ def build_web() -> None:
             "mp3_path": f"./audio/{slug}.mp3" if has_valid_mp3 else "",
             "has_mp3": has_valid_mp3 or mp3_ch_count > 0,
             "has_audio": has_valid_mp3 or mp3_ch_count > 0,
-            "audio_voice": profile["voice_id"],
-            "voice_id": profile["voice_id"],
-            "voice_code": profile["voice_id"],
-            "narrator_name": profile["narrator_name"],
-            "narrator_label": profile["narrator_name"],
-            "tts_engine": "edge_neural_expressive",
+            "audio_voice": book_voice_id,
+            "voice_id": book_voice_id,
+            "voice_code": book_voice_id,
+            "narrator_name": book_narrator,
+            "narrator_label": book_narrator,
+            "tts_engine": book_tts_engine,
             "chapters": web_chapters,
             "has_chapters": len(web_chapters) > 0,
             "chapter_count": len(web_chapters),
             "mp3_chapters_count": mp3_ch_count,
             "mp3_ready_count": mp3_ready_cnt,
-            "total_audio_duration_sec": book.get("total_audio_duration_sec", 0.0),
+            "total_audio_duration_sec": book.get("total_audio_duration_sec") or round(sum_ch_sec, 2),
             "total_duration": total_dur_str,
             "total_audio_duration": total_dur_str,
             "bgm_mixed": any(c.get("bgm_mixed") for c in web_chapters),
@@ -4510,13 +4730,37 @@ def build_web() -> None:
             clean_item["audio_size_kb"] = round(mp3_file.stat().st_size / 1024, 1)
         web_books.append(clean_item)
 
+    preview_file = AUDIO_CHAPTERS_DIR / "preview_hoaimy.mp3"
+    preview_dur_sec = _probe_audio_sec_safe(preview_file, tts_cfg) if preview_file.exists() else 0.0
+    m_pv, s_pv = divmod(int(round(preview_dur_sec)), 60)
+    preview_dur_str = f"{m_pv:02d}:{s_pv:02d}" if preview_dur_sec > 0 else "00:30"
+    preview_cloud = (
+        audio_cloud_map.get("audio_chapters/preview_hoaimy.mp3")
+        or audio_cloud_map.get("./audio_chapters/preview_hoaimy.mp3")
+        or ""
+    )
+
     meta = {
         "project_name": cfg.get("project_name", "Tủ Sách Tinh Hoa - Phạm Hoàng"),
         "categories": cfg.get("categories", DEFAULT_CATEGORIES),
         "books_per_page": cfg.get("books_per_page", 12),
         "flipbook_engine": cfg.get("flipbook_engine", "self_hosted_pdfjs_stpageflip"),
         "apps_script_reader_url": cfg.get("apps_script_reader_url", ""),
-        "tts_provider": "edge_neural_expressive",
+        "tts_provider": "neural_tts_engine",
+        "neural_tts": {
+            "voice": tts_cfg.voice,
+            "rate": tts_cfg.rate,
+            "pitch": tts_cfg.pitch,
+            "volume": tts_cfg.volume,
+            "sample_rate": tts_cfg.sample_rate,
+            "bitrate": tts_cfg.bitrate,
+            "target_loudness": tts_cfg.target_loudness,
+        },
+        "preview_audio_url": "./audio_chapters/preview_hoaimy.mp3" if preview_file.exists() else "",
+        "preview_cloud_url": preview_cloud,
+        "preview_duration_sec": round(preview_dur_sec, 2),
+        "preview_duration": preview_dur_str,
+        "preview_voice": tts_cfg.voice,
         "expressive_voice_profiles": load_expressive_profiles(cfg),
         "audio_chapters_mb": audio_chapters_mb,
         "audio_over_limit": audio_chapters_mb > AUDIO_OVER_LIMIT_MB,

@@ -72,7 +72,7 @@ def inspect_mp3_compliance(mp3_path: Path) -> Dict[str, Any]:
     has_xing = b"Xing" in head or b"Info" in head
     is_id3v23 = head.startswith(b"ID3\x03")
 
-    codec_ok = codec == "mp3" and sr == 44100 and ch == 1 and 32000 <= br <= 80000 and has_xing
+    codec_ok = codec == "mp3" and sr in (24000, 44100) and ch == 1 and 32000 <= br <= 160000 and has_xing
     return {
         "valid": True,
         "codec": codec,
@@ -276,10 +276,12 @@ def sync_audio_cdn_and_gitignore(upload_workers: int = 4) -> Dict[str, Any]:
 
     tasks = []
     for mp3 in mp3s:
-        book_id = mp3.parent.name
-        fname = mp3.name
-        rel_key = f"audio_chapters/{book_id}/{fname}"
-        asset_name = f"{book_id}__{fname}"
+        rel_sub = mp3.relative_to(AUDIO_CHAPTERS_DIR).as_posix()
+        rel_key = f"audio_chapters/{rel_sub}"
+        if mp3.parent == AUDIO_CHAPTERS_DIR:
+            asset_name = mp3.name
+        else:
+            asset_name = f"{mp3.parent.name}__{mp3.name}"
         cdn_url = f"https://github.com/{repo}/releases/download/{RELEASE_TAG}/{asset_name}"
         cloud_map[rel_key] = cdn_url
         tasks.append((mp3, asset_name, rel_key, existing_assets.get(asset_name)))

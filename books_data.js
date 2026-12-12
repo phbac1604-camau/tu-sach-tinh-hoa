@@ -13,7 +13,21 @@ window.TUSACH_META = {
   "books_per_page": 12,
   "flipbook_engine": "self_hosted_pdfjs_stpageflip",
   "apps_script_reader_url": "",
-  "tts_provider": "edge_neural_expressive",
+  "tts_provider": "neural_tts_engine",
+  "neural_tts": {
+    "voice": "vi-VN-HoaiMyNeural",
+    "rate": "-8%",
+    "pitch": "-3Hz",
+    "volume": "+0%",
+    "sample_rate": 24000,
+    "bitrate": "128k",
+    "target_loudness": -16.0
+  },
+  "preview_audio_url": "./audio_chapters/preview_hoaimy.mp3",
+  "preview_cloud_url": "https://github.com/phbac1604-camau/tu-sach-tinh-hoa/releases/download/audiobooks-cdn/preview_hoaimy.mp3",
+  "preview_duration_sec": 30.24,
+  "preview_duration": "00:30",
+  "preview_voice": "vi-VN-HoaiMyNeural",
   "expressive_voice_profiles": {
     "Kỹ năng & Giao tiếp": {
       "category": "Kỹ năng & Giao tiếp",
@@ -58,9 +72,9 @@ window.TUSACH_META = {
       "pitch": "-2Hz"
     }
   },
-  "audio_chapters_mb": 3331.3,
+  "audio_chapters_mb": 3331.76,
   "audio_over_limit": true,
-  "built_at": "2026-12-12T08:03:36.813151+00:00",
+  "built_at": "2026-12-12T08:27:04.480327+00:00",
   "total_books": 241
 };
 

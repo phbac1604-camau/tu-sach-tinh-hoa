@@ -205,6 +205,46 @@
 
     .stat-pill strong { color: #ffd596; font-weight: 700; }
 
+    .hero-preview-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .hero-preview-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 213, 150, 0.55);
+      background: linear-gradient(135deg, rgba(217, 155, 78, 0.28), rgba(156, 102, 40, 0.42));
+      color: #fff8ee;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .hero-preview-btn:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, rgba(217, 155, 78, 0.45), rgba(156, 102, 40, 0.6));
+      border-color: #ffd596;
+    }
+
+    .hero-preview-btn.is-playing {
+      background: linear-gradient(135deg, #d99b4e, #9c6628);
+      border-color: #fde68a;
+      color: #1f1a15;
+    }
+
+    .hero-preview-meta {
+      font-size: 0.82rem;
+      color: rgba(255, 240, 214, 0.85);
+    }
+
     /* Main Container & Filters */
     .container { max-width: 1280px; margin: 0 auto; padding: 22px 20px; }
 
@@ -1537,6 +1577,10 @@
         Kho tri thức tinh tuyển với trình đọc sách lật toàn văn tích hợp ngay trong trang, Thẻ tri thức 5 phút và hệ thống Audio tóm tắt tiếng Việt đồng bộ duy nhất một giọng đọc.
       </p>
       <div class="stats-row" id="heroStats"></div>
+      <div class="hero-preview-row" id="heroPreviewRow" style="display:none;">
+        <button type="button" class="hero-preview-btn" id="heroPreviewBtn">🎙️ Nghe thử giọng Hoài My (-8%, -3Hz, -16 LUFS)</button>
+        <span class="hero-preview-meta" id="heroPreviewMeta"></span>
+      </div>
     </div>
   </section>
 
@@ -1763,7 +1807,7 @@
 
       <section class="ab-player-card" aria-label="Trình phát sách nói và danh sách tập">
         <div class="ab-top-seek-track">
-          <input type="range" id="abSeekSlider" class="ab-seek-slider" min="0" max="100" value="0" step="0.1" aria-label="Thanh tua tiến độ tập sách nói" />
+          <input type="range" id="abSeekSlider" class="ab-seek-slider" min="0" max="100" value="0" step="0.01" aria-label="Thanh tua tiến độ tập sách nói" />
         </div>
         <div class="ab-player-controls-box">
           <div class="ab-time-row">
@@ -1831,7 +1875,7 @@
         </div>
         <div class="timeline-row">
           <span id="currentTimeLabel">00:00</span>
-          <input type="range" id="seekSlider" min="0" max="100" value="0" step="0.1" aria-label="Thanh tua thời gian" />
+          <input type="range" id="seekSlider" min="0" max="100" value="0" step="0.01" aria-label="Thanh tua thời gian" />
           <span id="durationLabel">00:00</span>
         </div>
       </div>
@@ -1855,7 +1899,7 @@
   <!-- Nạp dữ liệu & thư viện cục bộ chuẩn UTF-8 Zero-CORS; tự động fallback CDN nếu thiếu file cục bộ -->
   <script src="./vendor/page-flip.browser.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js';document.head.appendChild(s);"></script>
   <script src="./vendor/pdf.min.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';document.head.appendChild(s);"></script>
-  <script src="./books_data.js?v=1797062616"></script>
+  <script src="./books_data.js?v=1797064024"></script>
   <script>
     (function () {
       "use strict";
@@ -2049,6 +2093,9 @@
       const abAutoReadStatusLabelEl = document.getElementById("abAutoReadStatusLabel");
       const abChaptersCountBadgeEl = document.getElementById("abChaptersCountBadge");
       const abChaptersListEl = document.getElementById("abChaptersList");
+      const heroPreviewRowEl = document.getElementById("heroPreviewRow");
+      const heroPreviewBtnEl = document.getElementById("heroPreviewBtn");
+      const heroPreviewMetaEl = document.getElementById("heroPreviewMeta");
 
       const modalEl = document.getElementById("knowledgeModal");
       const modalCatBadgeEl = document.getElementById("modalCatBadge");
@@ -3707,10 +3754,122 @@
         syncBodyScrollLock();
       }
 
+      function resolvePreviewSources() {
+        const localUrl = toWebAudioUrl(META.preview_audio_url || "");
+        const cloudUrl = String(META.preview_cloud_url || "").trim();
+        const isLocalProto = window.location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname || "");
+        let primarySrc = "";
+        let alternateSrc = "";
+        if (isLocalProto) {
+          primarySrc = localUrl || cloudUrl;
+          alternateSrc = (cloudUrl && localUrl && cloudUrl !== localUrl) ? cloudUrl : "";
+        } else if (META.audio_over_limit && cloudUrl) {
+          primarySrc = cloudUrl;
+          alternateSrc = (localUrl && localUrl !== cloudUrl) ? localUrl : "";
+        } else {
+          primarySrc = localUrl || cloudUrl;
+          alternateSrc = (cloudUrl && cloudUrl !== primarySrc) ? cloudUrl : "";
+        }
+        return { hasPreview: Boolean(primarySrc), primarySrc, alternateSrc };
+      }
+
+      function updatePreviewButtonUI() {
+        if (!heroPreviewRowEl || !heroPreviewBtnEl) return;
+        const srcInfo = resolvePreviewSources();
+        if (!srcInfo.hasPreview) {
+          heroPreviewRowEl.style.display = "none";
+          return;
+        }
+        heroPreviewRowEl.style.display = "flex";
+        const durTxt = META.preview_duration || "00:30";
+        const isPreviewPlaying = state.currentSlug === "__preview__" && state.isPlaying;
+        heroPreviewBtnEl.classList.toggle("is-playing", isPreviewPlaying);
+        heroPreviewBtnEl.textContent = isPreviewPlaying
+          ? ("⏸ Tạm dừng nghe thử Hoài My (" + durTxt + ")")
+          : ("🎙️ Nghe thử giọng Hoài My (-8%, -3Hz, -16 LUFS • " + durTxt + ")");
+        if (heroPreviewMetaEl) {
+          heroPreviewMetaEl.textContent = "Mẫu chuẩn 24kHz • 128kbps MP3 • Chuyên sâu tiếng Việt";
+        }
+      }
+
+      function playPreviewSample() {
+        const srcInfo = resolvePreviewSources();
+        if (!srcInfo.hasPreview) return;
+        if (state.currentSlug === "__preview__") {
+          togglePlayPause();
+          return;
+        }
+        stopWebSpeech();
+        audioEl.pause();
+        const artist = "Hoài My (Neural TTS)";
+        const durTxt = META.preview_duration || "00:30";
+        state.currentSlug = "__preview__";
+        state.currentChapterIndex = -1;
+        state.currentChapterHasMp3 = true;
+        state.currentBookHasMp3 = true;
+        state.currentChapterArtist = artist;
+        state.currentChapterBgm = false;
+        state.currentChapterDurLabel = durTxt;
+        state.pendingResumeSec = 0;
+        state.currentChapterCloudUrl = srcInfo.alternateSrc;
+        state.currentChapterTextFallback = "";
+
+        audioEl.setAttribute("playsinline", "");
+        audioEl.setAttribute("webkit-playsinline", "true");
+        audioEl.src = srcInfo.primarySrc;
+        audioEl.playbackRate = state.playbackRate;
+        audioEl.load();
+        const playPromise = audioEl.play();
+        state.isPlaying = true;
+        playerTitleEl.textContent = "Mẫu nghe thử: Giọng đọc Hoài My (-16 LUFS)";
+        playerSubEl.textContent = "🎙️ MP3 • " + (META.preview_voice || "vi-VN-HoaiMyNeural") + " • " + durTxt;
+        currentTimeLabelEl.textContent = "00:00";
+        durationLabelEl.textContent = durTxt;
+        seekSliderEl.value = 0;
+        updatePlayerUI();
+
+        if (playPromise !== undefined) {
+          playPromise.catch(function (err) {
+            if (state.currentChapterCloudUrl) {
+              const retryUrl = state.currentChapterCloudUrl;
+              state.currentChapterCloudUrl = "";
+              audioEl.pause();
+              audioEl.src = retryUrl;
+              audioEl.load();
+              audioEl.play().catch(function () {
+                state.isPlaying = false;
+                playerSubEl.textContent = "⚠️ Chạm ▶ để nghe mẫu Hoài My • " + durTxt;
+                updatePlayerUI();
+              });
+            } else {
+              state.isPlaying = false;
+              playerSubEl.textContent = (err && err.name === "NotAllowedError")
+                ? ("▶ Chạm ▶ để nghe mẫu Hoài My • " + durTxt)
+                : ("⚠️ Không tải được mẫu preview_hoaimy.mp3");
+              updatePlayerUI();
+            }
+          });
+        }
+      }
+
       function togglePlayPause() {
         if (!state.currentSlug) {
           const first = state.filteredBooks[0] || BOOKS[0];
           if (first) playBookBySlug(first.slug);
+          return;
+        }
+        if (state.currentSlug === "__preview__") {
+          if (audioEl.paused) {
+            audioEl.playbackRate = state.playbackRate;
+            audioEl.play().then(function () { state.isPlaying = true; updatePlayerUI(); }).catch(function () {
+              state.isPlaying = false;
+              updatePlayerUI();
+            });
+          } else {
+            audioEl.pause();
+            state.isPlaying = false;
+            updatePlayerUI();
+          }
           return;
         }
         if (state.usingWebSpeech && "speechSynthesis" in window) {
@@ -3770,6 +3929,7 @@
       function updatePlayerUI() {
         playPauseBtnEl.textContent = state.isPlaying ? "⏸ Tạm dừng" : "▶ Phát";
         abPlayPauseBtnEl.textContent = state.isPlaying ? "⏸" : "▶";
+        updatePreviewButtonUI();
         if (state.activeAudiobookSlug) {
           const abBook = BOOKS.find((b) => b.slug === state.activeAudiobookSlug);
           if (abBook) renderAudiobookChaptersList(abBook);
@@ -4125,18 +4285,29 @@
         }
       });
 
-      audioEl.addEventListener("loadedmetadata", function () {
+      function syncAudioMetadataUI() {
         if (isFinite(audioEl.duration) && audioEl.duration > 0) {
-          durationLabelEl.textContent = formatSeconds(audioEl.duration);
+          const secTxt = formatSeconds(audioEl.duration);
+          state.currentChapterDurLabel = secTxt;
+          durationLabelEl.textContent = secTxt;
           abTotalTimeLabelEl.textContent = formatHMS(audioEl.duration);
           if (state.pendingResumeSec > 1 && state.pendingResumeSec < audioEl.duration - 2) {
             audioEl.currentTime = state.pendingResumeSec;
+            state.pendingResumeSec = 0;
+          } else if (state.pendingResumeSec > 0) {
+            state.pendingResumeSec = 0;
           }
         }
-        state.pendingResumeSec = 0;
-      });
+      }
+      audioEl.addEventListener("loadedmetadata", syncAudioMetadataUI);
+      audioEl.addEventListener("durationchange", syncAudioMetadataUI);
       audioEl.addEventListener("playing", function () {
         state.isPlaying = true;
+        if (state.currentSlug === "__preview__") {
+          playerSubEl.textContent = "🎙️ MP3 • " + (META.preview_voice || "vi-VN-HoaiMyNeural") + " • " + (state.currentChapterDurLabel || META.preview_duration || "00:30");
+          updatePlayerUI();
+          return;
+        }
         if (state.currentChapterHasMp3 || state.currentBookHasMp3) {
           const lockedBadge = "🎙️ MP3 • " + state.currentChapterArtist + (state.currentChapterBgm ? " • Nhạc nền thiền 12%" : "");
           if (state.activeAudiobookSlug === state.currentSlug) {
@@ -4161,7 +4332,7 @@
             abSeekSliderEl.value = pct;
           }
         }
-        if (state.currentSlug && state.currentChapterIndex >= 0) {
+        if (state.currentSlug && state.currentSlug !== "__preview__" && state.currentChapterIndex >= 0) {
           const now = Date.now();
           if (now - state.lastSavedProgressAt > 1500) {
             state.lastSavedProgressAt = now;
@@ -4175,6 +4346,12 @@
       audioEl.addEventListener("play", function () { state.isPlaying = true; updatePlayerUI(); });
       audioEl.addEventListener("ended", function () {
         state.isPlaying = false;
+        if (state.currentSlug === "__preview__") {
+          seekSliderEl.value = 0;
+          currentTimeLabelEl.textContent = "00:00";
+          updatePlayerUI();
+          return;
+        }
         if (state.currentSlug && state.currentChapterIndex >= 0) {
           scheduleNextEpisodeAdvance(state.currentSlug, state.currentChapterIndex);
           return;
@@ -4245,6 +4422,10 @@
       /* Initialize */
       applyTheme(safeGetStorage(LS_THEME, "light"));
       applyFontSize(safeGetStorage(LS_FONT, "normal"));
+      if (heroPreviewBtnEl) {
+        heroPreviewBtnEl.addEventListener("click", playPreviewSample);
+      }
+      updatePreviewButtonUI();
       renderHeroStats();
       renderCategoryBar();
       applyFiltersAndRender(true);

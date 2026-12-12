@@ -56,6 +56,12 @@ from expressive_tts_processor import (  # noqa: E402
     load_config,
     synthesize_episode_expressive,
 )
+from neural_tts_engine import (  # noqa: E402
+    TTSConfig,
+    TTSEngineError,
+    probe_mp3 as neural_probe_mp3,
+    synthesize_episode_neural,
+)
 from sync_drive_full import sync_all_books  # noqa: E402
 
 BASE_DIR = SCRIPT_DIR.parent
@@ -214,8 +220,9 @@ def run_sequential_worker(
             continue
         title = (book.get("title") or bid).strip()
 
+        tts_cfg = TTSConfig.from_env()
         profile = get_locked_expressive_profile(book, cfg)
-        narrator_disp = profile["narrator_name"]
+        narrator_disp = f"Hoài My ({tts_cfg.voice}, {tts_cfg.rate}, {tts_cfg.pitch})"
 
         # Đảm bảo cuốn hiện tại đã có ảnh bìa & tách tập từ PDF gốc trước khi sinh audio
         cover_jpg = COVERS_DIR / f"{bid}.jpg"
@@ -236,7 +243,8 @@ def run_sequential_worker(
             payload, books = load_library()
             book = next((x for x in books if (x.get("book_id") or x.get("slug")) == bid), book)
             profile = get_locked_expressive_profile(book, cfg)
-            narrator_disp = profile["narrator_name"]
+            tts_cfg = TTSConfig.from_env()
+            narrator_disp = f"Hoài My ({tts_cfg.voice}, {tts_cfg.rate}, {tts_cfg.pitch})"
             if not split_ok and not split_json.exists():
                 append_worker_log(f"  [WARN] Không tách được PDF gốc cho '{title}' -> sử dụng tóm tắt làm Trọn Bộ (End).")
 
@@ -264,34 +272,51 @@ def run_sequential_worker(
             last_err = ""
             for ep_att in range(1, 4):
                 try:
-                    res = synthesize_episode_expressive(
-                        episode_title=ep["title"],
-                        raw_text=ep["narration_text"],
+                    raw_narration = (ep.get("narration_text") or "").strip()
+                    ep_title = (ep.get("title") or f"Tập {ep['episode_index']}").strip()
+                    if raw_narration and not raw_narration.lower().startswith(ep_title.lower()):
+                        full_text = f"{ep_title}\n\n{raw_narration}"
+                    else:
+                        full_text = raw_narration or ep_title
+
+                    tts_cfg = TTSConfig.from_env()
+                    res = synthesize_episode_neural(
+                        text=full_text,
                         output_mp3_path=out_mp3,
-                        profile=profile,
-                        chapter_index=ep["episode_index"],
-                        skip_bgm=False,
+                        book_id=book_id,
+                        episode_id=f"tap_{ep['episode_index']:02d}",
+                        title_meta=ep_title,
+                        config_overrides=None,
                         concurrency=concurrency,
-                        allow_gtts_chunk_fallback=True,
+                        allow_reuse=True,
                     )
-                    if out_mp3.exists() and out_mp3.stat().st_size > MIN_VALID_MP3_BYTES:
-                        dur_sec = get_audio_duration_seconds(out_mp3) or res["duration_sec"]
+                    probe_res = neural_probe_mp3(out_mp3, expected_sample_rate=tts_cfg.sample_rate)
+                    if out_mp3.exists() and out_mp3.stat().st_size > MIN_VALID_MP3_BYTES and probe_res["valid"]:
+                        dur_sec = float(probe_res["duration_sec"] or res["duration_sec"])
                         ep["duration_sec"] = round(dur_sec, 2)
                         ep["duration"] = format_mm_ss(dur_sec)
                         ep["size_kb"] = round(out_mp3.stat().st_size / 1024, 1)
                         ep["has_audio"] = True
+                        ep["has_mp3"] = True
+                        ep["audio_url"] = f"./audio_chapters/{book_id}/{out_mp3.name}"
+                        ep["audio_file"] = ep["audio_url"]
+                        ep["mp3_path"] = ep["audio_url"]
                         ep["status"] = "mp3_ready"
-                        ep["bgm_mixed"] = res["bgm_mixed"]
-                        ep["bgm_file"] = res["bgm_file"]
-                        ep["bgm_volume"] = 0.12
-                        ep["voice"] = profile["voice_id"]
-                        ep["voice_id"] = profile["voice_id"]
-                        ep["voice_rate"] = profile["rate"]
-                        ep["voice_pitch"] = profile["pitch"]
-                        ep["narrator_name"] = narrator_disp
-                        ep["tts_engine"] = res.get("tts_engine") or "edge_neural_expressive"
-                        ep["edge_chunks"] = res.get("edge_chunks", 0)
-                        ep["total_chunks"] = res.get("total_chunks", 0)
+                        ep["bgm_mixed"] = False
+                        ep["bgm_file"] = ""
+                        ep["bgm_volume"] = 0.0
+                        ep["voice"] = res["voice"]
+                        ep["voice_id"] = res["voice"]
+                        ep["voice_rate"] = res["rate"]
+                        ep["voice_pitch"] = res["pitch"]
+                        ep["sample_rate"] = res["sample_rate"]
+                        ep["bitrate"] = res["bitrate"]
+                        ep["loudness_lufs"] = res["loudness_lufs"]
+                        ep["narrator_name"] = "Hoài My (Neural TTS)"
+                        ep["tts_engine"] = res.get("tts_engine") or "neural_tts_engine"
+                        eng_counts = res.get("engine_counts") or {}
+                        ep["edge_chunks"] = int(eng_counts.get("edge_tts", 0)) + int(eng_counts.get("cache", 0))
+                        ep["total_chunks"] = int(res.get("segments_total", 0))
                         success = True
                         episodes_created_in_run += 1
                         created_for_this_book += 1
@@ -301,7 +326,13 @@ def run_sequential_worker(
                             f"Giọng: {narrator_disp} | Thời lượng: {ep['duration']} | Hoàn tất!"
                         )
                         break
-                    last_err = "File MP3 đầu ra nhỏ hơn 15 KB"
+                    last_err = f"File MP3 đầu ra không đạt kiểm định FFprobe/kích thước: {probe_res.get('reason')}"
+                except TTSEngineError as exc:
+                    last_err = f"{type(exc).__name__}: {exc}"
+                    append_worker_log(
+                        f"  [STRICT LOCK FAIL] {title} | Tập {ep_idx:02d}/{total_eps:02d}: {last_err}"
+                    )
+                    break
                 except Exception as exc:
                     last_err = f"{type(exc).__name__}: {exc}"
                     append_worker_log(
@@ -318,6 +349,9 @@ def run_sequential_worker(
             # Ghi ngay checkpoint sau từng tập vào books_library.json & worker_status.json
             book["chapters"] = [{k: v for k, v in item.items() if k != "narration_text"} for item in plan]
             book["episodes"] = book["chapters"]
+            book["tts_engine"] = "neural_tts_engine"
+            book["voice_id"] = tts_cfg.voice
+            book["narrator_name"] = narrator_disp
             refresh_book_audiobook_durations([book], cfg=cfg)
             save_library(payload, books)
 
