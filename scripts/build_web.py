@@ -38,7 +38,7 @@ LIBRARY_JSON_PATH = BASE_DIR / "data" / "books_library.json"
 AUDIO_CLOUD_MAP_PATH = BASE_DIR / "data" / "audio_cloud_map.json"
 AUDIO_DIR = BASE_DIR / "audio"
 AUDIO_CHAPTERS_DIR = BASE_DIR / "audio_chapters"
-AUDIO_OVER_LIMIT_MB = 450.0
+AUDIO_OVER_LIMIT_MB = 750.0
 BOOKS_DATA_JS_PATH = BASE_DIR / "books_data.js"
 INDEX_HTML_PATH = BASE_DIR / "index.html"
 
@@ -1540,6 +1540,23 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     .ab-ch-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ab-ch-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; font-size: 0.82rem; font-variant-numeric: tabular-nums; opacity: 0.92; }
     .ab-ch-tag { padding: 2px 7px; border-radius: 6px; background: rgba(0, 0, 0, 0.24); font-size: 0.72rem; }
+    .ab-manual-fallback-btn { background: rgba(245, 158, 11, 0.2); border: 1px solid rgba(251, 191, 36, 0.55); color: #fde68a; border-radius: 999px; padding: 6px 14px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .ab-manual-fallback-btn:hover { background: rgba(245, 158, 11, 0.36); }
+
+    @media (max-width: 640px) {
+      .ctrl-btn { min-height: 44px; min-width: 44px; padding: 8px 12px; font-size: 0.88rem; }
+      .play-main-btn { min-height: 46px; padding: 9px 22px; font-size: 0.95rem; }
+      .ab-ctrl-btn { min-height: 44px; padding: 8px 12px; font-size: 0.86rem; }
+      .ab-play-big { width: 78px; height: 60px; font-size: 1.7rem; }
+      .ab-chapter-item { min-height: 54px; padding: 14px 14px; font-size: 0.9rem; }
+      .ab-seek-slider { height: 14px; }
+      .ab-seek-slider::-webkit-slider-thumb { width: 24px; height: 22px; border-radius: 6px; }
+      .ab-seek-slider::-moz-range-thumb { width: 24px; height: 22px; border-radius: 6px; }
+      .timeline-row input[type="range"] { height: 10px; }
+      .timeline-row input[type="range"]::-webkit-slider-thumb { width: 20px; height: 20px; }
+      .ab-player-controls-box { padding: 12px 14px 16px; }
+      .speed-select, .ab-speed-select { min-height: 40px; padding: 6px 10px; font-size: 0.86rem; }
+    }
   </style>
 </head>
 <body>
@@ -1809,7 +1826,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <div class="ab-now-center">
             <div class="ab-now-chapter" id="abNowChapterTitle">Chọn một tập bên dưới để bắt đầu nghe</div>
             <button type="button" class="ab-play-big" id="abPlayPauseBtn" aria-label="Phát hoặc Tạm dừng">▶</button>
-            <div id="abNowModeLabel" style="font-size:0.8rem;color:#fde68a;font-weight:600;">🎙️ Sẵn sàng</div>
+            <div id="abNowModeLabel" style="font-size:0.84rem;color:#fde68a;font-weight:700;">🎙️ Sẵn sàng</div>
+            <button type="button" class="ab-manual-fallback-btn" id="abManualFallbackBtn" style="display:none;">🗣️ Đọc văn bản dự phòng</button>
           </div>
           <div class="ab-sub-controls-row">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -1849,7 +1867,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
   <!-- Thanh phát Audio cố định đáy màn hình -->
   <footer class="audio-bar" aria-label="Trình phát âm thanh tóm tắt sách">
-    <audio id="htmlAudioPlayer" preload="metadata"></audio>
+    <audio id="htmlAudioPlayer" preload="metadata" playsinline webkit-playsinline="true" x-webkit-airplay="allow"></audio>
     <div class="audio-inner">
       <div class="track-info">
         <div class="track-title" id="playerTitle">Chọn một cuốn sách để nghe tóm tắt</div>
@@ -1968,6 +1986,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         pendingResumeSec: 0,
         currentChapterCloudUrl: "",
         currentChapterTextFallback: "",
+        currentChapterHasMp3: false,
+        currentBookHasMp3: false,
+        currentChapterArtist: "",
+        currentChapterBgm: false,
+        currentChapterDurLabel: "00:00",
+        isScrubbing: false,
         lastSavedProgressAt: 0,
         speechQueueToken: 0,
         sleepTimerId: null,
@@ -2063,6 +2087,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const abOpenKnowledgeBtnEl = document.getElementById("abOpenKnowledgeBtn");
       const abNowChapterTitleEl = document.getElementById("abNowChapterTitle");
       const abNowModeLabelEl = document.getElementById("abNowModeLabel");
+      const abManualFallbackBtnEl = document.getElementById("abManualFallbackBtn");
       const abCurrentTimeLabelEl = document.getElementById("abCurrentTimeLabel");
       const abSeekSliderEl = document.getElementById("abSeekSlider");
       const abTotalTimeLabelEl = document.getElementById("abTotalTimeLabel");
@@ -3299,17 +3324,53 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         return out.length ? out : [clean.slice(0, 240)];
       }
 
+      function toWebAudioUrl(raw) {
+        const s = String(raw || "").trim();
+        if (!s) return "";
+        if (/^https?:\\/\\//i.test(s)) return s;
+        return "./" + s.replace(/^\\.?\\//, "");
+      }
+
+      function resolveChapterSources(ch) {
+        const localUrl = toWebAudioUrl(ch && (ch.audio_url || ch.audio_file || ch.mp3_path));
+        const cloudUrl = String((ch && ch.audio_cloud_url) || "").trim();
+        const hasMp3 = Boolean(ch && (ch.has_mp3 || ch.has_audio || localUrl || cloudUrl));
+        const isLocalProto = window.location.protocol === "file:" || /^(localhost|127\\.0\\.0\\.1)$/i.test(window.location.hostname || "");
+        let primarySrc = "";
+        let alternateSrc = "";
+        if (isLocalProto) {
+          primarySrc = localUrl || cloudUrl;
+          alternateSrc = (localUrl && cloudUrl && localUrl !== cloudUrl) ? cloudUrl : "";
+        } else if (META.audio_over_limit && cloudUrl) {
+          primarySrc = cloudUrl;
+          alternateSrc = (localUrl && localUrl !== cloudUrl) ? localUrl : "";
+        } else {
+          primarySrc = localUrl || cloudUrl;
+          alternateSrc = (cloudUrl && cloudUrl !== primarySrc) ? cloudUrl : "";
+        }
+        return { hasMp3, localUrl, cloudUrl, primarySrc, alternateSrc };
+      }
+
+      function chapterHasMp3(ch) {
+        return resolveChapterSources(ch).hasMp3;
+      }
+
       function scheduleNextEpisodeAdvance(curSlug, curIdx) {
         if (!state.autoNext) return;
         const curBook = BOOKS.find((b) => b.slug === curSlug);
         if (curBook && Array.isArray(curBook.chapters) && curIdx >= 0 && curIdx + 1 < curBook.chapters.length) {
+          const nextCh = curBook.chapters[curIdx + 1];
+          if (chapterHasMp3(nextCh)) {
+            playBookChapter(curSlug, curIdx + 1, 0);
+            return;
+          }
           if (state.activeAudiobookSlug === curSlug) {
-            abNowModeLabelEl.textContent = "⏳ Đang chuyển sang tập tiếp theo sau 1.5 giây...";
+            abNowModeLabelEl.textContent = "⏳ Đang chuyển sang tập tiếp theo...";
           }
           state.autoNextTimerId = setTimeout(function () {
             state.autoNextTimerId = null;
             playBookChapter(curSlug, curIdx + 1, 0);
-          }, 1500);
+          }, 800);
         } else {
           state.currentChapterIndex = -1;
           updatePlayerUI();
@@ -3399,30 +3460,62 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       function playBookBySlug(slug) {
         const book = BOOKS.find((b) => b.slug === slug);
         if (!book) return;
+
+        // Nếu cuốn sách có danh sách tập (ưu tiên MP3 đầy đủ), phát ngay tập đang dở hoặc Tập 1 MP3
+        if (Array.isArray(book.chapters) && book.chapters.length > 0) {
+          const saved = abProgressMap[slug] || { chapterIndex: 0, currentTime: 0 };
+          let targetIdx = Math.min(Math.max(0, saved.chapterIndex || 0), book.chapters.length - 1);
+          if (!chapterHasMp3(book.chapters[targetIdx])) {
+            const firstMp3Idx = book.chapters.findIndex((c) => chapterHasMp3(c));
+            if (firstMp3Idx >= 0) targetIdx = firstMp3Idx;
+          }
+          if (state.activeAudiobookSlug !== slug) {
+            openAudiobookView(slug, false);
+          }
+          playBookChapter(slug, targetIdx, targetIdx === saved.chapterIndex ? (saved.currentTime || 0) : 0);
+          return;
+        }
+
         if (state.currentSlug === slug && state.currentChapterIndex === -1) { togglePlayPause(); return; }
 
         stopWebSpeech();
         audioEl.pause();
+        const artist = book.narrator_name || "Hoài My (Trầm Ấm)";
+        const hasBookMp3 = Boolean(book.has_mp3 || book.has_audio);
         state.currentSlug = slug;
         state.currentChapterIndex = -1;
+        state.currentChapterHasMp3 = false;
+        state.currentBookHasMp3 = hasBookMp3;
+        state.currentChapterArtist = artist;
+        state.currentChapterBgm = false;
+        state.currentChapterDurLabel = book.total_duration || "00:00";
         state.pendingResumeSec = 0;
         if (getBookStatus(slug) === "unread") setBookStatus(slug, "listening");
 
         playerTitleEl.textContent = book.title;
-        playerSubEl.textContent = (book.author || "Tủ Sách Tinh Hoa") + " • Giọng đọc tiếng Việt đồng bộ";
+        playerSubEl.textContent = (hasBookMp3 ? "🎙️ MP3 • " : "") + artist + " • " + (book.author || "Tủ Sách Tinh Hoa");
         currentTimeLabelEl.textContent = "00:00";
-        durationLabelEl.textContent = "00:00";
+        durationLabelEl.textContent = book.total_duration || "00:00";
         seekSliderEl.value = 0;
 
-        const relMp3 = "./" + String(book.audio_file || ("audio/" + slug + ".mp3")).replace(/^\\.?\\//, "");
-        if (book.has_audio) {
+        const relMp3 = toWebAudioUrl(book.audio_url || book.audio_file || book.mp3_path || ("./audio/" + slug + ".mp3"));
+        if (hasBookMp3 && relMp3) {
+          audioEl.setAttribute("playsinline", "");
+          audioEl.setAttribute("webkit-playsinline", "true");
           audioEl.src = relMp3;
           audioEl.playbackRate = state.playbackRate;
+          audioEl.load();
           const playPromise = audioEl.play();
           state.isPlaying = true;
           updatePlayerUI();
           if (playPromise !== undefined) {
-            playPromise.catch(function () { startWebSpeechFallback(book); });
+            playPromise.catch(function (err) {
+              state.isPlaying = false;
+              playerSubEl.textContent = (err && err.name === "NotAllowedError")
+                ? ("▶ Chạm nút Phát để nghe MP3 • " + artist)
+                : ("⚠️ Lỗi tải MP3 • Chạm ▶ thử lại • " + artist);
+              updatePlayerUI();
+            });
           }
         } else {
           startWebSpeechFallback(book);
@@ -3436,21 +3529,82 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
         const ch = book.chapters[chIndex];
         const artist = book.narrator_name || "Hoài My (Trầm Ấm)";
+        const resolved = resolveChapterSources(ch);
+        const hasMp3 = resolved.hasMp3;
+        const primarySrc = resolved.primarySrc;
+        const lockedBadge = "🎙️ MP3 • " + artist + (ch.bgm_mixed ? " • Nhạc nền thiền 12%" : "");
+
         stopWebSpeech();
-        audioEl.pause();
         const switchingBookOrChapter = (state.currentSlug !== slug || state.currentChapterIndex !== chIndex);
         state.currentSlug = slug;
         state.currentChapterIndex = chIndex;
+        state.currentChapterHasMp3 = hasMp3;
+        state.currentBookHasMp3 = hasMp3;
+        state.currentChapterArtist = artist;
+        state.currentChapterBgm = Boolean(ch.bgm_mixed);
+        state.currentChapterDurLabel = ch.duration || "00:00";
         state.pendingResumeSec = Math.max(0, Number(resumeSec) || 0);
+        state.currentChapterCloudUrl = resolved.alternateSrc;
+        state.currentChapterTextFallback = ch.text_preview || book.audio_script || book.core_message || book.title;
+
+        // Kích hoạt phát âm thanh HTML5 MP3 đồng bộ ngay trong luồng click/touch (tối ưu iOS Safari & Android Chrome)
+        audioEl.pause();
+        if (hasMp3 && primarySrc) {
+          audioEl.setAttribute("playsinline", "");
+          audioEl.setAttribute("webkit-playsinline", "true");
+          audioEl.src = primarySrc;
+          audioEl.playbackRate = state.playbackRate;
+          audioEl.load();
+          const playPromise = audioEl.play();
+          state.isPlaying = true;
+          if (playPromise !== undefined) {
+            playPromise.catch(function (err) {
+              if (state.currentChapterCloudUrl) {
+                const retryUrl = state.currentChapterCloudUrl;
+                state.currentChapterCloudUrl = "";
+                audioEl.pause();
+                audioEl.src = retryUrl;
+                audioEl.load();
+                const retryP = audioEl.play();
+                if (retryP !== undefined) {
+                  retryP.catch(function (err2) {
+                    state.isPlaying = false;
+                    // TUYỆT ĐỐI KHÔNG tự nhảy sang "Đọc Web" khi tập đã có MP3
+                    if (state.activeAudiobookSlug === slug) {
+                      abNowModeLabelEl.textContent = (err2 && err2.name === "NotAllowedError")
+                        ? (lockedBadge + " • ▶ Chạm nút Phát")
+                        : (lockedBadge + " • ⚠️ Lỗi mạng, chạm ▶ thử lại");
+                    }
+                    playerSubEl.textContent = lockedBadge + " • " + state.currentChapterDurLabel;
+                    updatePlayerUI();
+                  });
+                }
+              } else {
+                state.isPlaying = false;
+                if (state.activeAudiobookSlug === slug) {
+                  abNowModeLabelEl.textContent = (err && err.name === "NotAllowedError")
+                    ? (lockedBadge + " • ▶ Chạm nút Phát")
+                    : (lockedBadge + " • ⚠️ Lỗi tải MP3, chạm ▶ thử lại");
+                }
+                playerSubEl.textContent = lockedBadge + " • " + state.currentChapterDurLabel;
+                updatePlayerUI();
+              }
+            });
+          }
+        } else {
+          audioEl.removeAttribute("src");
+          audioEl.load();
+          state.isPlaying = false;
+        }
+
         if (getBookStatus(slug) === "unread") setBookStatus(slug, "listening");
         saveAbProgress(slug, chIndex, state.pendingResumeSec, switchingBookOrChapter);
 
         const chLabel = ch.title || ("Tập " + (chIndex + 1));
         playerTitleEl.textContent = book.title + " — " + chLabel;
-        playerSubEl.textContent =
-          (ch.has_audio ? "🎙️ MP3 • " : "🔊 Đọc Web • ") + artist +
-          (ch.bgm_mixed ? " • Thiền 12%" : "") +
-          " • " + (ch.duration || "00:00");
+        playerSubEl.textContent = hasMp3
+          ? (lockedBadge + " • " + (ch.duration || "00:00"))
+          : ("🔊 Chưa có MP3 • " + artist + " • " + (ch.duration || "00:00"));
         currentTimeLabelEl.textContent = formatSeconds(state.pendingResumeSec);
         durationLabelEl.textContent = ch.duration || "00:00";
         seekSliderEl.value = 0;
@@ -3459,42 +3613,16 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           abNowChapterTitleEl.textContent = chLabel;
           abTotalTimeLabelEl.textContent = formatHMS(ch.duration_sec || 0);
           abCurrentTimeLabelEl.textContent = formatHMS(state.pendingResumeSec);
-          abNowModeLabelEl.textContent = ch.has_audio
-            ? ("🎙️ MP3 • " + artist + (ch.bgm_mixed ? " • Nhạc nền thiền 12%" : ""))
-            : ("🔊 Đọc Web (Dự phòng • " + artist + ")");
+          abNowModeLabelEl.textContent = hasMp3
+            ? ("⏳ Đang tải âm thanh • " + lockedBadge)
+            : ("🔊 Tập chưa có file MP3 (" + artist + ")");
+          if (abManualFallbackBtnEl) {
+            abManualFallbackBtnEl.style.display = hasMp3 ? "none" : "inline-flex";
+          }
           renderAudiobookChaptersList(book);
         }
 
-        const relMp3 = ch.audio_file ? ("./" + String(ch.audio_file).replace(/^\\.?\\//, "")) : "";
-        const cloudMp3 = ch.audio_cloud_url || "";
-        const isLocalProto = window.location.protocol === "file:" || /^(localhost|127\\.0\\.0\\.1)$/i.test(window.location.hostname || "");
-        const primarySrc = (!isLocalProto && META.audio_over_limit && cloudMp3) ? cloudMp3 : (relMp3 || cloudMp3);
-        state.currentChapterCloudUrl = (primarySrc === relMp3 && cloudMp3) ? cloudMp3 : "";
-        state.currentChapterTextFallback = ch.text_preview || book.audio_script || book.core_message || book.title;
-
-        if ((ch.has_audio && primarySrc) || primarySrc) {
-          audioEl.src = primarySrc;
-          audioEl.playbackRate = state.playbackRate;
-          const playPromise = audioEl.play();
-          state.isPlaying = true;
-          updatePlayerUI();
-          if (playPromise !== undefined) {
-            playPromise.catch(function () {
-              if (state.currentChapterCloudUrl) {
-                const retryUrl = state.currentChapterCloudUrl;
-                state.currentChapterCloudUrl = "";
-                audioEl.src = retryUrl;
-                audioEl.play().catch(function () {
-                  startWebSpeechFallback(book, state.currentChapterTextFallback, chLabel);
-                });
-              } else {
-                startWebSpeechFallback(book, state.currentChapterTextFallback, chLabel);
-              }
-            });
-          }
-        } else {
-          startWebSpeechFallback(book, state.currentChapterTextFallback, chLabel);
-        }
+        updatePlayerUI();
 
         if (modalEl.classList.contains("open")) {
           openKnowledgeModal(slug);
@@ -3535,13 +3663,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
       function renderAudiobookChaptersList(book) {
         const chapters = Array.isArray(book.chapters) ? book.chapters : [];
-        const readyCnt = chapters.filter((c) => c.has_audio).length;
+        const readyCnt = chapters.filter((c) => chapterHasMp3(c)).length;
         abChaptersCountBadgeEl.textContent = chapters.length + " tập (" + readyCnt + "/" + chapters.length + " MP3)";
 
         abChaptersListEl.innerHTML = chapters.map((ch, idx) => {
           const isCurrent = state.currentSlug === book.slug && state.currentChapterIndex === idx;
-          let badgeTxt = "🔊 Đọc Web";
-          if (ch.has_audio) {
+          const hasEpMp3 = chapterHasMp3(ch);
+          let badgeTxt = "🔊 Chưa có MP3";
+          if (hasEpMp3) {
             badgeTxt = "🎙️ MP3" + (ch.bgm_mixed ? " • Thiền 12%" : "");
           }
           return (
@@ -3589,19 +3718,27 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
         if (state.currentSlug !== slug || state.currentChapterIndex < 0) {
           const initCh = chapters[initIdx] || {};
+          const initHasMp3 = chapterHasMp3(initCh);
           abNowChapterTitleEl.textContent = initCh.title || "Chọn một tập để nghe";
           abCurrentTimeLabelEl.textContent = formatHMS(saved.currentTime || 0);
           abTotalTimeLabelEl.textContent = formatHMS(initCh.duration_sec || 0);
           abSeekSliderEl.value = 0;
           abNowModeLabelEl.textContent = saved.currentTime > 2
             ? ("⏱️ Tiếp tục từ " + formatHMS(saved.currentTime) + " • 🎙️ " + artist)
-            : (initCh.has_audio ? ("🎙️ MP3 • " + artist + (initCh.bgm_mixed ? " • Nhạc nền thiền 12%" : "")) : ("🔊 Đọc Web (Dự phòng • " + artist + ")"));
+            : (initHasMp3 ? ("🎙️ MP3 • " + artist + (initCh.bgm_mixed ? " • Nhạc nền thiền 12%" : "")) : ("🔊 Chưa có MP3 (" + artist + ")"));
+          if (abManualFallbackBtnEl) {
+            abManualFallbackBtnEl.style.display = initHasMp3 ? "none" : "inline-flex";
+          }
         } else {
           const activeCh = chapters[state.currentChapterIndex] || {};
+          const actHasMp3 = chapterHasMp3(activeCh);
           abNowChapterTitleEl.textContent = activeCh.title || book.title;
-          abNowModeLabelEl.textContent = activeCh.has_audio
+          abNowModeLabelEl.textContent = actHasMp3
             ? ("🎙️ MP3 • " + artist + (activeCh.bgm_mixed ? " • Nhạc nền thiền 12%" : ""))
-            : ("🔊 Đọc Web (Dự phòng • " + artist + ")");
+            : ("🔊 Chưa có MP3 (" + artist + ")");
+          if (abManualFallbackBtnEl) {
+            abManualFallbackBtnEl.style.display = actHasMp3 ? "none" : "inline-flex";
+          }
         }
 
         abSpeedSelectEl.value = String(state.playbackRate);
@@ -3645,10 +3782,25 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         }
         if (audioEl.paused) {
           audioEl.playbackRate = state.playbackRate;
+          if (!audioEl.src) {
+            const b = BOOKS.find((x) => x.slug === state.currentSlug);
+            if (b && Array.isArray(b.chapters) && b.chapters.length && state.currentChapterIndex >= 0) {
+              playBookChapter(b.slug, state.currentChapterIndex, state.pendingResumeSec || 0);
+              return;
+            }
+          }
           audioEl.play().then(function () { state.isPlaying = true; updatePlayerUI(); })
             .catch(function () {
+              if (state.currentChapterHasMp3 || state.currentBookHasMp3) {
+                state.isPlaying = false;
+                if (state.activeAudiobookSlug === state.currentSlug) {
+                  abNowModeLabelEl.textContent = "🎙️ MP3 • " + state.currentChapterArtist + " • ⚠️ Chạm ▶ thử lại";
+                }
+                updatePlayerUI();
+                return;
+              }
               const book = BOOKS.find((b) => b.slug === state.currentSlug);
-              if (book) startWebSpeechFallback(book);
+              if (book) startWebSpeechFallback(book, state.currentChapterTextFallback);
             });
         } else {
           audioEl.pause();
@@ -3899,11 +4051,51 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           audioEl.currentTime = Math.min(audioEl.duration, audioEl.currentTime + 15);
         }
       });
-      abSeekSliderEl.addEventListener("input", function () {
-        if (!state.usingWebSpeech && isFinite(audioEl.duration) && audioEl.duration > 0) {
-          audioEl.currentTime = (parseFloat(abSeekSliderEl.value) / 100) * audioEl.duration;
-        }
-      });
+      if (abManualFallbackBtnEl) {
+        abManualFallbackBtnEl.addEventListener("click", function () {
+          const slug = state.activeAudiobookSlug || state.currentSlug;
+          const book = BOOKS.find((b) => b.slug === slug);
+          if (!book) return;
+          const ch = (Array.isArray(book.chapters) && state.currentChapterIndex >= 0) ? book.chapters[state.currentChapterIndex] : null;
+          if (ch && chapterHasMp3(ch)) return;
+          startWebSpeechFallback(book, (ch && ch.text_preview) || state.currentChapterTextFallback, ch && ch.title);
+        });
+      }
+
+      function attachTouchSeekHandlers(sliderEl) {
+        if (!sliderEl) return;
+        const startScrub = function () { state.isScrubbing = true; };
+        const endScrub = function () {
+          if (!state.usingWebSpeech && isFinite(audioEl.duration) && audioEl.duration > 0) {
+            audioEl.currentTime = (parseFloat(sliderEl.value) / 100) * audioEl.duration;
+          }
+          state.isScrubbing = false;
+        };
+        sliderEl.addEventListener("touchstart", startScrub, { passive: true });
+        sliderEl.addEventListener("mousedown", startScrub);
+        sliderEl.addEventListener("touchmove", function () {
+          if (!state.usingWebSpeech && isFinite(audioEl.duration) && audioEl.duration > 0) {
+            const targetSec = (parseFloat(sliderEl.value) / 100) * audioEl.duration;
+            currentTimeLabelEl.textContent = formatSeconds(targetSec);
+            abCurrentTimeLabelEl.textContent = formatHMS(targetSec);
+          }
+        }, { passive: true });
+        sliderEl.addEventListener("input", function () {
+          if (!state.usingWebSpeech && isFinite(audioEl.duration) && audioEl.duration > 0) {
+            const targetSec = (parseFloat(sliderEl.value) / 100) * audioEl.duration;
+            audioEl.currentTime = targetSec;
+            currentTimeLabelEl.textContent = formatSeconds(targetSec);
+            abCurrentTimeLabelEl.textContent = formatHMS(targetSec);
+            if (sliderEl === abSeekSliderEl) seekSliderEl.value = sliderEl.value;
+            else abSeekSliderEl.value = sliderEl.value;
+          }
+        });
+        sliderEl.addEventListener("touchend", endScrub);
+        sliderEl.addEventListener("mouseup", endScrub);
+        sliderEl.addEventListener("change", endScrub);
+      }
+      attachTouchSeekHandlers(abSeekSliderEl);
+      attachTouchSeekHandlers(seekSliderEl);
       abSpeedSelectEl.addEventListener("change", function () {
         state.playbackRate = parseFloat(abSpeedSelectEl.value) || 1.0;
         speedSelectEl.value = String(state.playbackRate);
@@ -3987,20 +4179,40 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       });
 
       audioEl.addEventListener("loadedmetadata", function () {
-        durationLabelEl.textContent = formatSeconds(audioEl.duration);
-        abTotalTimeLabelEl.textContent = formatHMS(audioEl.duration);
-        if (state.pendingResumeSec > 1 && isFinite(audioEl.duration) && state.pendingResumeSec < audioEl.duration - 2) {
-          audioEl.currentTime = state.pendingResumeSec;
+        if (isFinite(audioEl.duration) && audioEl.duration > 0) {
+          durationLabelEl.textContent = formatSeconds(audioEl.duration);
+          abTotalTimeLabelEl.textContent = formatHMS(audioEl.duration);
+          if (state.pendingResumeSec > 1 && state.pendingResumeSec < audioEl.duration - 2) {
+            audioEl.currentTime = state.pendingResumeSec;
+          }
         }
         state.pendingResumeSec = 0;
       });
+      audioEl.addEventListener("playing", function () {
+        state.isPlaying = true;
+        if (state.currentChapterHasMp3 || state.currentBookHasMp3) {
+          const lockedBadge = "🎙️ MP3 • " + state.currentChapterArtist + (state.currentChapterBgm ? " • Nhạc nền thiền 12%" : "");
+          if (state.activeAudiobookSlug === state.currentSlug) {
+            abNowModeLabelEl.textContent = lockedBadge;
+          }
+          playerSubEl.textContent = lockedBadge + " • " + (state.currentChapterDurLabel || durationLabelEl.textContent || "00:00");
+        }
+        updatePlayerUI();
+      });
+      audioEl.addEventListener("waiting", function () {
+        if ((state.currentChapterHasMp3 || state.currentBookHasMp3) && state.activeAudiobookSlug === state.currentSlug) {
+          abNowModeLabelEl.textContent = "⏳ Đang tải âm thanh • 🎙️ MP3 • " + state.currentChapterArtist;
+        }
+      });
       audioEl.addEventListener("timeupdate", function () {
-        currentTimeLabelEl.textContent = formatSeconds(audioEl.currentTime);
-        abCurrentTimeLabelEl.textContent = formatHMS(audioEl.currentTime);
-        if (isFinite(audioEl.duration) && audioEl.duration > 0) {
-          const pct = (audioEl.currentTime / audioEl.duration) * 100;
-          seekSliderEl.value = pct;
-          abSeekSliderEl.value = pct;
+        if (!state.isScrubbing) {
+          currentTimeLabelEl.textContent = formatSeconds(audioEl.currentTime);
+          abCurrentTimeLabelEl.textContent = formatHMS(audioEl.currentTime);
+          if (isFinite(audioEl.duration) && audioEl.duration > 0) {
+            const pct = (audioEl.currentTime / audioEl.duration) * 100;
+            seekSliderEl.value = pct;
+            abSeekSliderEl.value = pct;
+          }
         }
         if (state.currentSlug && state.currentChapterIndex >= 0) {
           const now = Date.now();
@@ -4030,19 +4242,32 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           if (state.currentChapterCloudUrl) {
             const retryUrl = state.currentChapterCloudUrl;
             state.currentChapterCloudUrl = "";
+            audioEl.pause();
             audioEl.src = retryUrl;
+            audioEl.load();
             audioEl.play().catch(function () {
+              state.isPlaying = false;
+              if (state.currentChapterHasMp3 || state.currentBookHasMp3) {
+                if (state.activeAudiobookSlug === state.currentSlug) {
+                  abNowModeLabelEl.textContent = "🎙️ MP3 • " + state.currentChapterArtist + " • ⚠️ Lỗi kết nối MP3";
+                }
+                updatePlayerUI();
+                return;
+              }
               if (book) startWebSpeechFallback(book, state.currentChapterTextFallback);
             });
             return;
           }
+          // TUYỆT ĐỐI KHÔNG nhảy sang Đọc Web khi tập đã có file MP3
+          if (state.currentChapterHasMp3 || state.currentBookHasMp3) {
+            state.isPlaying = false;
+            if (state.activeAudiobookSlug === state.currentSlug) {
+              abNowModeLabelEl.textContent = "🎙️ MP3 • " + state.currentChapterArtist + " • ⚠️ Lỗi tải MP3 — Bấm ▶ thử lại";
+            }
+            updatePlayerUI();
+            return;
+          }
           if (book) startWebSpeechFallback(book, state.currentChapterTextFallback);
-        }
-      });
-
-      seekSliderEl.addEventListener("input", function () {
-        if (!state.usingWebSpeech && isFinite(audioEl.duration) && audioEl.duration > 0) {
-          audioEl.currentTime = (parseFloat(seekSliderEl.value) / 100) * audioEl.duration;
         }
       });
 
@@ -4160,17 +4385,22 @@ def build_web() -> None:
                         ch_mp3 = alt_mp3
                         rel_ch_audio = f"audio_chapters/{slug}/{fname}"
                 has_ch_mp3 = ch_mp3.exists() and ch_mp3.stat().st_size > 1024
-                cloud_url = ch.get("audio_cloud_url") or audio_cloud_map.get(rel_ch_audio, "")
+                web_rel_ch = f"./{rel_ch_audio}" if has_ch_mp3 else (ch.get("audio_url") or "")
+                cloud_url = ch.get("audio_cloud_url") or audio_cloud_map.get(rel_ch_audio) or audio_cloud_map.get(f"./{rel_ch_audio}", "")
                 tts_engine = ch.get("tts_engine") or ("edge_neural_expressive" if has_ch_mp3 else "")
-                ep_status = ch.get("status") or ("mp3_ready" if (has_ch_mp3 or bool(cloud_url)) else "pending")
+                ep_status = "mp3_ready" if (has_ch_mp3 or bool(cloud_url)) else (ch.get("status") or "pending")
+                has_any_mp3 = bool(has_ch_mp3 or cloud_url)
                 web_chapters.append({
                     "chapter_index": c_idx,
                     "chapter_number": c_idx,
                     "title": ch.get("title") or ch.get("episode_title") or ch.get("chapter_title") or f"Tập {c_idx}",
                     "file_name": fname,
-                    "audio_file": rel_ch_audio if has_ch_mp3 else "",
+                    "audio_url": web_rel_ch if has_ch_mp3 else "",
+                    "audio_file": web_rel_ch if has_ch_mp3 else "",
+                    "mp3_path": web_rel_ch if has_ch_mp3 else "",
                     "audio_cloud_url": cloud_url,
-                    "has_audio": has_ch_mp3 or bool(cloud_url),
+                    "has_mp3": has_any_mp3,
+                    "has_audio": has_any_mp3,
                     "status": ep_status,
                     "duration": ch.get("duration", "00:00"),
                     "duration_sec": ch.get("duration_sec", 0.0),
@@ -4185,17 +4415,26 @@ def build_web() -> None:
                     "text_preview": ch.get("text_preview") or split_preview_map.get(c_idx) or "",
                 })
         elif has_valid_mp3:
-            est_sec = max(30.0, float(book.get("total_audio_duration_sec") or 0.0) or round(mp3_file.stat().st_size / 8000.0, 1))
+            try:
+                from mutagen.mp3 import MP3 as _MutMP3
+                est_sec = float(_MutMP3(str(mp3_file)).info.length or 0.0)
+            except Exception:
+                est_sec = float(book.get("total_audio_duration_sec") or 0.0) or round(mp3_file.stat().st_size / 8000.0, 1)
+            est_sec = max(5.0, est_sec)
             m_i, s_i = divmod(int(round(est_sec)), 60)
             b_title = book.get("title") or slug
             rel_sum = f"audio/{slug}.mp3"
+            web_rel_sum = f"./{rel_sum}"
             web_chapters.append({
                 "chapter_index": 1,
                 "chapter_number": 1,
                 "title": f"{b_title} - Trọn Bộ (End)",
                 "file_name": f"{slug}.mp3",
-                "audio_file": rel_sum,
-                "audio_cloud_url": audio_cloud_map.get(rel_sum, ""),
+                "audio_url": web_rel_sum,
+                "audio_file": web_rel_sum,
+                "mp3_path": web_rel_sum,
+                "audio_cloud_url": audio_cloud_map.get(rel_sum) or audio_cloud_map.get(web_rel_sum, ""),
+                "has_mp3": True,
                 "has_audio": True,
                 "status": "mp3_ready",
                 "duration": f"{m_i:02d}:{s_i:02d}",
@@ -4243,8 +4482,11 @@ def build_web() -> None:
             "memorable_quotes": book.get("memorable_quotes") or (book.get("knowledge_card") or {}).get("memorable_quotes", []),
             "knowledge_card": book.get("knowledge_card", {}),
             "book_blueprint": book.get("book_blueprint") or (book.get("knowledge_card") or {}).get("book_blueprint") or {},
-            "audio_file": f"audio/{slug}.mp3",
-            "has_audio": has_valid_mp3,
+            "audio_url": f"./audio/{slug}.mp3" if has_valid_mp3 else "",
+            "audio_file": f"./audio/{slug}.mp3" if has_valid_mp3 else "",
+            "mp3_path": f"./audio/{slug}.mp3" if has_valid_mp3 else "",
+            "has_mp3": has_valid_mp3 or mp3_ch_count > 0,
+            "has_audio": has_valid_mp3 or mp3_ch_count > 0,
             "audio_voice": profile["voice_id"],
             "voice_id": profile["voice_id"],
             "voice_code": profile["voice_id"],

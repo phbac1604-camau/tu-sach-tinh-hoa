@@ -19,3 +19,14 @@ Thumbs.db
 books_raw.json
 data/books_raw.json
 audio_chapters/
+*.env
+*api_key*
+*secret*
+*token*.json
+work_audio/
+vendor/tessdata/
+frontend/dist/
+*.db
+*.db-*
+*.sqlite*
+*.onnx

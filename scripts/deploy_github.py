@@ -40,21 +40,32 @@ GITIGNORE_PATH = BASE_DIR / ".gitignore"
 NOJEKYLL_PATH = BASE_DIR / ".nojekyll"
 AUDIO_CHAPTERS_DIR = BASE_DIR / "audio_chapters"
 AUDIO_CLOUD_MAP_PATH = BASE_DIR / "data" / "audio_cloud_map.json"
-AUDIO_SIZE_LIMIT_MB = 450.0
+AUDIO_SIZE_LIMIT_MB = 750.0
 DRIVE_AUDIO_FOLDER_NAME = "TuSach_TinhHoa_Audio_Vbee"
 
 REQUIRED_IGNORE_ENTRIES = [
     ".venv/",
     ".env",
     ".env.*",
+    "*api_key*",
+    "*secret*",
     "credentials.json",
     "*credentials*.json",
+    "client_secret*.json",
     "token.json",
+    "*token*.json",
     "backup/",
     "temp_pdfs/",
+    "work_audio/",
     "models/",
     "pdfs/",
+    "vendor/tessdata/",
+    "frontend/dist/",
+    "*.db",
+    "*.db-*",
+    "*.sqlite*",
     "*.pdf",
+    "*.onnx",
 ]
 
 FORBIDDEN_STAGE_PATTERNS = [
@@ -239,19 +250,27 @@ def verify_gitignore_and_nojekyll() -> None:
     if total_mb > AUDIO_SIZE_LIMIT_MB:
         print(
             f"[INFO] audio_chapters/ đạt {total_mb:.1f} MB (> {AUDIO_SIZE_LIMIT_MB:.0f} MB) -> "
-            "Đồng bộ lên Google Drive & bỏ qua audio_chapters/ khỏi GitHub.",
+            "Đồng bộ lên GitHub Release CDN (audiobooks-cdn) & ẩn audio_chapters/ khỏi GitHub.",
             flush=True,
         )
-        sync_large_audio_to_google_drive()
+        try:
+            if str(SCRIPT_DIR) not in sys.path:
+                sys.path.insert(0, str(SCRIPT_DIR))
+            from mobile_audio_publisher import sync_audio_cdn_and_gitignore
+            sync_audio_cdn_and_gitignore()
+        except Exception as exc:
+            print(f"[WARN] Lỗi đồng bộ GitHub Releases CDN: {exc}", flush=True)
         if "audio_chapters/" not in required:
             required.append("audio_chapters/")
         try:
             if str(SCRIPT_DIR) not in sys.path:
                 sys.path.insert(0, str(SCRIPT_DIR))
+            from fix_audio_links import sync_and_fix_audio_links
             from build_web import build_web
+            sync_and_fix_audio_links()
             build_web()
         except Exception as exc:
-            print(f"[WARN] Không rebuild lại books_data.js sau khi đồng bộ Drive: {exc}", flush=True)
+            print(f"[WARN] Không rebuild lại books_data.js sau khi đồng bộ CDN: {exc}", flush=True)
 
     missing = [entry for entry in required if entry not in existing_lines]
     if missing:
