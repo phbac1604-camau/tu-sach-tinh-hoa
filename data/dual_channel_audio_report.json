@@ -1,0 +1,60 @@
+{
+  "bgm_tracks": [
+    {
+      "file": "bgm_thien_528hz.mp3",
+      "action": "normalized_128k_lufs16",
+      "valid": true,
+      "compliant": true,
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bit_rate": 128297,
+      "duration_sec": 30.0,
+      "has_xing": true,
+      "is_id3v23": true,
+      "size_bytes": 481114
+    },
+    {
+      "file": "bgm_thien_432hz.mp3",
+      "action": "normalized_128k_lufs16",
+      "valid": true,
+      "compliant": true,
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bit_rate": 128297,
+      "duration_sec": 30.0,
+      "has_xing": true,
+      "is_id3v23": true,
+      "size_bytes": 481114
+    }
+  ],
+  "audio_summary": {
+    "label": "AUDIO_SUMMARY",
+    "total": 241,
+    "already_compliant": 0,
+    "normalized": 241,
+    "errors": []
+  },
+  "audio_preview": {
+    "label": "AUDIO_PREVIEW",
+    "total": 1,
+    "already_compliant": 0,
+    "normalized": 1,
+    "errors": []
+  },
+  "audio_chapters": {
+    "label": "AUDIO_CHAPTERS",
+    "total": 261,
+    "already_compliant": 261,
+    "normalized": 0,
+    "errors": []
+  },
+  "links_sync": {
+    "total_books": 241,
+    "books_with_chapters": 45,
+    "books_full_mp3": 17,
+    "total_chapter_mp3_matched": 261
+  },
+  "summary_audio_updated": 241
+}

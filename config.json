@@ -114,5 +114,16 @@
                                                                                    "rate":  "+0%",
                                                                                    "narrator_name":  "Nam Minh (Năng Lượng)"
                                                                                }
-                                  }
+                                  },
+    "html5_audio_mixer":  {
+                              "mode":  "dual_channel_blob_registry",
+                              "enabled":  true,
+                              "codec_sample_rate":  44100,
+                              "bgm_ducking_enabled":  true,
+                              "autoplay_gesture_lock":  true,
+                              "cors_bypass_blob_url":  true,
+                              "channel_bgm_vol":  0.12,
+                              "codec_bitrate":  "128k",
+                              "channel_voice_vol":  1
+                          }
 }

@@ -1248,6 +1248,34 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
     .speed-select { border: 1px solid var(--border); background: var(--bg-surface); color: var(--text-primary); padding: 5px 8px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
     .autonext-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .bgm-mixer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+    .bgm-toggle-btn.active {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #059669;
+    }
+    html[data-theme="dark"] .bgm-toggle-btn.active { color: #6ee7b7; }
+    .bgm-vol-slider {
+      width: 68px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 4px;
+    }
+    .bgm-vol-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      min-width: 30px;
+      font-variant-numeric: tabular-nums;
+    }
 
     /* ==========================================================================
        Giao diện Sách Nói (Chuẩn mẫu RadioSach.Com)
@@ -1534,6 +1562,21 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 4px 10px;
       border-radius: 8px;
+    }
+    .ab-bgm-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+    .ab-bgm-slider {
+      width: 72px;
+      accent-color: #facc15;
+      cursor: pointer;
+      height: 4px;
     }
 
     .ab-chapters-head {
@@ -1894,6 +1937,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 <option value="30">⏰ Tắt sau 30p</option>
                 <option value="45">⏰ Tắt sau 45p</option>
               </select>
+              <span class="ab-bgm-pill" title="Kênh 2: Nhạc nền thiền Dual-Channel (0% - 30%)">
+                <button type="button" class="ab-ctrl-btn" id="abBgmToggleBtn" style="padding:2px 7px;border:none;background:transparent;">🪷 Thiền: Bật</button>
+                <input type="range" id="abBgmVolumeSlider" class="ab-bgm-slider" min="0" max="30" value="12" step="1" aria-label="Âm lượng nhạc nền thiền" />
+                <span id="abBgmVolumeLabel" style="font-size:0.75rem;font-weight:700;min-width:28px;">12%</span>
+              </span>
               <label class="ab-switch-label">
                 <input type="checkbox" id="abAutoNextCheckbox" checked />
                 <span id="abAutoReadStatusLabel">Tự động đọc liên hoàn: BẬT</span>
@@ -1910,13 +1958,15 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     </div>
   </div>
 
-  <!-- Thanh phát Audio cố định đáy màn hình -->
-  <footer class="audio-bar" aria-label="Trình phát âm thanh tóm tắt sách">
-    <audio id="htmlAudioPlayer" preload="metadata" playsinline webkit-playsinline="true" x-webkit-airplay="allow"></audio>
+  <!-- Thanh phát Audio Dual-Channel cố định đáy màn hình (Kênh 1 Voice + Kênh 2 BGM 12%) -->
+  <footer class="audio-bar" aria-label="Trình phát âm thanh Dual-Channel">
+    <audio id="ch-voice" preload="metadata" playsinline webkit-playsinline="true" x-webkit-airplay="allow"></audio>
+    <audio id="ch-bgm" loop preload="auto" playsinline webkit-playsinline="true"></audio>
+    <input type="file" id="localAudioFileInput" accept="audio/mpeg,audio/mp3,audio/*" hidden />
     <div class="audio-inner">
       <div class="track-info">
         <div class="track-title" id="playerTitle">Chọn một cuốn sách để nghe tóm tắt</div>
-        <div class="track-sub" id="playerSub">Đồng bộ 1 giọng Edge Neural truyền cảm duy nhất cho mỗi cuốn sách</div>
+        <div class="track-sub" id="playerSub">Đồng bộ Dual-Channel (Giọng đọc + Nhạc nền thiền 12%)</div>
       </div>
 
       <div class="player-center">
@@ -1935,7 +1985,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       </div>
 
       <div class="player-extra">
-        <label for="speedSelect" style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">Tốc độ:</label>
+        <span class="bgm-mixer-pill" title="Kênh 2: Nhạc nền thiền (0% - 30%, tự hạ 12% khi có giọng đọc)">
+          <button type="button" class="ctrl-btn bgm-toggle-btn active" id="bgmToggleBtn">🪷 Thiền: Bật</button>
+          <input type="range" id="bgmVolumeSlider" class="bgm-vol-slider" min="0" max="30" value="12" step="1" aria-label="Âm lượng nhạc nền thiền" />
+          <span class="bgm-vol-label" id="bgmVolumeLabel">12%</span>
+        </span>
         <select id="speedSelect" class="speed-select" aria-label="Tốc độ phát">
           <option value="0.8">0.8x</option>
           <option value="1" selected>1.0x</option>
@@ -1945,6 +1999,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         </select>
         <button type="button" class="ctrl-btn autonext-btn active" id="autoNextBtn" title="Tự động phát cuốn tiếp theo khi hết bài">
           🔁 Tự chuyển: Bật
+        </button>
+        <button type="button" class="ctrl-btn" id="pickLocalMp3Btn" title="Chọn file MP3 trực tiếp từ bộ nhớ máy qua Blob URL (Zero-CORS)">
+          📂 MP3
         </button>
       </div>
     </div>
@@ -1983,6 +2040,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const LS_PER_PAGE = "tusach_per_page_v1";
       const LS_APPS_SCRIPT = "tusach_apps_script_url_v1";
       const LS_AB_PROGRESS = "tusach_audiobook_progress_v1";
+      const LS_BGM_ENABLED = "tusach_bgm_enabled_v1";
+      const LS_BGM_VOL = "tusach_bgm_volume_v1";
 
       function safeGetStorage(key, fallback) {
         try { const v = localStorage.getItem(key); return v !== null ? v : fallback; }
@@ -2098,7 +2157,17 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const paginationBottomEl = document.getElementById("paginationBottom");
       const booksGridEl = document.getElementById("booksGrid");
 
-      const audioEl = document.getElementById("htmlAudioPlayer");
+      const chVoiceEl = document.getElementById("ch-voice");
+      const chBgmEl = document.getElementById("ch-bgm");
+      const audioEl = chVoiceEl;
+      const localAudioFileInputEl = document.getElementById("localAudioFileInput");
+      const bgmToggleBtnEl = document.getElementById("bgmToggleBtn");
+      const bgmVolumeSliderEl = document.getElementById("bgmVolumeSlider");
+      const bgmVolumeLabelEl = document.getElementById("bgmVolumeLabel");
+      const abBgmToggleBtnEl = document.getElementById("abBgmToggleBtn");
+      const abBgmVolumeSliderEl = document.getElementById("abBgmVolumeSlider");
+      const abBgmVolumeLabelEl = document.getElementById("abBgmVolumeLabel");
+      const pickLocalMp3BtnEl = document.getElementById("pickLocalMp3Btn");
       const playerTitleEl = document.getElementById("playerTitle");
       const playerSubEl = document.getElementById("playerSub");
       const playPauseBtnEl = document.getElementById("playPauseBtn");
@@ -2111,6 +2180,411 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const durationLabelEl = document.getElementById("durationLabel");
       const speedSelectEl = document.getElementById("speedSelect");
       const autoNextBtnEl = document.getElementById("autoNextBtn");
+
+      /* ==========================================================================
+         Blob URL Registry & HTML5 Dual-Channel Audio Mixer (Voice + BGM 12%)
+         ========================================================================== */
+      class BlobAudioRegistry {
+        constructor() {
+          this.map = new Map();
+          this._onUnload = () => this.revokeAll();
+          window.addEventListener("beforeunload", this._onUnload);
+          window.addEventListener("pagehide", this._onUnload);
+        }
+
+        register(key, blob) {
+          this.revoke(key);
+          const url = URL.createObjectURL(blob);
+          this.map.set(String(key), {
+            url,
+            size: blob && blob.size ? Number(blob.size) : 0,
+            type: (blob && blob.type) || "audio/mpeg",
+            createdAt: Date.now()
+          });
+          return url;
+        }
+
+        registerLocalFile(key, file) {
+          return this.register(key, file);
+        }
+
+        get(key) {
+          const entry = this.map.get(String(key));
+          return entry ? entry.url : "";
+        }
+
+        has(key) {
+          return this.map.has(String(key));
+        }
+
+        revoke(key) {
+          const k = String(key);
+          const entry = this.map.get(k);
+          if (entry && entry.url) {
+            try { URL.revokeObjectURL(entry.url); } catch (_) {}
+          }
+          this.map.delete(k);
+        }
+
+        revokeByPrefix(prefix, keepKey) {
+          const p = String(prefix);
+          for (const k of Array.from(this.map.keys())) {
+            if (k.startsWith(p) && k !== String(keepKey || "")) {
+              this.revoke(k);
+            }
+          }
+        }
+
+        revokeAll() {
+          for (const k of Array.from(this.map.keys())) {
+            this.revoke(k);
+          }
+        }
+
+        size() {
+          return this.map.size;
+        }
+
+        isSameOriginHttp(url) {
+          if (!url || window.location.protocol === "file:") return false;
+          try {
+            const parsed = new URL(url, window.location.href);
+            return (parsed.protocol === "http:" || parsed.protocol === "https:") && parsed.origin === window.location.origin;
+          } catch (_) {
+            return false;
+          }
+        }
+
+        async fetchAndRegisterBlob(key, url) {
+          if (!url || window.location.protocol === "file:") return "";
+          if (!this.isSameOriginHttp(url)) return "";
+          const existing = this.get(key);
+          if (existing) return existing;
+          try {
+            const resp = await fetch(url, { mode: "cors", cache: "default" });
+            if (!resp.ok) return "";
+            const blob = await resp.blob();
+            return this.register(key, blob);
+          } catch (_) {
+            return "";
+          }
+        }
+
+        resolvePlaybackUrl(key, primaryUrl, fallbackUrl) {
+          const cached = this.get(key);
+          if (cached) {
+            return { url: cached, isBlob: true, rawUrl: primaryUrl || fallbackUrl || "" };
+          }
+          return { url: primaryUrl || fallbackUrl || "", isBlob: false, rawUrl: primaryUrl || fallbackUrl || "" };
+        }
+      }
+
+      class DualChannelAudioMixer {
+        constructor(voiceEl, bgmEl, registry, bgmTracks) {
+          this.voiceEl = voiceEl;
+          this.bgmEl = bgmEl;
+          this.registry = registry;
+          this.bgmTracks = Array.isArray(bgmTracks) && bgmTracks.length
+            ? bgmTracks
+            : ["./bgm/bgm_thien_528hz.mp3", "./bgm/bgm_thien_432hz.mp3"];
+          this.currentBgmIdx = 0;
+          this.bgmEnabled = safeGetStorage(LS_BGM_ENABLED, "1") !== "0";
+          const storedVol = parseFloat(safeGetStorage(LS_BGM_VOL, "0.12"));
+          this.bgmBaseVolume = Number.isFinite(storedVol) ? Math.min(0.30, Math.max(0.0, storedVol)) : 0.12;
+          this.unlocked = false;
+          this.hasVoiceSession = false;
+          this.isSwitching = false;
+          this.fadeRafId = 0;
+          this.SILENT_WAV_URI = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+
+          this._prepareInitialBgmSource();
+          this.syncBgmControlsUI();
+          this._bindFirstGestureUnlock();
+        }
+
+        _bindFirstGestureUnlock() {
+          const onFirstGesture = () => {
+            this.unlockAllAudioChannels(false);
+          };
+          window.addEventListener("pointerdown", onFirstGesture, { capture: true, once: true, passive: true });
+          window.addEventListener("keydown", onFirstGesture, { capture: true, once: true, passive: true });
+        }
+
+        getActiveBgmRawUrl() {
+          return this.bgmTracks[this.currentBgmIdx % this.bgmTracks.length] || "./bgm/bgm_thien_528hz.mp3";
+        }
+
+        _prepareInitialBgmSource() {
+          const rawBgm = this.getActiveBgmRawUrl();
+          if (this.bgmEl && !this.bgmEl.getAttribute("src")) {
+            this.bgmEl.src = rawBgm;
+            try { this.bgmEl.volume = this.bgmBaseVolume; } catch (_) {}
+          }
+          if (this.registry.isSameOriginHttp(rawBgm)) {
+            this.registry.fetchAndRegisterBlob("bgm:" + rawBgm, rawBgm).then((blobUrl) => {
+              if (blobUrl && this.bgmEl && this.bgmEl.paused && !this.bgmEl.currentTime) {
+                this.bgmEl.src = blobUrl;
+              }
+            });
+          }
+        }
+
+        _primeElement(el, keepSrc) {
+          if (!el) return;
+          const hadSrc = Boolean(el.getAttribute("src"));
+          const primeSrc = hadSrc ? el.getAttribute("src") : (keepSrc || this.SILENT_WAV_URI);
+          if (!hadSrc) {
+            el.src = primeSrc;
+          }
+          const prevVol = el.volume;
+          try { el.volume = 0; } catch (_) {}
+          try {
+            const p = el.play();
+            if (p && typeof p.then === "function") {
+              p.then(() => {
+                if (el === this.voiceEl) {
+                  if (!this.hasVoiceSession && !hadSrc && el.src === primeSrc) {
+                    el.pause();
+                    try { el.currentTime = 0; } catch (_) {}
+                  }
+                } else if (!this.hasVoiceSession) {
+                  el.pause();
+                  try { el.currentTime = 0; } catch (_) {}
+                }
+                try { el.volume = (el === this.bgmEl) ? this.bgmBaseVolume : prevVol; } catch (_) {}
+              }).catch(() => {
+                try { el.volume = (el === this.bgmEl) ? this.bgmBaseVolume : prevVol; } catch (_) {}
+              });
+            }
+          } catch (_) {
+            try { el.volume = (el === this.bgmEl) ? this.bgmBaseVolume : prevVol; } catch (_) {}
+          }
+        }
+
+        unlockAllAudioChannels(skipVoiceChannel) {
+          if (this.unlocked && skipVoiceChannel) return;
+          this.unlocked = true;
+          if (!skipVoiceChannel && this.voiceEl && this.voiceEl.paused && !this.voiceEl.getAttribute("src")) {
+            this._primeElement(this.voiceEl, this.SILENT_WAV_URI);
+          }
+          if (this.bgmEl && this.bgmEl.paused) {
+            const rawBgm = this.getActiveBgmRawUrl();
+            const bgmSrc = this.registry.get("bgm:" + rawBgm) || this.bgmEl.getAttribute("src") || rawBgm;
+            this._primeElement(this.bgmEl, bgmSrc);
+          }
+        }
+
+        getElevatedDuckVolume() {
+          if (!this.bgmEnabled || this.bgmBaseVolume <= 0) return 0;
+          return Math.min(0.30, Math.max(0.18, Math.round(this.bgmBaseVolume * 150) / 100));
+        }
+
+        isVoicePlaying() {
+          return Boolean(this.voiceEl && !this.voiceEl.paused && !this.voiceEl.ended);
+        }
+
+        rampBgmVolume(targetVol, durationMs, onComplete) {
+          if (!this.bgmEl) return;
+          const clampedTarget = Math.min(0.30, Math.max(0, Number(targetVol) || 0));
+          if (this.fadeRafId) {
+            cancelAnimationFrame(this.fadeRafId);
+            this.fadeRafId = 0;
+          }
+          let startVol = 0;
+          try { startVol = Number(this.bgmEl.volume) || 0; } catch (_) { startVol = clampedTarget; }
+          if (!durationMs || Math.abs(clampedTarget - startVol) < 0.004) {
+            try { this.bgmEl.volume = clampedTarget; } catch (_) {}
+            if (typeof onComplete === "function") onComplete();
+            return;
+          }
+          const t0 = performance.now();
+          const step = (now) => {
+            const prog = Math.min(1, (now - t0) / durationMs);
+            const eased = prog < 0.5 ? 2 * prog * prog : 1 - Math.pow(-2 * prog + 2, 2) / 2;
+            const nextV = startVol + (clampedTarget - startVol) * eased;
+            try { this.bgmEl.volume = Math.min(0.30, Math.max(0, nextV)); } catch (_) {}
+            if (prog < 1) {
+              this.fadeRafId = requestAnimationFrame(step);
+            } else {
+              this.fadeRafId = 0;
+              if (typeof onComplete === "function") onComplete();
+            }
+          };
+          this.fadeRafId = requestAnimationFrame(step);
+        }
+
+        ensureBgmSourceReady() {
+          if (!this.bgmEl) return "";
+          const rawBgm = this.getActiveBgmRawUrl();
+          const cached = this.registry.get("bgm:" + rawBgm);
+          const chosen = cached || rawBgm;
+          if (!this.bgmEl.getAttribute("src") || this.bgmEl.getAttribute("src") === this.SILENT_WAV_URI) {
+            this.bgmEl.src = chosen;
+            this.bgmEl.load();
+          }
+          return chosen;
+        }
+
+        syncBgmWithVoicePlay() {
+          this.hasVoiceSession = true;
+          this.isSwitching = false;
+          if (!this.bgmEl || !this.bgmEnabled || this.bgmBaseVolume <= 0) return;
+          this.ensureBgmSourceReady();
+          try { this.bgmEl.volume = this.bgmBaseVolume; } catch (_) {}
+          if (this.bgmEl.paused) {
+            const p = this.bgmEl.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          } else {
+            this.rampBgmVolume(this.bgmBaseVolume, 320);
+          }
+        }
+
+        onVoicePlaying() {
+          this.hasVoiceSession = true;
+          this.isSwitching = false;
+          if (!this.bgmEl || !this.bgmEnabled || this.bgmBaseVolume <= 0) return;
+          this.ensureBgmSourceReady();
+          if (this.bgmEl.paused) {
+            try { this.bgmEl.volume = this.bgmBaseVolume; } catch (_) {}
+            const p = this.bgmEl.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          } else {
+            // Audio Ducking mượt mà xuống mức nền 12% khi giọng đọc bắt đầu
+            this.rampBgmVolume(this.bgmBaseVolume, 320);
+          }
+        }
+
+        onVoicePausedOrSwitching() {
+          if (!this.bgmEl || !this.bgmEnabled || !this.hasVoiceSession || this.bgmBaseVolume <= 0) return;
+          if (!this.bgmEl.paused) {
+            // Audio Ducking nâng nhẹ nhạc nền khi tạm dừng hoặc chuyển tập
+            this.rampBgmVolume(this.getElevatedDuckVolume(), 360);
+          }
+        }
+
+        onBookOrPreviewEnded() {
+          this.isSwitching = false;
+          if (!this.bgmEl || this.bgmEl.paused) return;
+          this.rampBgmVolume(0, 420, () => {
+            if (!this.isVoicePlaying()) {
+              this.bgmEl.pause();
+            }
+          });
+        }
+
+        setSwitching(flag) {
+          this.isSwitching = Boolean(flag);
+          if (flag) this.onVoicePausedOrSwitching();
+        }
+
+        playVoiceDirect(playKey, primaryUrl, fallbackUrl, playbackRate) {
+          this.unlockAllAudioChannels(true);
+          this.hasVoiceSession = true;
+          this.registry.revokeByPrefix("voice:", playKey);
+
+          const resolved = this.registry.resolvePlaybackUrl(playKey, primaryUrl, fallbackUrl);
+          const chosenUrl = resolved.url;
+          this.voiceEl.pause();
+          this.voiceEl.setAttribute("playsinline", "");
+          this.voiceEl.setAttribute("webkit-playsinline", "true");
+          this.voiceEl.src = chosenUrl;
+          this.voiceEl.volume = 1.0;
+          this.voiceEl.playbackRate = playbackRate || 1.0;
+          this.voiceEl.load();
+          const playPromise = this.voiceEl.play();
+          this.syncBgmWithVoicePlay();
+
+          if (!resolved.isBlob && this.registry.isSameOriginHttp(chosenUrl)) {
+            this.registry.fetchAndRegisterBlob(playKey, chosenUrl);
+          }
+          return { playPromise, resolved };
+        }
+
+        toggleBgm() {
+          this.unlockAllAudioChannels(true);
+          this.bgmEnabled = !this.bgmEnabled;
+          safeSetStorage(LS_BGM_ENABLED, this.bgmEnabled ? "1" : "0");
+          if (!this.bgmEnabled) {
+            if (this.bgmEl) {
+              this.rampBgmVolume(0, 220, () => {
+                if (!this.bgmEnabled) this.bgmEl.pause();
+              });
+            }
+          } else if (this.bgmEl) {
+            this.ensureBgmSourceReady();
+            const targetVol = this.isVoicePlaying() ? this.bgmBaseVolume : this.getElevatedDuckVolume();
+            try { this.bgmEl.volume = targetVol; } catch (_) {}
+            const p = this.bgmEl.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          }
+          this.syncBgmControlsUI();
+          return this.bgmEnabled;
+        }
+
+        setBgmVolumePercent(pct) {
+          const clampedPct = Math.min(30, Math.max(0, Math.round(Number(pct) || 0)));
+          this.bgmBaseVolume = Number((clampedPct / 100).toFixed(2));
+          safeSetStorage(LS_BGM_VOL, String(this.bgmBaseVolume));
+          if (this.bgmEl && !this.bgmEl.paused) {
+            const target = this.isVoicePlaying() ? this.bgmBaseVolume : this.getElevatedDuckVolume();
+            this.rampBgmVolume(target, 120);
+          }
+          this.syncBgmControlsUI();
+        }
+
+        rotateNextBgmTrack() {
+          if (this.bgmTracks.length <= 1) return;
+          this.currentBgmIdx = (this.currentBgmIdx + 1) % this.bgmTracks.length;
+          const rawBgm = this.getActiveBgmRawUrl();
+          const chosen = this.registry.get("bgm:" + rawBgm) || rawBgm;
+          if (this.bgmEl) {
+            const wasPlaying = !this.bgmEl.paused;
+            this.bgmEl.src = chosen;
+            this.bgmEl.load();
+            if (wasPlaying && this.bgmEnabled) {
+              const p = this.bgmEl.play();
+              if (p && typeof p.catch === "function") p.catch(() => {});
+            }
+          }
+        }
+
+        syncBgmControlsUI() {
+          const pct = Math.round(this.bgmBaseVolume * 100);
+          const labelTxt = this.bgmEnabled ? "🪷 Thiền: Bật" : "🔇 Thiền: Tắt";
+          if (bgmToggleBtnEl) {
+            bgmToggleBtnEl.classList.toggle("active", this.bgmEnabled);
+            bgmToggleBtnEl.textContent = labelTxt;
+          }
+          if (abBgmToggleBtnEl) {
+            abBgmToggleBtnEl.textContent = labelTxt;
+          }
+          if (bgmVolumeSliderEl) bgmVolumeSliderEl.value = String(pct);
+          if (abBgmVolumeSliderEl) abBgmVolumeSliderEl.value = String(pct);
+          if (bgmVolumeLabelEl) bgmVolumeLabelEl.textContent = pct + "%";
+          if (abBgmVolumeLabelEl) abBgmVolumeLabelEl.textContent = pct + "%";
+        }
+
+        getState() {
+          const voiceVol = this.voiceEl ? this.voiceEl.volume : 0;
+          const bgmVol = this.bgmEl ? this.bgmEl.volume : 0;
+          return {
+            unlocked: this.unlocked,
+            bgmEnabled: this.bgmEnabled,
+            bgmBaseVolume: this.bgmBaseVolume,
+            voiceSrc: this.voiceEl ? (this.voiceEl.currentSrc || this.voiceEl.src || "") : "",
+            voicePaused: this.voiceEl ? this.voiceEl.paused : true,
+            voiceVolume: voiceVol,
+            bgmSrc: this.bgmEl ? (this.bgmEl.currentSrc || this.bgmEl.src || "") : "",
+            bgmPaused: this.bgmEl ? this.bgmEl.paused : true,
+            bgmVolume: Number(bgmVol.toFixed(3)),
+            blobCount: this.registry.size()
+          };
+        }
+      }
+
+      const blobRegistry = new BlobAudioRegistry();
+      const dualMixer = new DualChannelAudioMixer(chVoiceEl, chBgmEl, blobRegistry, META.bgm_tracks);
+      window.TuSachAudio = { blobRegistry, dualMixer };
 
       const abModalEl = document.getElementById("audiobookModal");
       const abNavCategoryEl = document.getElementById("abNavCategory");
@@ -3404,9 +3878,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       }
 
       function scheduleNextEpisodeAdvance(curSlug, curIdx) {
-        if (!state.autoNext) return;
+        if (!state.autoNext) {
+          dualMixer.onBookOrPreviewEnded();
+          return;
+        }
         const curBook = BOOKS.find((b) => b.slug === curSlug);
         if (curBook && Array.isArray(curBook.chapters) && curIdx >= 0 && curIdx + 1 < curBook.chapters.length) {
+          dualMixer.setSwitching(true);
           const nextCh = curBook.chapters[curIdx + 1];
           if (chapterHasMp3(nextCh)) {
             playBookChapter(curSlug, curIdx + 1, 0);
@@ -3420,6 +3898,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             playBookChapter(curSlug, curIdx + 1, 0);
           }, 800);
         } else {
+          dualMixer.onBookOrPreviewEnded();
           state.currentChapterIndex = -1;
           updatePlayerUI();
           if (state.activeAudiobookSlug === curSlug) {
@@ -3548,12 +4027,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
         const relMp3 = toWebAudioUrl(book.audio_url || book.audio_file || book.mp3_path || ("./audio/" + slug + ".mp3"));
         if (hasBookMp3 && relMp3) {
-          audioEl.setAttribute("playsinline", "");
-          audioEl.setAttribute("webkit-playsinline", "true");
-          audioEl.src = relMp3;
-          audioEl.playbackRate = state.playbackRate;
-          audioEl.load();
-          const playPromise = audioEl.play();
+          const playRes = dualMixer.playVoiceDirect("voice:summary:" + slug, relMp3, "", state.playbackRate);
+          const playPromise = playRes.playPromise;
           state.isPlaying = true;
           updatePlayerUI();
           if (playPromise !== undefined) {
@@ -3580,10 +4055,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         const resolved = resolveChapterSources(ch);
         const hasMp3 = resolved.hasMp3;
         const primarySrc = resolved.primarySrc;
-        const lockedBadge = "🎙️ MP3 • " + artist + (ch.bgm_mixed ? " • Nhạc nền thiền 12%" : "");
+        const lockedBadge = "🎙️ MP3 • " + artist + " • Nhạc nền thiền " + Math.round(dualMixer.bgmBaseVolume * 100) + "%";
 
         stopWebSpeech();
         const switchingBookOrChapter = (state.currentSlug !== slug || state.currentChapterIndex !== chIndex);
+        if (switchingBookOrChapter) dualMixer.setSwitching(true);
         state.currentSlug = slug;
         state.currentChapterIndex = chIndex;
         state.currentChapterHasMp3 = hasMp3;
@@ -3595,15 +4071,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         state.currentChapterCloudUrl = resolved.alternateSrc;
         state.currentChapterTextFallback = ch.text_preview || book.audio_script || book.core_message || book.title;
 
-        // Kích hoạt phát âm thanh HTML5 MP3 đồng bộ ngay trong luồng click/touch (tối ưu iOS Safari & Android Chrome)
+        // Kích hoạt phát âm thanh Dual-Channel đồng bộ ngay trong luồng click/touch (tối ưu iOS Safari & Android Chrome)
         audioEl.pause();
         if (hasMp3 && primarySrc) {
-          audioEl.setAttribute("playsinline", "");
-          audioEl.setAttribute("webkit-playsinline", "true");
-          audioEl.src = primarySrc;
-          audioEl.playbackRate = state.playbackRate;
-          audioEl.load();
-          const playPromise = audioEl.play();
+          const chKey = "voice:chapter:" + slug + ":" + chIndex;
+          const playRes = dualMixer.playVoiceDirect(chKey, primarySrc, resolved.alternateSrc, state.playbackRate);
+          const playPromise = playRes.playPromise;
           state.isPlaying = true;
           if (playPromise !== undefined) {
             playPromise.catch(function (err) {
@@ -3868,12 +4341,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         state.currentChapterCloudUrl = srcInfo.alternateSrc;
         state.currentChapterTextFallback = "";
 
-        audioEl.setAttribute("playsinline", "");
-        audioEl.setAttribute("webkit-playsinline", "true");
-        audioEl.src = srcInfo.primarySrc;
-        audioEl.playbackRate = state.playbackRate;
-        audioEl.load();
-        const playPromise = audioEl.play();
+        const playRes = dualMixer.playVoiceDirect("voice:preview", srcInfo.primarySrc, srcInfo.alternateSrc, state.playbackRate);
+        const playPromise = playRes.playPromise;
         state.isPlaying = true;
         playerTitleEl.textContent = "Mẫu nghe thử: Giọng đọc Hoài My (-16 LUFS)";
         playerSubEl.textContent = "🎙️ MP3 • " + (META.preview_voice || "vi-VN-HoaiMyNeural") + " • " + durTxt;
@@ -3912,9 +4381,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           if (first) playBookBySlug(first.slug);
           return;
         }
-        if (state.currentSlug === "__preview__") {
+        if (state.currentSlug === "__preview__" || state.currentSlug === "__local_blob__") {
+          dualMixer.unlockAllAudioChannels(true);
           if (audioEl.paused) {
             audioEl.playbackRate = state.playbackRate;
+            dualMixer.syncBgmWithVoicePlay();
             audioEl.play().then(function () { state.isPlaying = true; updatePlayerUI(); }).catch(function () {
               state.isPlaying = false;
               updatePlayerUI();
@@ -3941,6 +4412,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           return;
         }
         if (audioEl.paused) {
+          dualMixer.unlockAllAudioChannels(true);
           audioEl.playbackRate = state.playbackRate;
           if (!audioEl.src) {
             const b = BOOKS.find((x) => x.slug === state.currentSlug);
@@ -3949,6 +4421,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               return;
             }
           }
+          dualMixer.syncBgmWithVoicePlay();
           audioEl.play().then(function () { state.isPlaying = true; updatePlayerUI(); })
             .catch(function () {
               if (state.currentChapterHasMp3 || state.currentBookHasMp3) {
@@ -4357,13 +4830,18 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       audioEl.addEventListener("durationchange", syncAudioMetadataUI);
       audioEl.addEventListener("playing", function () {
         state.isPlaying = true;
+        dualMixer.onVoicePlaying();
         if (state.currentSlug === "__preview__") {
-          playerSubEl.textContent = "🎙️ MP3 • " + (META.preview_voice || "vi-VN-HoaiMyNeural") + " • " + (state.currentChapterDurLabel || META.preview_duration || "00:30");
+          playerSubEl.textContent = "🎙️ MP3 • " + (META.preview_voice || "vi-VN-HoaiMyNeural") + " • Nhạc nền thiền " + Math.round(dualMixer.bgmBaseVolume * 100) + "%";
+          updatePlayerUI();
+          return;
+        }
+        if (state.currentSlug === "__local_blob__") {
           updatePlayerUI();
           return;
         }
         if (state.currentChapterHasMp3 || state.currentBookHasMp3) {
-          const lockedBadge = "🎙️ MP3 • " + state.currentChapterArtist + (state.currentChapterBgm ? " • Nhạc nền thiền 12%" : "");
+          const lockedBadge = "🎙️ MP3 • " + state.currentChapterArtist + (dualMixer.bgmEnabled ? (" • Thiền " + Math.round(dualMixer.bgmBaseVolume * 100) + "%") : "");
           if (state.activeAudiobookSlug === state.currentSlug) {
             abNowModeLabelEl.textContent = lockedBadge;
           }
@@ -4372,6 +4850,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         updatePlayerUI();
       });
       audioEl.addEventListener("waiting", function () {
+        dualMixer.onVoicePausedOrSwitching();
         if ((state.currentChapterHasMp3 || state.currentBookHasMp3) && state.activeAudiobookSlug === state.currentSlug) {
           abNowModeLabelEl.textContent = "⏳ Đang tải âm thanh • 🎙️ MP3 • " + state.currentChapterArtist;
         }
@@ -4386,7 +4865,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             abSeekSliderEl.value = pct;
           }
         }
-        if (state.currentSlug && state.currentSlug !== "__preview__" && state.currentChapterIndex >= 0) {
+        if (state.currentSlug && state.currentSlug !== "__preview__" && state.currentSlug !== "__local_blob__" && state.currentChapterIndex >= 0) {
           const now = Date.now();
           if (now - state.lastSavedProgressAt > 1500) {
             state.lastSavedProgressAt = now;
@@ -4395,12 +4874,17 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         }
       });
       audioEl.addEventListener("pause", function () {
-        if (!state.usingWebSpeech && !audioEl.ended) { state.isPlaying = false; updatePlayerUI(); }
+        if (!state.usingWebSpeech && !audioEl.ended) {
+          dualMixer.onVoicePausedOrSwitching();
+          state.isPlaying = false;
+          updatePlayerUI();
+        }
       });
       audioEl.addEventListener("play", function () { state.isPlaying = true; updatePlayerUI(); });
       audioEl.addEventListener("ended", function () {
         state.isPlaying = false;
-        if (state.currentSlug === "__preview__") {
+        if (state.currentSlug === "__preview__" || state.currentSlug === "__local_blob__") {
+          dualMixer.onBookOrPreviewEnded();
           seekSliderEl.value = 0;
           currentTimeLabelEl.textContent = "00:00";
           updatePlayerUI();
@@ -4410,6 +4894,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           scheduleNextEpisodeAdvance(state.currentSlug, state.currentChapterIndex);
           return;
         }
+        dualMixer.onBookOrPreviewEnded();
         state.currentChapterIndex = -1;
         updatePlayerUI();
         if (state.autoNext) playAdjacentTrack(1);
@@ -4473,6 +4958,48 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         syncAutoNextButton();
       });
 
+      /* Dual-Channel BGM & File API Blob URL Controls */
+      [bgmToggleBtnEl, abBgmToggleBtnEl].forEach(function (btn) {
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+          dualMixer.toggleBgm();
+        });
+      });
+      [bgmVolumeSliderEl, abBgmVolumeSliderEl].forEach(function (sl) {
+        if (!sl) return;
+        const onVolInput = function () { dualMixer.setBgmVolumePercent(sl.value); };
+        sl.addEventListener("input", onVolInput);
+        sl.addEventListener("change", onVolInput);
+      });
+      if (pickLocalMp3BtnEl && localAudioFileInputEl) {
+        pickLocalMp3BtnEl.addEventListener("click", function () {
+          localAudioFileInputEl.value = "";
+          localAudioFileInputEl.click();
+        });
+        localAudioFileInputEl.addEventListener("change", function () {
+          const file = localAudioFileInputEl.files && localAudioFileInputEl.files[0];
+          if (!file) return;
+          stopWebSpeech();
+          const blobUrl = blobRegistry.registerLocalFile("voice:local", file);
+          state.currentSlug = "__local_blob__";
+          state.currentChapterIndex = -1;
+          state.currentChapterHasMp3 = true;
+          state.currentBookHasMp3 = true;
+          state.currentChapterArtist = "Tệp MP3 từ máy";
+          state.currentChapterBgm = dualMixer.bgmEnabled;
+          state.currentChapterDurLabel = "00:00";
+          state.pendingResumeSec = 0;
+          state.currentChapterCloudUrl = "";
+          playerTitleEl.textContent = file.name;
+          playerSubEl.textContent = "📂 Blob URL • Dual-Channel (" + Math.round(dualMixer.bgmBaseVolume * 100) + "% BGM)";
+          currentTimeLabelEl.textContent = "00:00";
+          seekSliderEl.value = 0;
+          dualMixer.playVoiceDirect("voice:local", blobUrl, "", state.playbackRate);
+          state.isPlaying = true;
+          updatePlayerUI();
+        });
+      }
+
       /* Initialize */
       applyTheme(safeGetStorage(LS_THEME, "light"));
       applyFontSize(safeGetStorage(LS_FONT, "normal"));
@@ -4502,12 +5029,13 @@ def _load_audio_cloud_map() -> Dict[str, str]:
 
 
 def _probe_audio_sec_safe(mp3_path: Path, tts_cfg: TTSConfig) -> float:
-    try:
-        info = neural_probe_mp3(mp3_path, expected_sample_rate=tts_cfg.sample_rate)
-        if info.get("duration_sec"):
-            return float(info["duration_sec"])
-    except Exception:
-        pass
+    for sr_opt in (44100, tts_cfg.sample_rate):
+        try:
+            info = neural_probe_mp3(mp3_path, expected_sample_rate=sr_opt)
+            if info.get("duration_sec"):
+                return float(info["duration_sec"])
+        except Exception:
+            pass
     try:
         from mutagen.mp3 import MP3 as _MutMP3
         return float(_MutMP3(str(mp3_path)).info.length or 0.0)
@@ -4740,6 +5268,20 @@ def build_web() -> None:
         or ""
     )
 
+    bgm_dir = BASE_DIR / "bgm"
+    preferred_bgm = ["bgm_thien_528hz.mp3", "bgm_thien_432hz.mp3"]
+    bgm_tracks: List[str] = []
+    for pname in preferred_bgm:
+        if (bgm_dir / pname).exists():
+            bgm_tracks.append(f"./bgm/{pname}")
+    if bgm_dir.exists():
+        for extra in sorted(bgm_dir.glob("*.mp3")):
+            if extra.name.startswith("._"):
+                continue
+            rel_bgm = f"./bgm/{extra.name}"
+            if rel_bgm not in bgm_tracks:
+                bgm_tracks.append(rel_bgm)
+
     meta = {
         "project_name": cfg.get("project_name", "Tủ Sách Tinh Hoa - Phạm Hoàng"),
         "categories": cfg.get("categories", DEFAULT_CATEGORIES),
@@ -4752,10 +5294,18 @@ def build_web() -> None:
             "rate": tts_cfg.rate,
             "pitch": tts_cfg.pitch,
             "volume": tts_cfg.volume,
-            "sample_rate": tts_cfg.sample_rate,
-            "bitrate": tts_cfg.bitrate,
+            "sample_rate": 44100,
+            "bitrate": "128k",
             "target_loudness": tts_cfg.target_loudness,
         },
+        "dual_channel_mixer": {
+            "enabled": True,
+            "default_bgm_volume": 0.12,
+            "max_bgm_volume": 0.30,
+            "duck_pause_volume": 0.18,
+            "bgm_tracks": bgm_tracks,
+        },
+        "bgm_tracks": bgm_tracks,
         "preview_audio_url": "./audio_chapters/preview_hoaimy.mp3" if preview_file.exists() else "",
         "preview_cloud_url": preview_cloud,
         "preview_duration_sec": round(preview_dur_sec, 2),
