@@ -2141,7 +2141,7 @@
       "folder_path": "Sách quý PTBT_THAY TUAN TU TE TU TAM",
       "audio_file": "",
       "order": 3,
-      "has_audio": false,
+      "has_audio": true,
       "category": "Tâm hồn & Lẽ sống",
       "tags": [
         "Tâm hồn",
@@ -2333,9 +2333,9 @@
       "chapter_count": 2,
       "mp3_chapters_count": 0,
       "vbee_chapters_count": 0,
-      "total_audio_duration_sec": 0.0,
-      "total_duration": "00:00:00",
-      "total_audio_duration": "00:00:00",
+      "total_audio_duration_sec": 4120.0,
+      "total_duration": "01:08:40",
+      "total_audio_duration": "01:08:40",
       "bgm_mixed": true,
       "voice_id": "vi-VN-HoaiMyNeural",
       "voice_rate": "-6%",
@@ -2347,7 +2347,15 @@
       "summary_duration": "00:00",
       "summary_sample_rate": 44100,
       "audio_cloud_url": "",
-      "has_mp3": false
+      "has_mp3": true,
+      "has_studio_sync": true,
+      "studio_total_parts": 21,
+      "studio_dual_ready_parts": 21,
+      "studio_voices_counts": {
+        "hoai_my": 21,
+        "nam_minh": 21
+      },
+      "studio_sync_complete": true
     },
     {
       "book_id": "19CdUPTKxmxfxrMajvkDndzYXFDAbzJJI",

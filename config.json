@@ -125,5 +125,38 @@
                               "channel_bgm_vol":  0.12,
                               "codec_bitrate":  "128k",
                               "channel_voice_vol":  1
-                          }
+                          },
+    "studio_audiobook":  {
+                             "target_part_minutes":  5,
+                             "max_words_per_part":  780,
+                             "default_voice_id":  "hoai_my",
+                             "min_max_volume_db":  -45,
+                             "intermediate_format":  "wav_pcm_s16le_24000hz_mono",
+                             "github_pages_max_mb":  500,
+                             "voices":  [
+                                            {
+                                                "id":  "hoai_my",
+                                                "label":  "Giọng: Nữ miền Nam ấm áp (Hoài My)",
+                                                "voice_id":  "vi-VN-HoaiMyNeural",
+                                                "volume":  "+0%",
+                                                "rate":  "-5%",
+                                                "pitch":  "+0Hz"
+                                            },
+                                            {
+                                                "id":  "nam_minh",
+                                                "label":  "Giọng: Nam miền Bắc trầm ấm (Nam Minh)",
+                                                "voice_id":  "vi-VN-NamMinhNeural",
+                                                "volume":  "+0%",
+                                                "rate":  "-4%",
+                                                "pitch":  "+0Hz"
+                                            }
+                                        ],
+                             "min_mean_volume_db":  -65,
+                             "audio_sample_rate":  24000,
+                             "dual_voice_generation":  true,
+                             "enabled":  true,
+                             "audio_bitrate":  "96k",
+                             "paragraph_pause_ms":  800,
+                             "chapter_pause_ms":  1400
+                         }
 }

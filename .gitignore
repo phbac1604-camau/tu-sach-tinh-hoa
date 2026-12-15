@@ -33,3 +33,5 @@ audio_chapters/
 *.db-*
 *.sqlite*
 client_secret*.json
+data/studio_worker.lock
+data/studio_worker.log

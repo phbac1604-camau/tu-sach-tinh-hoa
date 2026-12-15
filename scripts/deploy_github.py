@@ -39,8 +39,13 @@ BACKUP_DIR = BASE_DIR / "backup"
 GITIGNORE_PATH = BASE_DIR / ".gitignore"
 NOJEKYLL_PATH = BASE_DIR / ".nojekyll"
 AUDIO_CHAPTERS_DIR = BASE_DIR / "audio_chapters"
+AUDIO_PARTS_DIR = BASE_DIR / "audio_parts"
+SYNC_PARTS_JSON_DIR = BASE_DIR / "data" / "sync_parts"
+SYNC_PARTS_JS_DIR = BASE_DIR / "sync_parts"
 AUDIO_CLOUD_MAP_PATH = BASE_DIR / "data" / "audio_cloud_map.json"
+STUDIO_CLOUD_MAP_PATH = BASE_DIR / "data" / "studio_audio_cloud_map.json"
 AUDIO_SIZE_LIMIT_MB = 750.0
+STUDIO_CDN_RELEASE_TAG = "studio-audiobooks-cdn"
 DRIVE_AUDIO_FOLDER_NAME = "TuSach_TinhHoa_Audio_Vbee"
 
 REQUIRED_IGNORE_ENTRIES = [
@@ -57,6 +62,8 @@ REQUIRED_IGNORE_ENTRIES = [
     "backup/",
     "temp_pdfs/",
     "work_audio/",
+    "data/studio_worker.lock",
+    "data/studio_worker.log",
     "models/",
     "pdfs/",
     "vendor/tessdata/",
@@ -76,6 +83,7 @@ FORBIDDEN_STAGE_PATTERNS = [
     r"^\.venv/",
     r"^backup/",
     r"^temp_pdfs/",
+    r"^work_audio/",
     r"^models/",
     r"^pdfs/",
     r"\.pdf$",
@@ -112,6 +120,159 @@ def get_audio_chapters_size_mb() -> float:
         return 0.0
     total_bytes = sum(p.stat().st_size for p in AUDIO_CHAPTERS_DIR.rglob("*.mp3") if p.is_file())
     return round(total_bytes / (1024 * 1024), 2)
+
+
+def get_audio_parts_size_mb() -> float:
+    if not AUDIO_PARTS_DIR.exists():
+        return 0.0
+    total_bytes = sum(p.stat().st_size for p in AUDIO_PARTS_DIR.rglob("*.mp3") if p.is_file())
+    return round(total_bytes / (1024 * 1024), 2)
+
+
+def get_studio_github_pages_max_mb() -> float:
+    if CONFIG_PATH.exists():
+        try:
+            cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8-sig"))
+            val = float((cfg.get("studio_audiobook") or {}).get("github_pages_max_mb") or 500.0)
+            if val > 0:
+                return val
+        except Exception:
+            pass
+    return 500.0
+
+
+def _load_studio_cloud_map() -> Dict[str, str]:
+    if STUDIO_CLOUD_MAP_PATH.exists():
+        try:
+            data = json.loads(STUDIO_CLOUD_MAP_PATH.read_text(encoding="utf-8-sig"))
+            if isinstance(data, dict):
+                return {str(k): str(v) for k, v in data.items()}
+        except Exception:
+            pass
+    return {}
+
+
+def _save_studio_cloud_map(cloud_map: Dict[str, str]) -> None:
+    STUDIO_CLOUD_MAP_PATH.parent.mkdir(parents=True, exist_ok=True)
+    STUDIO_CLOUD_MAP_PATH.write_text(
+        json.dumps(cloud_map, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
+def _patch_sync_parts_with_cloud_urls(cloud_map: Dict[str, str]) -> None:
+    """Đồng bộ `audio_cloud_url` từ GitHub Releases CDN vào `data/sync_parts/*.json` và `sync_parts/*.js`."""
+    if not SYNC_PARTS_JSON_DIR.exists():
+        return
+    SYNC_PARTS_JS_DIR.mkdir(parents=True, exist_ok=True)
+    for jpath in sorted(SYNC_PARTS_JSON_DIR.glob("*.json")):
+        try:
+            doc = json.loads(jpath.read_text(encoding="utf-8-sig"))
+        except Exception:
+            continue
+        bid = str(doc.get("book_id") or jpath.stem)
+        changed = False
+        for part in doc.get("parts") or []:
+            pid = str(part.get("part_id") or "")
+            voices = part.get("voices") or {}
+            for v_key, v_data in voices.items():
+                if not isinstance(v_data, dict):
+                    continue
+                rel_key = f"audio_parts/{bid}/{v_key}/{pid}.mp3"
+                cdn_url = cloud_map.get(rel_key) or cloud_map.get(f"./{rel_key}") or ""
+                if cdn_url and v_data.get("audio_cloud_url") != cdn_url:
+                    v_data["audio_cloud_url"] = cdn_url
+                    changed = True
+        if changed:
+            jpath.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            compact = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
+            js_path = SYNC_PARTS_JS_DIR / f"{bid}.js"
+            js_body = (
+                "window.TUSACH_SYNC_PARTS = window.TUSACH_SYNC_PARTS || {};\n"
+                f"window.TUSACH_SYNC_PARTS[{json.dumps(bid)}] = {compact};\n"
+            )
+            js_path.write_text(js_body, encoding="utf-8")
+
+
+def sync_studio_audio_to_github_releases() -> Dict[str, str]:
+    """
+    Tự động tải các file MP3 trong `audio_parts/` lên GitHub Release `studio-audiobooks-cdn` qua `gh` CLI
+    khi tổng dung lượng `audio_parts/` vượt `github_pages_max_mb` (500 MB).
+    """
+    cloud_map = _load_studio_cloud_map()
+    if not AUDIO_PARTS_DIR.exists():
+        return cloud_map
+    mp3_files = sorted(p for p in AUDIO_PARTS_DIR.rglob("*.mp3") if p.is_file() and not p.name.startswith("._"))
+    if not mp3_files:
+        return cloud_map
+
+    gh_user = get_github_username()
+    origin_info = get_existing_origin_repo(gh_user)
+    if not origin_info:
+        return cloud_map
+    owner, repo = origin_info
+
+    rel_chk = run_cmd(["gh", "release", "view", STUDIO_CDN_RELEASE_TAG, "--repo", f"{owner}/{repo}"], check=False)
+    if rel_chk.returncode != 0:
+        run_cmd(
+            [
+                "gh",
+                "release",
+                "create",
+                STUDIO_CDN_RELEASE_TAG,
+                "--repo",
+                f"{owner}/{repo}",
+                "--title",
+                "Kho Audio Studio Sách Nói Karaoke (2 Giọng)",
+                "--notes",
+                "CDN lưu trữ MP3 Sách Nói Karaoke Sync 2 giọng (Hoài My & Nam Minh) cho Tủ Sách Tinh Hoa.",
+            ],
+            check=False,
+        )
+
+    stage_dir = BASE_DIR / "work_audio" / "_cdn_stage"
+    stage_dir.mkdir(parents=True, exist_ok=True)
+    uploaded = 0
+    try:
+        for mp3 in mp3_files:
+            rel_key = mp3.relative_to(BASE_DIR).as_posix()
+            if cloud_map.get(rel_key):
+                continue
+            parts = mp3.relative_to(AUDIO_PARTS_DIR).parts
+            if len(parts) < 3:
+                continue
+            book_id, voice_key, fname = parts[0], parts[1], parts[2]
+            safe_asset = re.sub(r"[^A-Za-z0-9._-]", "_", f"st__{book_id}__{voice_key}__{fname}")
+            staged_asset = stage_dir / safe_asset
+            shutil.copy2(mp3, staged_asset)
+            up_res = run_cmd(
+                [
+                    "gh",
+                    "release",
+                    "upload",
+                    STUDIO_CDN_RELEASE_TAG,
+                    str(staged_asset),
+                    "--repo",
+                    f"{owner}/{repo}",
+                    "--clobber",
+                ],
+                check=False,
+            )
+            staged_asset.unlink(missing_ok=True)
+            if up_res.returncode == 0:
+                cdn_url = f"https://github.com/{owner}/{repo}/releases/download/{STUDIO_CDN_RELEASE_TAG}/{safe_asset}"
+                cloud_map[rel_key] = cdn_url
+                uploaded += 1
+                if uploaded % 10 == 0:
+                    _save_studio_cloud_map(cloud_map)
+    finally:
+        shutil.rmtree(stage_dir, ignore_errors=True)
+
+    if uploaded > 0:
+        _save_studio_cloud_map(cloud_map)
+        print(f"[STUDIO CDN] Đã tải {uploaded} file MP3 lên GitHub Release `{STUDIO_CDN_RELEASE_TAG}`.", flush=True)
+    _patch_sync_parts_with_cloud_urls(cloud_map)
+    return cloud_map
 
 
 def _load_audio_cloud_map() -> Dict[str, str]:
@@ -245,8 +406,43 @@ def verify_gitignore_and_nojekyll() -> None:
     if GITIGNORE_PATH.exists():
         existing_lines = [line.strip() for line in GITIGNORE_PATH.read_text(encoding="utf-8").splitlines()]
 
-    total_mb = get_audio_chapters_size_mb()
     required = list(REQUIRED_IGNORE_ENTRIES)
+
+    # 1) Quản lý dung lượng Studio Karaoke `audio_parts/` (ngưỡng 500 MB từ config.json)
+    studio_mb = get_audio_parts_size_mb()
+    studio_max_mb = get_studio_github_pages_max_mb()
+    removed_audio_parts_ignore = False
+    if studio_mb > studio_max_mb:
+        print(
+            f"[INFO] audio_parts/ đạt {studio_mb:.1f} MB (> {studio_max_mb:.0f} MB) -> "
+            f"Đồng bộ lên GitHub Release CDN (`{STUDIO_CDN_RELEASE_TAG}`) & ẩn audio_parts/ khỏi nhánh main.",
+            flush=True,
+        )
+        try:
+            sync_studio_audio_to_github_releases()
+        except Exception as exc:
+            print(f"[WARN] Lỗi đồng bộ Studio GitHub Releases CDN: {exc}", flush=True)
+        if "audio_parts/" not in required:
+            required.append("audio_parts/")
+        run_cmd(["git", "rm", "--cached", "-r", "--ignore-unmatch", "audio_parts"], check=False)
+        try:
+            if str(SCRIPT_DIR) not in sys.path:
+                sys.path.insert(0, str(SCRIPT_DIR))
+            from build_web import build_web
+
+            build_web()
+        except Exception as exc:
+            print(f"[WARN] Không rebuild lại books_data.js sau khi đồng bộ Studio CDN: {exc}", flush=True)
+    else:
+        filtered_lines = [
+            ln for ln in existing_lines if ln not in ("audio_parts", "audio_parts/", "/audio_parts/", "sync_parts", "sync_parts/")
+        ]
+        if len(filtered_lines) != len(existing_lines):
+            existing_lines = filtered_lines
+            removed_audio_parts_ignore = True
+
+    # 2) Quản lý thư mục cũ `audio_chapters/` nếu có
+    total_mb = get_audio_chapters_size_mb()
     if total_mb > AUDIO_SIZE_LIMIT_MB:
         print(
             f"[INFO] audio_chapters/ đạt {total_mb:.1f} MB (> {AUDIO_SIZE_LIMIT_MB:.0f} MB) -> "
@@ -257,29 +453,21 @@ def verify_gitignore_and_nojekyll() -> None:
             if str(SCRIPT_DIR) not in sys.path:
                 sys.path.insert(0, str(SCRIPT_DIR))
             from mobile_audio_publisher import sync_audio_cdn_and_gitignore
+
             sync_audio_cdn_and_gitignore()
         except Exception as exc:
             print(f"[WARN] Lỗi đồng bộ GitHub Releases CDN: {exc}", flush=True)
         if "audio_chapters/" not in required:
             required.append("audio_chapters/")
-        try:
-            if str(SCRIPT_DIR) not in sys.path:
-                sys.path.insert(0, str(SCRIPT_DIR))
-            from fix_audio_links import sync_and_fix_audio_links
-            from build_web import build_web
-            sync_and_fix_audio_links()
-            build_web()
-        except Exception as exc:
-            print(f"[WARN] Không rebuild lại books_data.js sau khi đồng bộ CDN: {exc}", flush=True)
 
     missing = [entry for entry in required if entry not in existing_lines]
-    if missing:
+    if missing or removed_audio_parts_ignore:
         backup_file_if_exists(GITIGNORE_PATH)
         updated = existing_lines + missing
         GITIGNORE_PATH.write_text("\n".join(updated).strip() + "\n", encoding="utf-8")
-        print(f"[OK] Đã bổ sung các mục bảo mật vào .gitignore: {missing}")
+        print(f"[OK] Đã cập nhật .gitignore an toàn (audio_parts={studio_mb:.2f}MB/{studio_max_mb:.0f}MB).")
     else:
-        print("[OK] Kiểm tra .gitignore và .nojekyll đạt chuẩn an toàn.")
+        print(f"[OK] Kiểm tra .gitignore và .nojekyll đạt chuẩn an toàn (audio_parts={studio_mb:.2f}MB/{studio_max_mb:.0f}MB).")
 
 
 def assert_no_sensitive_files_staged() -> List[str]:
@@ -425,7 +613,7 @@ def enable_github_pages(owner: str, repo: str) -> str:
     return f"https://{owner}.github.io/{repo}/"
 
 
-def wait_for_pages_live(pages_url: str, timeout_sec: int = 180, marker_text: str = "Sách Nói Edge Neural Truyền Cảm") -> bool:
+def wait_for_pages_live(pages_url: str, timeout_sec: int = 180, marker_text: str = "Tủ Sách Tinh Hoa") -> bool:
     print(f"[INFO] Đang chờ GitHub Pages triển khai trực tuyến tại: {pages_url}")
     deadline = time.time() + timeout_sec
     attempt = 0
@@ -464,7 +652,7 @@ def deploy_to_github(commit_message: Optional[str] = None, wait_live: bool = Tru
     staged = assert_no_sensitive_files_staged()
 
     if staged:
-        msg = commit_message or f"Cập nhật Tủ Sách Tinh Hoa Vbee ({dt.datetime.now().strftime('%Y-%m-%d %H:%M')})"
+        msg = commit_message or f"Cập nhật Tủ Sách Tinh Hoa Studio Karaoke Sync ({dt.datetime.now().strftime('%Y-%m-%d %H:%M')})"
         run_cmd(["git", "commit", "-m", msg])
         print(f"[OK] Đã tạo commit UTF-8 ({len(staged)} tệp thay đổi).")
     else:
