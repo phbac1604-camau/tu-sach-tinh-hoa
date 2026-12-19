@@ -12,9 +12,9 @@ echo ===========================================================================
 echo.
 
 if exist "D:\Projects\TuSach_TinhHoa\.venv\Scripts\python.exe" (
-    "D:\Projects\TuSach_TinhHoa\.venv\Scripts\python.exe" -u "D:\Projects\TuSach_TinhHoa\scripts\studio_batch_worker.py" --concurrency 3 --deploy-every 1 %*
+    "D:\Projects\TuSach_TinhHoa\.venv\Scripts\python.exe" -u "D:\Projects\TuSach_TinhHoa\scripts\studio_batch_worker.py" --concurrency 3 --deploy-every 1 --checkpoint-parts 12 --priority-books 1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7 1a02rvjA5M5e03TQCYYLezpeAs2mpecWf %*
 ) else (
-    python -u "D:\Projects\TuSach_TinhHoa\scripts\studio_batch_worker.py" --concurrency 3 --deploy-every 1 %*
+    python -u "D:\Projects\TuSach_TinhHoa\scripts\studio_batch_worker.py" --concurrency 3 --deploy-every 1 --checkpoint-parts 12 --priority-books 1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7 1a02rvjA5M5e03TQCYYLezpeAs2mpecWf %*
 )
 
 echo.

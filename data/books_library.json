@@ -905,9 +905,9 @@
       "chapter_count": 14,
       "mp3_chapters_count": 0,
       "vbee_chapters_count": 0,
-      "total_audio_duration_sec": 931.27,
-      "total_duration": "00:15:31",
-      "total_audio_duration": "00:15:31",
+      "total_audio_duration_sec": 3943.78,
+      "total_duration": "01:05:44",
+      "total_audio_duration": "01:05:44",
       "bgm_mixed": false,
       "voice_id": "vi-VN-NamMinhNeural",
       "voice_rate": "+0%",
@@ -922,10 +922,10 @@
       "has_mp3": true,
       "has_studio_sync": true,
       "studio_total_parts": 144,
-      "studio_dual_ready_parts": 4,
+      "studio_dual_ready_parts": 16,
       "studio_voices_counts": {
-        "hoai_my": 4,
-        "nam_minh": 4
+        "hoai_my": 16,
+        "nam_minh": 16
       },
       "studio_sync_complete": false
     },
