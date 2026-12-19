@@ -6,7 +6,7 @@
   "category": "Phát triển bản thân & Năng suất",
   "total_parts": 144,
   "default_voice_id": "hoai_my",
-  "updated_at": "2026-12-19T07:26:52.759463+00:00",
+  "updated_at": "2026-12-19T09:58:54.637199+00:00",
   "parts": [
     {
       "part_index": 1,
@@ -4320,7 +4320,140 @@
       "chapter_title": "Chương 5: 1. NIỀM TIN NÂNG CÁNH TÀI NĂNG (Phần 3)",
       "word_count": 323,
       "segment_count": 7,
-      "voices": {}
+      "voices": {
+        "hoai_my": {
+          "voice_key": "hoai_my",
+          "voice_id": "vi-VN-HoaiMyNeural",
+          "label": "Giọng: Nữ miền Nam ấm áp (Hoài My)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/hoai_my/part_017.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 102.584,
+          "duration": "01:43",
+          "size_bytes": 1232108,
+          "sha256": "3c516b2f485cb7042e9d45a18e8ea128cf71a32cc4f1efcd614f8f1ec2cf39d2",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.9,
+          "mean_volume_db": -17.2,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 5: 1. NIỀM TIN NÂNG CÁNH TÀI NĂNG (Phần 3) — Phần 3",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 7.664
+            },
+            {
+              "seg_index": 1,
+              "display_text": "Khi bạn đã hoàn thành nghiên cứu của mình, hãy liệt kê các thế mạnh đó.",
+              "is_heading": false,
+              "start_sec": 7.664,
+              "end_sec": 13.36
+            },
+            {
+              "seg_index": 2,
+              "display_text": "3. Liệt kê ba hoạt động bạn thích nhất.",
+              "is_heading": false,
+              "start_sec": 13.36,
+              "end_sec": 17.232
+            },
+            {
+              "seg_index": 3,
+              "display_text": "4. Hãy nghĩ các cơ hội nào có thể tự đến với bạn. Những cơ hội đó có thể xuất phát từ nơi bạn sống, nơi bạn làm việc, người bạn quen biết, hoặc những gì đang xảy ra trong ngành hoặc lĩnh vực bạn quan tâm. Liệt kê càng nhiều cơ hội càng tốt.",
+              "is_heading": false,
+              "start_sec": 17.232,
+              "end_sec": 35.192
+            },
+            {
+              "seg_index": 4,
+              "display_text": "5. Dành một chút thời gian cân nhắc xem kiểu bức tranh nào hiện ra dựa trên các tài năng, sở thích và cơ hội này. Làm thế nào để chúng có thể kết hợp đúng lúc và đúng chỗ trong một con người, một người ít có trở ngại hoặc hạn chế? Hãy có những mơ ước lớn lao – không ý tưởng nào là điên rồ. Động não xem nếu người đó ở trong tình huống như vậy thì họ có thể làm gì và trở thành người như thế nào.",
+              "is_heading": false,
+              "start_sec": 35.192,
+              "end_sec": 60.472
+            },
+            {
+              "seg_index": 5,
+              "display_text": "Nhiệm vụ của người đó là gì? Hãy dùng một cụm từ hoặc bản miêu tả ngắn viết lại những điều đó.",
+              "is_heading": false,
+              "start_sec": 60.472,
+              "end_sec": 68.136
+            },
+            {
+              "seg_index": 6,
+              "display_text": "6. Bản miêu tả bạn vừa hoàn tất chính là những gì bạn có thể đạt được. Đó là bức tranh tiềm năng của bạn. Bạn nhận thấy điều gì khi so với bản miêu tả bạn viết trong bài tập đầu tiên? Hãy tin vào tiềm năng, tin vào bản thân, tin vào nhiệm vụ của mình và cả nhân loại. Làm thế nào để bạn có thể thắp sáng ngọn lửa của niềm tin và nâng mức mong đợi để trở thành một người tài năng? Hãy tự đặt cho mình một kế hoạch hành động để thực hiện nó. Hãy liệt kê những người có thể giúp đỡ bạn nếu cần.",
+              "is_heading": false,
+              "start_sec": 68.136,
+              "end_sec": 102.584
+            }
+          ]
+        },
+        "nam_minh": {
+          "voice_key": "nam_minh",
+          "voice_id": "vi-VN-NamMinhNeural",
+          "label": "Giọng: Nam miền Bắc trầm ấm (Nam Minh)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/nam_minh/part_017.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 100.304,
+          "duration": "01:40",
+          "size_bytes": 1204748,
+          "sha256": "3034702e444fef246fea8e452a2ab48004aa419438b879e8c5829968df02ec83",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.8,
+          "mean_volume_db": -17.2,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 5: 1. NIỀM TIN NÂNG CÁNH TÀI NĂNG (Phần 3) — Phần 3",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 7.952
+            },
+            {
+              "seg_index": 1,
+              "display_text": "Khi bạn đã hoàn thành nghiên cứu của mình, hãy liệt kê các thế mạnh đó.",
+              "is_heading": false,
+              "start_sec": 7.952,
+              "end_sec": 13.456
+            },
+            {
+              "seg_index": 2,
+              "display_text": "3. Liệt kê ba hoạt động bạn thích nhất.",
+              "is_heading": false,
+              "start_sec": 13.456,
+              "end_sec": 17.424
+            },
+            {
+              "seg_index": 3,
+              "display_text": "4. Hãy nghĩ các cơ hội nào có thể tự đến với bạn. Những cơ hội đó có thể xuất phát từ nơi bạn sống, nơi bạn làm việc, người bạn quen biết, hoặc những gì đang xảy ra trong ngành hoặc lĩnh vực bạn quan tâm. Liệt kê càng nhiều cơ hội càng tốt.",
+              "is_heading": false,
+              "start_sec": 17.424,
+              "end_sec": 35.12
+            },
+            {
+              "seg_index": 4,
+              "display_text": "5. Dành một chút thời gian cân nhắc xem kiểu bức tranh nào hiện ra dựa trên các tài năng, sở thích và cơ hội này. Làm thế nào để chúng có thể kết hợp đúng lúc và đúng chỗ trong một con người, một người ít có trở ngại hoặc hạn chế? Hãy có những mơ ước lớn lao – không ý tưởng nào là điên rồ. Động não xem nếu người đó ở trong tình huống như vậy thì họ có thể làm gì và trở thành người như thế nào.",
+              "is_heading": false,
+              "start_sec": 35.12,
+              "end_sec": 59.08
+            },
+            {
+              "seg_index": 5,
+              "display_text": "Nhiệm vụ của người đó là gì? Hãy dùng một cụm từ hoặc bản miêu tả ngắn viết lại những điều đó.",
+              "is_heading": false,
+              "start_sec": 59.08,
+              "end_sec": 66.84
+            },
+            {
+              "seg_index": 6,
+              "display_text": "6. Bản miêu tả bạn vừa hoàn tất chính là những gì bạn có thể đạt được. Đó là bức tranh tiềm năng của bạn. Bạn nhận thấy điều gì khi so với bản miêu tả bạn viết trong bài tập đầu tiên? Hãy tin vào tiềm năng, tin vào bản thân, tin vào nhiệm vụ của mình và cả nhân loại. Làm thế nào để bạn có thể thắp sáng ngọn lửa của niềm tin và nâng mức mong đợi để trở thành một người tài năng? Hãy tự đặt cho mình một kế hoạch hành động để thực hiện nó. Hãy liệt kê những người có thể giúp đỡ bạn nếu cần.",
+              "is_heading": false,
+              "start_sec": 66.84,
+              "end_sec": 100.304
+            }
+          ]
+        }
+      }
     },
     {
       "part_index": 18,
@@ -4330,7 +4463,238 @@
       "chapter_title": "Chương 6: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG",
       "word_count": 725,
       "segment_count": 14,
-      "voices": {}
+      "voices": {
+        "hoai_my": {
+          "voice_key": "hoai_my",
+          "voice_id": "vi-VN-HoaiMyNeural",
+          "label": "Giọng: Nữ miền Nam ấm áp (Hoài My)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/hoai_my/part_018.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 243.16,
+          "duration": "04:03",
+          "size_bytes": 2918924,
+          "sha256": "8fdfef02f82a0973e355355a89df65829ec8499292790fb49d29354cc956ead7",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.8,
+          "mean_volume_db": -16.9,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 6: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG — Phần 1",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 7.208
+            },
+            {
+              "seg_index": 1,
+              "display_text": "2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG Điều gì dẫn con người vươn tới đỉnh cao? Điều gì khiến họ chấp nhận rủi ro, dấn bước và làm bất kỳ việc gì cần để đạt được mục tiêu? Không phải là tài năng.",
+              "is_heading": false,
+              "start_sec": 7.208,
+              "end_sec": 21.448
+            },
+            {
+              "seg_index": 2,
+              "display_text": "Đó là niềm đam mê. Niềm đam mê quan trọng hơn một bản kế hoạch. Đam mê tạo ra lửa. Đam mê cung cấp nhiên liệu. Tôi chưa từng gặp một người có đam mê mà lại thiếu sinh lực. Miễn là có đam mê, sẽ không là vấn đề nếu họ thất bại, và cũng không quan trọng họ thất bại bao nhiêu lần. Không thành vấn đề nếu những người khác chống lại họ hoặc nói rằng họ không thể thành công. Họ vẫn tiếp tục đi tới và tận dụng tối đa tài năng của mình. Họ là những người có tài năng và không dừng lại cho đến khi họ thành công.",
+              "is_heading": false,
+              "start_sec": 21.448,
+              "end_sec": 59.448
+            },
+            {
+              "seg_index": 3,
+              "display_text": "TÌM HƯỚNG ĐI Ở Miami, Arizona, những cậu bé như Rueben Martinez thường phải làm các công việc gì? Miami là một thị trấn nhỏ chuyên khai thác than với hai nghìn dân, nằm ở phía đông nam tiểu bang Arizona. Thị trấn này chỉ thay đổi chút ít kể từ khi được thành lập vào năm 1907. Trong khoảng thời gian hai thập kỷ 1940 1950, khi Rueben đang độ tuổi trưởng thành, phần lớn mọi công việc trong thị trấn đều từ ngành khai thác than. Cha mẹ của Rueben là những người nhập cư Mehico và làm việc tại hầm mỏ.",
+              "is_heading": false,
+              "start_sec": 59.448,
+              "end_sec": 95.288
+            },
+            {
+              "seg_index": 4,
+              "display_text": "Rueben là một cậu bé có trí tò mò, ham mê đọc sách, cha mẹ cậu không phải là người yêu sách còn thị trấn lại quá nhỏ đến nỗi không có lấy một thư viện công cộng.",
+              "is_heading": false,
+              "start_sec": 95.288,
+              "end_sec": 105.928
+            },
+            {
+              "seg_index": 5,
+              "display_text": "Rueben nhớ lại: “Mẹ tôi luôn muốn tôi đặt sách xuống và dọn dẹp sân. Vì thế tôi thường trốn trong nhà vệ sinh cách xa nhà và đọc sách vì ở đó không ai có thể làm phiền tôi.”",
+              "is_heading": false,
+              "start_sec": 105.928,
+              "end_sec": 118.32
+            },
+            {
+              "seg_index": 6,
+              "display_text": "Rueben ham đọc đến nỗi cậu trở nên hết sức chăm chỉ. Rueben nói: “Mỗi buổi sáng tôi thường thức dậy vào đúng 6h45 vì đó là lúc cậu bé giao báo đến nhà hàng xóm. Tôi đi ra bằng cửa sau và lén đọc tờ báo của nhà hàng xóm. Sau khi đọc hết tờ báo, tôi gập lại và cố gắng đặt nó ngay ngắn như cũ.”",
+              "is_heading": false,
+              "start_sec": 118.32,
+              "end_sec": 140.912
+            },
+            {
+              "seg_index": 7,
+              "display_text": "Cuối cùng Rueben cũng bị phát hiện. Nhưng người hàng xóm không ngại chuyện đó mà còn khuyến khích cậu tiếp tục đọc. Rueben cũng được hai giáo viên của mình giúp đỡ. Họ liên tục khuyến khích niềm say mê đọc của cậu và cho cậu mượn rất nhiều sách.",
+              "is_heading": false,
+              "start_sec": 140.912,
+              "end_sec": 157.72
+            },
+            {
+              "seg_index": 8,
+              "display_text": "HƯỚNG ĐI MỚI Mười bảy tuổi, Rueben chuyển tới Los Angeles để tìm kiếm cơ hội lớn hơn.",
+              "is_heading": false,
+              "start_sec": 157.72,
+              "end_sec": 164.736
+            },
+            {
+              "seg_index": 9,
+              "display_text": "Khoảnh khắc cậu nhìn thấy Thái Bình Dương là lúc cậu biết mình sẽ không bao giờ quay trở về sống ở Arizona nữa. Cậu nhận làm bất kỳ việc gì có thể. Cậu bán hàng ở quầy tạp hóa, lái cần cẩu, làm công nhân nhà máy, thậm chí cả ở Nhà máy",
+              "is_heading": false,
+              "start_sec": 164.736,
+              "end_sec": 182.576
+            },
+            {
+              "seg_index": 10,
+              "display_text": "Thép Bethlehem tại Maywood. Một hôm, cậu nhìn thấy tờ quảng cáo của một trường dạy nghề cắt tóc và say mê với ý nghĩ sẽ theo học trường dạy nghề đó.",
+              "is_heading": false,
+              "start_sec": 182.576,
+              "end_sec": 193.384
+            },
+            {
+              "seg_index": 11,
+              "display_text": "Rueben nói: “Tôi đã thấy những chiếc áo bờ-lu họ mặc, rất trắng. Nó trái ngược hẳn với bụi bẩn của thế giới hầm mỏ. Tôi muốn được sạch sẽ.”",
+              "is_heading": false,
+              "start_sec": 193.384,
+              "end_sec": 205.224
+            },
+            {
+              "seg_index": 12,
+              "display_text": "Vào thập niên 1970, Rueben Martinez mở hiệu cắt tóc và trở thành ông chủ.",
+              "is_heading": false,
+              "start_sec": 205.224,
+              "end_sec": 212.6
+            },
+            {
+              "seg_index": 13,
+              "display_text": "Anh bắt đầu tạo dựng một cuộc sống tốt đẹp hơn cho bản thân. Nhưng anh không bao giờ đánh mất niềm đam mê đọc sách, thậm chí anh còn muốn truyền sự đam mê đó cho mọi người, đặc biệt là những người trẻ tuổi trong cộng đồng người Tây Ban Nha và Latinh. Theo một cuộc điều tra của Tổ chức Tài trợ nghệ thuật Quốc gia, mức đọc của người dân gốc Tây Ban Nha chỉ bằng một nửa so với người da trắng không phải gốc Tây Ban Nha. Rueben muốn thay đổi điều đó.",
+              "is_heading": false,
+              "start_sec": 212.6,
+              "end_sec": 243.16
+            }
+          ]
+        },
+        "nam_minh": {
+          "voice_key": "nam_minh",
+          "voice_id": "vi-VN-NamMinhNeural",
+          "label": "Giọng: Nam miền Bắc trầm ấm (Nam Minh)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/nam_minh/part_018.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 236.728,
+          "duration": "03:57",
+          "size_bytes": 2841740,
+          "sha256": "7c658cf47b171cad4dce7ee93fb01bd9e25aaaa0282edf54555556409544547c",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.8,
+          "mean_volume_db": -17.0,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 6: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG — Phần 1",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 7.376
+            },
+            {
+              "seg_index": 1,
+              "display_text": "2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG Điều gì dẫn con người vươn tới đỉnh cao? Điều gì khiến họ chấp nhận rủi ro, dấn bước và làm bất kỳ việc gì cần để đạt được mục tiêu? Không phải là tài năng.",
+              "is_heading": false,
+              "start_sec": 7.376,
+              "end_sec": 21.304
+            },
+            {
+              "seg_index": 2,
+              "display_text": "Đó là niềm đam mê. Niềm đam mê quan trọng hơn một bản kế hoạch. Đam mê tạo ra lửa. Đam mê cung cấp nhiên liệu. Tôi chưa từng gặp một người có đam mê mà lại thiếu sinh lực. Miễn là có đam mê, sẽ không là vấn đề nếu họ thất bại, và cũng không quan trọng họ thất bại bao nhiêu lần. Không thành vấn đề nếu những người khác chống lại họ hoặc nói rằng họ không thể thành công. Họ vẫn tiếp tục đi tới và tận dụng tối đa tài năng của mình. Họ là những người có tài năng và không dừng lại cho đến khi họ thành công.",
+              "is_heading": false,
+              "start_sec": 21.304,
+              "end_sec": 57.768
+            },
+            {
+              "seg_index": 3,
+              "display_text": "TÌM HƯỚNG ĐI Ở Miami, Arizona, những cậu bé như Rueben Martinez thường phải làm các công việc gì? Miami là một thị trấn nhỏ chuyên khai thác than với hai nghìn dân, nằm ở phía đông nam tiểu bang Arizona. Thị trấn này chỉ thay đổi chút ít kể từ khi được thành lập vào năm 1907. Trong khoảng thời gian hai thập kỷ 1940 1950, khi Rueben đang độ tuổi trưởng thành, phần lớn mọi công việc trong thị trấn đều từ ngành khai thác than. Cha mẹ của Rueben là những người nhập cư Mehico và làm việc tại hầm mỏ.",
+              "is_heading": false,
+              "start_sec": 57.768,
+              "end_sec": 94.28
+            },
+            {
+              "seg_index": 4,
+              "display_text": "Rueben là một cậu bé có trí tò mò, ham mê đọc sách, cha mẹ cậu không phải là người yêu sách còn thị trấn lại quá nhỏ đến nỗi không có lấy một thư viện công cộng.",
+              "is_heading": false,
+              "start_sec": 94.28,
+              "end_sec": 104.728
+            },
+            {
+              "seg_index": 5,
+              "display_text": "Rueben nhớ lại: “Mẹ tôi luôn muốn tôi đặt sách xuống và dọn dẹp sân. Vì thế tôi thường trốn trong nhà vệ sinh cách xa nhà và đọc sách vì ở đó không ai có thể làm phiền tôi.”",
+              "is_heading": false,
+              "start_sec": 104.728,
+              "end_sec": 116.352
+            },
+            {
+              "seg_index": 6,
+              "display_text": "Rueben ham đọc đến nỗi cậu trở nên hết sức chăm chỉ. Rueben nói: “Mỗi buổi sáng tôi thường thức dậy vào đúng 6h45 vì đó là lúc cậu bé giao báo đến nhà hàng xóm. Tôi đi ra bằng cửa sau và lén đọc tờ báo của nhà hàng xóm. Sau khi đọc hết tờ báo, tôi gập lại và cố gắng đặt nó ngay ngắn như cũ.”",
+              "is_heading": false,
+              "start_sec": 116.352,
+              "end_sec": 138.176
+            },
+            {
+              "seg_index": 7,
+              "display_text": "Cuối cùng Rueben cũng bị phát hiện. Nhưng người hàng xóm không ngại chuyện đó mà còn khuyến khích cậu tiếp tục đọc. Rueben cũng được hai giáo viên của mình giúp đỡ. Họ liên tục khuyến khích niềm say mê đọc của cậu và cho cậu mượn rất nhiều sách.",
+              "is_heading": false,
+              "start_sec": 138.176,
+              "end_sec": 154.72
+            },
+            {
+              "seg_index": 8,
+              "display_text": "HƯỚNG ĐI MỚI Mười bảy tuổi, Rueben chuyển tới Los Angeles để tìm kiếm cơ hội lớn hơn.",
+              "is_heading": false,
+              "start_sec": 154.72,
+              "end_sec": 161.784
+            },
+            {
+              "seg_index": 9,
+              "display_text": "Khoảnh khắc cậu nhìn thấy Thái Bình Dương là lúc cậu biết mình sẽ không bao giờ quay trở về sống ở Arizona nữa. Cậu nhận làm bất kỳ việc gì có thể. Cậu bán hàng ở quầy tạp hóa, lái cần cẩu, làm công nhân nhà máy, thậm chí cả ở Nhà máy",
+              "is_heading": false,
+              "start_sec": 161.784,
+              "end_sec": 179.264
+            },
+            {
+              "seg_index": 10,
+              "display_text": "Thép Bethlehem tại Maywood. Một hôm, cậu nhìn thấy tờ quảng cáo của một trường dạy nghề cắt tóc và say mê với ý nghĩ sẽ theo học trường dạy nghề đó.",
+              "is_heading": false,
+              "start_sec": 179.264,
+              "end_sec": 190.768
+            },
+            {
+              "seg_index": 11,
+              "display_text": "Rueben nói: “Tôi đã thấy những chiếc áo bờ-lu họ mặc, rất trắng. Nó trái ngược hẳn với bụi bẩn của thế giới hầm mỏ. Tôi muốn được sạch sẽ.”",
+              "is_heading": false,
+              "start_sec": 190.768,
+              "end_sec": 202.944
+            },
+            {
+              "seg_index": 12,
+              "display_text": "Vào thập niên 1970, Rueben Martinez mở hiệu cắt tóc và trở thành ông chủ.",
+              "is_heading": false,
+              "start_sec": 202.944,
+              "end_sec": 210.2
+            },
+            {
+              "seg_index": 13,
+              "display_text": "Anh bắt đầu tạo dựng một cuộc sống tốt đẹp hơn cho bản thân. Nhưng anh không bao giờ đánh mất niềm đam mê đọc sách, thậm chí anh còn muốn truyền sự đam mê đó cho mọi người, đặc biệt là những người trẻ tuổi trong cộng đồng người Tây Ban Nha và Latinh. Theo một cuộc điều tra của Tổ chức Tài trợ nghệ thuật Quốc gia, mức đọc của người dân gốc Tây Ban Nha chỉ bằng một nửa so với người da trắng không phải gốc Tây Ban Nha. Rueben muốn thay đổi điều đó.",
+              "is_heading": false,
+              "start_sec": 210.2,
+              "end_sec": 236.728
+            }
+          ]
+        }
+      }
     },
     {
       "part_index": 19,
@@ -4340,7 +4704,224 @@
       "chapter_title": "Chương 6: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG",
       "word_count": 754,
       "segment_count": 13,
-      "voices": {}
+      "voices": {
+        "hoai_my": {
+          "voice_key": "hoai_my",
+          "voice_id": "vi-VN-HoaiMyNeural",
+          "label": "Giọng: Nữ miền Nam ấm áp (Hoài My)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/hoai_my/part_019.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 253.184,
+          "duration": "04:13",
+          "size_bytes": 3039308,
+          "sha256": "6c2391090f9e46067ff2290f4fd4a1a7ee89276feb148952b887d2e4aa00c6b1",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.8,
+          "mean_volume_db": -16.8,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 6: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG — Phần 2",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 7.376
+            },
+            {
+              "seg_index": 1,
+              "display_text": "Anh bắt đầu bằng cách cho những người chờ cắt tóc mượn sách trong bộ sưu tập hai trăm cuốn sách của mình. Bộ sưu tập của anh rất phong phú, từ các tác phẩm kinh điển bằng tiếng Tây Ban Nha như Trăm năm cô đơn của Gabriel Garcia Marque và Đôn Kihôtê của Cervantes tới các sách của các tác giả Mỹ như Hemingway hoặc Silverstein được dịch sang tiếng Tây Ban Nha, tới cả cuốn tự truyện có chữ ký của diễn viên Anthony Quinn. Nhưng những khách hàng thân thiết của anh thường hay quên trả lại sách, điều này khiến Rueben nản lòng và",
+              "is_heading": false,
+              "start_sec": 7.376,
+              "end_sec": 38.296
+            },
+            {
+              "seg_index": 2,
+              "display_text": "không thể cho những khách hàng khác mượn nữa. Giải pháp của anh là gì? Anh bắt đầu bán sách. Năm 1993, lần đầu tiên Rueben đưa sách ra bán. Anh bắt đầu với hai đầu sách. Chẳng bao lâu doanh số bán sách tăng nhanh và anh bắt đầu đưa thêm nhiều danh mục nữa. Anh trở thành người khuyến khích việc đọc viết.",
+              "is_heading": false,
+              "start_sec": 38.296,
+              "end_sec": 62.88
+            },
+            {
+              "seg_index": 3,
+              "display_text": "Anh nói chuyện với các bậc cha mẹ về việc đọc của con cái họ. Anh nói với các bạn trẻ về niềm đam mê đọc sách. Anh liên hệ với các tác giả nổi tiếng như Isabel Allende và mời họ tới cửa hiệu của mình. Rueben nhớ lại phản ứng của Allende:",
+              "is_heading": false,
+              "start_sec": 62.88,
+              "end_sec": 81.656
+            },
+            {
+              "seg_index": 4,
+              "display_text": "“Khi tới hiệu sách trong tiệm hớt tóc của tôi, bà nói: “Nó là thế này đây ư?” Tôi trả lời: “Đúng thế!” Vì tôi chỉ có hai giá sách. Tôi có nghệ thuật. Tôi có một chiếc ghế cắt tóc… “Và bà nói: ‘Tôi thấy thích nó’.” Chúng tôi đã có khoảng thời gian nói chuyện rất cởi mở. Chúng tôi cũng có một trong những lượng độc giả lớn nhất từng tới thăm một tác giả ở thành phố Santa Ana. Chúng tôi đã đón khá nhiều người… khoảng ba nghìn người.”",
+              "is_heading": false,
+              "start_sec": 81.656,
+              "end_sec": 116.584
+            },
+            {
+              "seg_index": 5,
+              "display_text": "Vài năm sau, hiệu cắt tóc bán sách trở thành một cửa hàng sách với biểu tượng là chiếc ghế cắt tóc. Rueben đặt tên cửa hàng là Liberia Martinez Books and Art Gallery (Triển lãm Nghệ thuật và Sách của Liberia Martinez). Rueben tâm sự: “Chúng tôi khởi đầu chỉ với hai đầu sách, và sau đó là mười rồi hai mươi lăm. Dần dần, chúng tôi đã bán trên hai triệu cuốn. Đó là những gì sẽ xảy ra nếu bạn dám mơ ước.” Cửa hiệu hiện chứa mười bảy nghìn cuốn sách và đã trở thành một trong những bộ sưu tập sách bằng tiếng Tây Ban Nha lớn nhất nước Mỹ.",
+              "is_heading": false,
+              "start_sec": 116.584,
+              "end_sec": 153.48
+            },
+            {
+              "seg_index": 6,
+              "display_text": "Rueben mở cửa hàng thứ hai vào năm 2001 và cửa hàng thứ ba chuyên dành cho",
+              "is_heading": false,
+              "start_sec": 153.48,
+              "end_sec": 160.232
+            },
+            {
+              "seg_index": 7,
+              "display_text": "trẻ em. Anh nói với các bậc cha mẹ: “Hỡi những ông bố bà mẹ, các vị muốn con mình đứng ở đầu hàng hay cuối hàng? Quý vị phải ủng hộ, giúp đỡ và đọc cho con cái nghe… nếu quý vị làm như vậy, con cái quý vị sẽ đứng ở đầu hàng… và là một người đặc biệt trong thế giới này. Việc đọc làm được điều đó.”",
+              "is_heading": false,
+              "start_sec": 160.232,
+              "end_sec": 184.072
+            },
+            {
+              "seg_index": 8,
+              "display_text": "ĐÀ TIẾN Tài năng của Rueben Martinez trong lĩnh vực đọc sách đã phát triển vì anh cho phép niềm đam mê của mình bùng nổ. Anh bắt đầu bằng việc dẫn một chương trình truyền hình cáp hàng tuần trên mạng lưới truyền hình nổi tiếng Univision. Anh là người sáng lập Hội chợ Sách Latinh cùng nam diễn viên Edward James Olmos. Anh bắt đầu nói chuyện tại các trường học và các nhóm cộng đồng khác nhằm khuyến khích việc đọc. Anh khuyên các khán giả của mình nên dành hai mươi phút mỗi ngày cho việc đọc, như vậy họ có thể đọc tới một",
+              "is_heading": false,
+              "start_sec": 184.072,
+              "end_sec": 215.856
+            },
+            {
+              "seg_index": 9,
+              "display_text": "triệu từ mỗi năm. Một trong những câu nói yêu thích của anh là: “Sách có thể mang một người đi khắp thế giới – một chiếc thẻ thư viện sẽ đưa bạn đi xa hơn một tấm bằng lái xe.”",
+              "is_heading": false,
+              "start_sec": 215.856,
+              "end_sec": 227.432
+            },
+            {
+              "seg_index": 10,
+              "display_text": "Martinez nói: “Tôi bắt đầu đọc khi còn rất trẻ và hiện tại tôi vẫn tiếp tục đọc.",
+              "is_heading": false,
+              "start_sec": 227.432,
+              "end_sec": 233.92
+            },
+            {
+              "seg_index": 11,
+              "display_text": "Mỗi ngày tôi đọc rất nhiều. Tôi mong chờ được đọc. Tôi say mê văn học.”",
+              "is_heading": false,
+              "start_sec": 233.92,
+              "end_sec": 241.224
+            },
+            {
+              "seg_index": 12,
+              "display_text": "Mọi người bắt đầu nhận ra tài năng của Martinez. Năm 2004, anh giành được học bổng của Quỹ McArthur – thường được gọi là “Học bổng dành cho thiên tài”",
+              "is_heading": false,
+              "start_sec": 241.224,
+              "end_sec": 253.184
+            }
+          ]
+        },
+        "nam_minh": {
+          "voice_key": "nam_minh",
+          "voice_id": "vi-VN-NamMinhNeural",
+          "label": "Giọng: Nam miền Bắc trầm ấm (Nam Minh)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/nam_minh/part_019.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 247.88,
+          "duration": "04:08",
+          "size_bytes": 2975660,
+          "sha256": "5e4d5f13ba0533ea9ca884519eb62eda9fd1fa401e0fa735c2dfadd8912d4217",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.8,
+          "mean_volume_db": -16.9,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 6: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG — Phần 2",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 7.52
+            },
+            {
+              "seg_index": 1,
+              "display_text": "Anh bắt đầu bằng cách cho những người chờ cắt tóc mượn sách trong bộ sưu tập hai trăm cuốn sách của mình. Bộ sưu tập của anh rất phong phú, từ các tác phẩm kinh điển bằng tiếng Tây Ban Nha như Trăm năm cô đơn của Gabriel Garcia Marque và Đôn Kihôtê của Cervantes tới các sách của các tác giả Mỹ như Hemingway hoặc Silverstein được dịch sang tiếng Tây Ban Nha, tới cả cuốn tự truyện có chữ ký của diễn viên Anthony Quinn. Nhưng những khách hàng thân thiết của anh thường hay quên trả lại sách, điều này khiến Rueben nản lòng và",
+              "is_heading": false,
+              "start_sec": 7.52,
+              "end_sec": 37.912
+            },
+            {
+              "seg_index": 2,
+              "display_text": "không thể cho những khách hàng khác mượn nữa. Giải pháp của anh là gì? Anh bắt đầu bán sách. Năm 1993, lần đầu tiên Rueben đưa sách ra bán. Anh bắt đầu với hai đầu sách. Chẳng bao lâu doanh số bán sách tăng nhanh và anh bắt đầu đưa thêm nhiều danh mục nữa. Anh trở thành người khuyến khích việc đọc viết.",
+              "is_heading": false,
+              "start_sec": 37.912,
+              "end_sec": 62.976
+            },
+            {
+              "seg_index": 3,
+              "display_text": "Anh nói chuyện với các bậc cha mẹ về việc đọc của con cái họ. Anh nói với các bạn trẻ về niềm đam mê đọc sách. Anh liên hệ với các tác giả nổi tiếng như Isabel Allende và mời họ tới cửa hiệu của mình. Rueben nhớ lại phản ứng của Allende:",
+              "is_heading": false,
+              "start_sec": 62.976,
+              "end_sec": 80.528
+            },
+            {
+              "seg_index": 4,
+              "display_text": "“Khi tới hiệu sách trong tiệm hớt tóc của tôi, bà nói: “Nó là thế này đây ư?” Tôi trả lời: “Đúng thế!” Vì tôi chỉ có hai giá sách. Tôi có nghệ thuật. Tôi có một chiếc ghế cắt tóc… “Và bà nói: ‘Tôi thấy thích nó’.” Chúng tôi đã có khoảng thời gian nói chuyện rất cởi mở. Chúng tôi cũng có một trong những lượng độc giả lớn nhất từng tới thăm một tác giả ở thành phố Santa Ana. Chúng tôi đã đón khá nhiều người… khoảng ba nghìn người.”",
+              "is_heading": false,
+              "start_sec": 80.528,
+              "end_sec": 113.392
+            },
+            {
+              "seg_index": 5,
+              "display_text": "Vài năm sau, hiệu cắt tóc bán sách trở thành một cửa hàng sách với biểu tượng là chiếc ghế cắt tóc. Rueben đặt tên cửa hàng là Liberia Martinez Books and Art Gallery (Triển lãm Nghệ thuật và Sách của Liberia Martinez). Rueben tâm sự: “Chúng tôi khởi đầu chỉ với hai đầu sách, và sau đó là mười rồi hai mươi lăm. Dần dần, chúng tôi đã bán trên hai triệu cuốn. Đó là những gì sẽ xảy ra nếu bạn dám mơ ước.” Cửa hiệu hiện chứa mười bảy nghìn cuốn sách và đã trở thành một trong những bộ sưu tập sách bằng tiếng Tây Ban Nha lớn nhất nước Mỹ.",
+              "is_heading": false,
+              "start_sec": 113.392,
+              "end_sec": 149.064
+            },
+            {
+              "seg_index": 6,
+              "display_text": "Rueben mở cửa hàng thứ hai vào năm 2001 và cửa hàng thứ ba chuyên dành cho",
+              "is_heading": false,
+              "start_sec": 149.064,
+              "end_sec": 155.816
+            },
+            {
+              "seg_index": 7,
+              "display_text": "trẻ em. Anh nói với các bậc cha mẹ: “Hỡi những ông bố bà mẹ, các vị muốn con mình đứng ở đầu hàng hay cuối hàng? Quý vị phải ủng hộ, giúp đỡ và đọc cho con cái nghe… nếu quý vị làm như vậy, con cái quý vị sẽ đứng ở đầu hàng… và là một người đặc biệt trong thế giới này. Việc đọc làm được điều đó.”",
+              "is_heading": false,
+              "start_sec": 155.816,
+              "end_sec": 179.248
+            },
+            {
+              "seg_index": 8,
+              "display_text": "ĐÀ TIẾN Tài năng của Rueben Martinez trong lĩnh vực đọc sách đã phát triển vì anh cho phép niềm đam mê của mình bùng nổ. Anh bắt đầu bằng việc dẫn một chương trình truyền hình cáp hàng tuần trên mạng lưới truyền hình nổi tiếng Univision. Anh là người sáng lập Hội chợ Sách Latinh cùng nam diễn viên Edward James Olmos. Anh bắt đầu nói chuyện tại các trường học và các nhóm cộng đồng khác nhằm khuyến khích việc đọc. Anh khuyên các khán giả của mình nên dành hai mươi phút mỗi ngày cho việc đọc, như vậy họ có thể đọc tới một",
+              "is_heading": false,
+              "start_sec": 179.248,
+              "end_sec": 210.336
+            },
+            {
+              "seg_index": 9,
+              "display_text": "triệu từ mỗi năm. Một trong những câu nói yêu thích của anh là: “Sách có thể mang một người đi khắp thế giới – một chiếc thẻ thư viện sẽ đưa bạn đi xa hơn một tấm bằng lái xe.”",
+              "is_heading": false,
+              "start_sec": 210.336,
+              "end_sec": 221.912
+            },
+            {
+              "seg_index": 10,
+              "display_text": "Martinez nói: “Tôi bắt đầu đọc khi còn rất trẻ và hiện tại tôi vẫn tiếp tục đọc.",
+              "is_heading": false,
+              "start_sec": 221.912,
+              "end_sec": 228.352
+            },
+            {
+              "seg_index": 11,
+              "display_text": "Mỗi ngày tôi đọc rất nhiều. Tôi mong chờ được đọc. Tôi say mê văn học.”",
+              "is_heading": false,
+              "start_sec": 228.352,
+              "end_sec": 236.184
+            },
+            {
+              "seg_index": 12,
+              "display_text": "Mọi người bắt đầu nhận ra tài năng của Martinez. Năm 2004, anh giành được học bổng của Quỹ McArthur – thường được gọi là “Học bổng dành cho thiên tài”",
+              "is_heading": false,
+              "start_sec": 236.184,
+              "end_sec": 247.88
+            }
+          ]
+        }
+      }
     },
     {
       "part_index": 20,
@@ -4350,7 +4931,294 @@
       "chapter_title": "Chương 6: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG",
       "word_count": 741,
       "segment_count": 18,
-      "voices": {}
+      "voices": {
+        "hoai_my": {
+          "voice_key": "hoai_my",
+          "voice_id": "vi-VN-HoaiMyNeural",
+          "label": "Giọng: Nữ miền Nam ấm áp (Hoài My)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/hoai_my/part_020.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 238.968,
+          "duration": "03:59",
+          "size_bytes": 2868524,
+          "sha256": "7c8eb0e2fcdfd91331d4a4dee7c8261b925b33cfc74ea070cb50cf5287916be5",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.9,
+          "mean_volume_db": -16.8,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 6: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG — Phần 3",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 7.352
+            },
+            {
+              "seg_index": 1,
+              "display_text": "– vì “đã kết nối vai trò của thị trường và trung tâm sinh hoạt cộng đồng để tạo cảm hứng cho việc cảm nhận văn học và bảo tồn di sản nền văn học Latinh”. Anh trở thành Nhân vật Bảo trợ Tiểu thương của năm 2004 do Cơ quan Điều hành Tiểu Thương mại Hoa Kỳ bầu chọn. Anh được phong tặng danh hiệu Giáo sư danh dự bộ môn Văn học của trường Đại học Whittier năm 2005 và được vinh danh là một trong hai mươi sáu doanh nhân tuyệt vời nhất của Inc.com. Carlos Azula thuộc nhà xuất bản Random House đánh giá: “Rueben không chỉ bán sách",
+              "is_heading": false,
+              "start_sec": 7.352,
+              "end_sec": 40.36
+            },
+            {
+              "seg_index": 2,
+              "display_text": "mà còn bán thú vui đọc sách nữa.”",
+              "is_heading": false,
+              "start_sec": 40.36,
+              "end_sec": 44.232
+            },
+            {
+              "seg_index": 3,
+              "display_text": "Martinez vẫn không dừng lại. Ở độ tuổi trên 60, ông không có ý định thỏa mãn trên vinh quang. Ông được tiếp thêm năng lượng nhờ những gì mình làm.",
+              "is_heading": false,
+              "start_sec": 44.232,
+              "end_sec": 56.408
+            },
+            {
+              "seg_index": 4,
+              "display_text": "Khi Martinez bước sang tuổi 64, ông chia sẻ: “Tôi kiếm được nhiều tiền nhờ việc cắt tóc hơn là việc bán sách. Nhưng niềm vui của cuộc đời tôi là những gì tôi đang làm.” Martinez muốn tạo ra một chuỗi các cửa hàng sách trên cả nước và hy vọng đạt được con số 25 cửa hàng trước năm 2012.",
+              "is_heading": false,
+              "start_sec": 56.408,
+              "end_sec": 76.96
+            },
+            {
+              "seg_index": 5,
+              "display_text": "Ông nói: “Nếu trước đây tôi tiếp tục làm việc trong nhà máy, giờ tôi đã được nghỉ hưu một cách thoải mái. Nhưng tôi đã lựa chọn việc tự mình đi lên bằng nghề cắt tóc. Giờ đây với các hiệu sách, tôi sẽ làm việc cho đến cuối cuộc đời.",
+              "is_heading": false,
+              "start_sec": 76.96,
+              "end_sec": 93.0
+            },
+            {
+              "seg_index": 6,
+              "display_text": "Các con tôi nghĩ có lẽ tôi mất trí.” Không, ông không hề điên rồ. Ông chỉ tràn đầy niềm đam mê mà thôi!",
+              "is_heading": false,
+              "start_sec": 93.0,
+              "end_sec": 102.992
+            },
+            {
+              "seg_index": 7,
+              "display_text": "NIỀM ĐAM MÊ CÓ THỂ TIẾP SỨC CHO BẠN",
+              "is_heading": false,
+              "start_sec": 102.992,
+              "end_sec": 106.984
+            },
+            {
+              "seg_index": 8,
+              "display_text": "Niềm đam mê có thể tiếp sức cho mọi khía cạnh của cuộc sống mỗi người ‒ kể cả tài năng. Bạn có biết người nào tràn đầy niềm đam mê mà lại thiếu sinh lực để làm những điều có ý nghĩa với họ không? Tôi nghi ngờ điều đó. Một người có đam mê nhưng tài năng hạn chế sẽ làm tốt hơn một người thụ động dù sở hữu nhiều tài năng. Tại sao? Vì những người có đam mê hành động với lòng nhiệt tình không biên giới và họ chỉ biết tiến lên. Tài năng cộng với niềm đam mê mang lại sinh lực dồi dào.",
+              "is_heading": false,
+              "start_sec": 106.984,
+              "end_sec": 138.888
+            },
+            {
+              "seg_index": 9,
+              "display_text": "Hai tác giả Robert J. Kriegel và Louis Patler trích dẫn một nghiên cứu trên 1.500 người trong hơn hai mươi năm cho thấy niềm đam mê có thể tạo ra sự khác biệt trong sự nghiệp của một người lớn đến mức nào.",
+              "is_heading": false,
+              "start_sec": 138.888,
+              "end_sec": 151.976
+            },
+            {
+              "seg_index": 10,
+              "display_text": "Vào thời điểm bắt đầu của cuộc nghiên cứu, nhóm được chia thành Nhóm A, chiếm 83% mẫu nghiên cứu, gồm những người lựa chọn nghề nghiệp do triển vọng kiếm tiền để làm những gì họ muốn sau này; còn Nhóm B, chiếm 17% còn lại gồm những người lựa chọn nghề nghiệp vì lý do ngược lại, họ đang theo đuổi những gì hiện tại họ muốn làm và lo lắng về vấn đề tiền bạc sau này.",
+              "is_heading": false,
+              "start_sec": 151.976,
+              "end_sec": 176.608
+            },
+            {
+              "seg_index": 11,
+              "display_text": "Số liệu sau đây cho thấy một vài khám phá khiến chúng ta phải giật mình:",
+              "is_heading": false,
+              "start_sec": 176.608,
+              "end_sec": 182.304
+            },
+            {
+              "seg_index": 12,
+              "display_text": "• Sau hai mươi năm, 101 trong số 1.500 người này đã trở thành triệu phú.",
+              "is_heading": false,
+              "start_sec": 182.304,
+              "end_sec": 189.08
+            },
+            {
+              "seg_index": 13,
+              "display_text": "• Trong số các triệu phú, có 100/101 nằm người trong Nhóm B, nhóm lựa chọn theo đuổi những gì họ yêu thích.",
+              "is_heading": false,
+              "start_sec": 189.08,
+              "end_sec": 197.368
+            },
+            {
+              "seg_index": 14,
+              "display_text": "Có một câu ngạn ngữ: “Hãy tìm một điều gì đó bạn thích đến mức bạn có thể vui vẻ thực hiện nó mà không đòi hỏi gì cả, và nếu bạn học cách để có thể làm tốt nó, một ngày nào đó có người sẽ vui vẻ trả công cho bạn.” Khi điều đó đúng, câu khẩu hiệu sau đây cũng rất xác đáng: “Không gì vui bằng công việc.”",
+              "is_heading": false,
+              "start_sec": 197.368,
+              "end_sec": 218.856
+            },
+            {
+              "seg_index": 15,
+              "display_text": "SỨC MẠNH CỦA NIỀM ĐAM MÊ Để tiếp sinh lực cho tài năng của bạn, không gì có thể thay thế niềm đam mê.",
+              "is_heading": false,
+              "start_sec": 218.856,
+              "end_sec": 226.136
+            },
+            {
+              "seg_index": 16,
+              "display_text": "Hãy xem niềm đam mê có thể mang lại điều gì cho bạn:",
+              "is_heading": false,
+              "start_sec": 226.136,
+              "end_sec": 231.136
+            },
+            {
+              "seg_index": 17,
+              "display_text": "10. Đam mê là bước đầu tiên để tiến tới thành công Yêu thích những gì bạn làm là chìa khóa mở ra cánh cửa đến với thành công.",
+              "is_heading": false,
+              "start_sec": 231.136,
+              "end_sec": 238.968
+            }
+          ]
+        },
+        "nam_minh": {
+          "voice_key": "nam_minh",
+          "voice_id": "vi-VN-NamMinhNeural",
+          "label": "Giọng: Nam miền Bắc trầm ấm (Nam Minh)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/nam_minh/part_020.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 235.2,
+          "duration": "03:55",
+          "size_bytes": 2823308,
+          "sha256": "ebd5efc7b46e78b45685d889b98473c4653077bd969b72fc8be4b857fbcd119d",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.8,
+          "mean_volume_db": -16.9,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 6: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG — Phần 3",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 7.208
+            },
+            {
+              "seg_index": 1,
+              "display_text": "– vì “đã kết nối vai trò của thị trường và trung tâm sinh hoạt cộng đồng để tạo cảm hứng cho việc cảm nhận văn học và bảo tồn di sản nền văn học Latinh”. Anh trở thành Nhân vật Bảo trợ Tiểu thương của năm 2004 do Cơ quan Điều hành Tiểu Thương mại Hoa Kỳ bầu chọn. Anh được phong tặng danh hiệu Giáo sư danh dự bộ môn Văn học của trường Đại học Whittier năm 2005 và được vinh danh là một trong hai mươi sáu doanh nhân tuyệt vời nhất của Inc.com. Carlos Azula thuộc nhà xuất bản Random House đánh giá: “Rueben không chỉ bán sách",
+              "is_heading": false,
+              "start_sec": 7.208,
+              "end_sec": 40.408
+            },
+            {
+              "seg_index": 2,
+              "display_text": "mà còn bán thú vui đọc sách nữa.”",
+              "is_heading": false,
+              "start_sec": 40.408,
+              "end_sec": 44.208
+            },
+            {
+              "seg_index": 3,
+              "display_text": "Martinez vẫn không dừng lại. Ở độ tuổi trên 60, ông không có ý định thỏa mãn trên vinh quang. Ông được tiếp thêm năng lượng nhờ những gì mình làm.",
+              "is_heading": false,
+              "start_sec": 44.208,
+              "end_sec": 55.736
+            },
+            {
+              "seg_index": 4,
+              "display_text": "Khi Martinez bước sang tuổi 64, ông chia sẻ: “Tôi kiếm được nhiều tiền nhờ việc cắt tóc hơn là việc bán sách. Nhưng niềm vui của cuộc đời tôi là những gì tôi đang làm.” Martinez muốn tạo ra một chuỗi các cửa hàng sách trên cả nước và hy vọng đạt được con số 25 cửa hàng trước năm 2012.",
+              "is_heading": false,
+              "start_sec": 55.736,
+              "end_sec": 76.192
+            },
+            {
+              "seg_index": 5,
+              "display_text": "Ông nói: “Nếu trước đây tôi tiếp tục làm việc trong nhà máy, giờ tôi đã được nghỉ hưu một cách thoải mái. Nhưng tôi đã lựa chọn việc tự mình đi lên bằng nghề cắt tóc. Giờ đây với các hiệu sách, tôi sẽ làm việc cho đến cuối cuộc đời.",
+              "is_heading": false,
+              "start_sec": 76.192,
+              "end_sec": 91.992
+            },
+            {
+              "seg_index": 6,
+              "display_text": "Các con tôi nghĩ có lẽ tôi mất trí.” Không, ông không hề điên rồ. Ông chỉ tràn đầy niềm đam mê mà thôi!",
+              "is_heading": false,
+              "start_sec": 91.992,
+              "end_sec": 101.432
+            },
+            {
+              "seg_index": 7,
+              "display_text": "NIỀM ĐAM MÊ CÓ THỂ TIẾP SỨC CHO BẠN",
+              "is_heading": false,
+              "start_sec": 101.432,
+              "end_sec": 105.472
+            },
+            {
+              "seg_index": 8,
+              "display_text": "Niềm đam mê có thể tiếp sức cho mọi khía cạnh của cuộc sống mỗi người ‒ kể cả tài năng. Bạn có biết người nào tràn đầy niềm đam mê mà lại thiếu sinh lực để làm những điều có ý nghĩa với họ không? Tôi nghi ngờ điều đó. Một người có đam mê nhưng tài năng hạn chế sẽ làm tốt hơn một người thụ động dù sở hữu nhiều tài năng. Tại sao? Vì những người có đam mê hành động với lòng nhiệt tình không biên giới và họ chỉ biết tiến lên. Tài năng cộng với niềm đam mê mang lại sinh lực dồi dào.",
+              "is_heading": false,
+              "start_sec": 105.472,
+              "end_sec": 137.448
+            },
+            {
+              "seg_index": 9,
+              "display_text": "Hai tác giả Robert J. Kriegel và Louis Patler trích dẫn một nghiên cứu trên 1.500 người trong hơn hai mươi năm cho thấy niềm đam mê có thể tạo ra sự khác biệt trong sự nghiệp của một người lớn đến mức nào.",
+              "is_heading": false,
+              "start_sec": 137.448,
+              "end_sec": 149.72
+            },
+            {
+              "seg_index": 10,
+              "display_text": "Vào thời điểm bắt đầu của cuộc nghiên cứu, nhóm được chia thành Nhóm A, chiếm 83% mẫu nghiên cứu, gồm những người lựa chọn nghề nghiệp do triển vọng kiếm tiền để làm những gì họ muốn sau này; còn Nhóm B, chiếm 17% còn lại gồm những người lựa chọn nghề nghiệp vì lý do ngược lại, họ đang theo đuổi những gì hiện tại họ muốn làm và lo lắng về vấn đề tiền bạc sau này.",
+              "is_heading": false,
+              "start_sec": 149.72,
+              "end_sec": 174.328
+            },
+            {
+              "seg_index": 11,
+              "display_text": "Số liệu sau đây cho thấy một vài khám phá khiến chúng ta phải giật mình:",
+              "is_heading": false,
+              "start_sec": 174.328,
+              "end_sec": 179.52
+            },
+            {
+              "seg_index": 12,
+              "display_text": "• Sau hai mươi năm, 101 trong số 1.500 người này đã trở thành triệu phú.",
+              "is_heading": false,
+              "start_sec": 179.52,
+              "end_sec": 186.152
+            },
+            {
+              "seg_index": 13,
+              "display_text": "• Trong số các triệu phú, có 100/101 nằm người trong Nhóm B, nhóm lựa chọn theo đuổi những gì họ yêu thích.",
+              "is_heading": false,
+              "start_sec": 186.152,
+              "end_sec": 194.848
+            },
+            {
+              "seg_index": 14,
+              "display_text": "Có một câu ngạn ngữ: “Hãy tìm một điều gì đó bạn thích đến mức bạn có thể vui vẻ thực hiện nó mà không đòi hỏi gì cả, và nếu bạn học cách để có thể làm tốt nó, một ngày nào đó có người sẽ vui vẻ trả công cho bạn.” Khi điều đó đúng, câu khẩu hiệu sau đây cũng rất xác đáng: “Không gì vui bằng công việc.”",
+              "is_heading": false,
+              "start_sec": 194.848,
+              "end_sec": 215.4
+            },
+            {
+              "seg_index": 15,
+              "display_text": "SỨC MẠNH CỦA NIỀM ĐAM MÊ Để tiếp sinh lực cho tài năng của bạn, không gì có thể thay thế niềm đam mê.",
+              "is_heading": false,
+              "start_sec": 215.4,
+              "end_sec": 222.344
+            },
+            {
+              "seg_index": 16,
+              "display_text": "Hãy xem niềm đam mê có thể mang lại điều gì cho bạn:",
+              "is_heading": false,
+              "start_sec": 222.344,
+              "end_sec": 226.984
+            },
+            {
+              "seg_index": 17,
+              "display_text": "10. Đam mê là bước đầu tiên để tiến tới thành công Yêu thích những gì bạn làm là chìa khóa mở ra cánh cửa đến với thành công.",
+              "is_heading": false,
+              "start_sec": 226.984,
+              "end_sec": 235.2
+            }
+          ]
+        }
+      }
     },
     {
       "part_index": 21,
@@ -4360,7 +5228,392 @@
       "chapter_title": "Chương 6: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG",
       "word_count": 759,
       "segment_count": 25,
-      "voices": {}
+      "voices": {
+        "hoai_my": {
+          "voice_key": "hoai_my",
+          "voice_id": "vi-VN-HoaiMyNeural",
+          "label": "Giọng: Nữ miền Nam ấm áp (Hoài My)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/hoai_my/part_021.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 256.208,
+          "duration": "04:16",
+          "size_bytes": 3075596,
+          "sha256": "61f32310a6aef272679f5141c3b6de5105b37e5949a695fdc703bea8b39af903",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.9,
+          "mean_volume_db": -17.0,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 6: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG — Phần 4",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 7.28
+            },
+            {
+              "seg_index": 1,
+              "display_text": "Khi bạn không thích những gì bạn đang làm, nó sẽ thể hiện rất rõ ràng bất kể bạn cố gắng như thế nào để che giấu điều đó. Bạn có thể rơi vào trường hợp giống cậu bé Eddie. Bà cậu là người yêu thích nhạc kịch và bà có vé xem theo mùa.",
+              "is_heading": false,
+              "start_sec": 7.28,
+              "end_sec": 23.848
+            },
+            {
+              "seg_index": 2,
+              "display_text": "Vào ngày sinh nhật lần thứ tám của Eddie, bà đưa cậu đi xem một vở nhạc kịch của Wagner bằng tiếng Đức và coi đó là món quà sinh nhật dành cho cậu. Ngày hôm sau, theo gợi ý của mẹ, cậu bé viết một bức thư cảm ơn bà: “Bà yêu quý, cháu cảm ơn bà vì món quà sinh nhật. Đó là những gì cháu luôn muốn, nhưng không phải là muốn lắm. Yêu bà, cháu Eddie.”",
+              "is_heading": false,
+              "start_sec": 23.848,
+              "end_sec": 49.056
+            },
+            {
+              "seg_index": 3,
+              "display_text": "Thật khó thành công khi bạn không mong muốn làm điều đó. Đó là lý do vì sao niềm đam mê lại quan trọng đến vậy. Có một câu chuyện thú vị về nhà triết học Socrates và một chàng trai trẻ đầy cao ngạo. Một hôm, chàng trai trẻ tới gặp",
+              "is_heading": false,
+              "start_sec": 49.056,
+              "end_sec": 66.104
+            },
+            {
+              "seg_index": 4,
+              "display_text": "nhà triết học với nụ cười tự mãn và nói: “Thưa Socrates vĩ đại, con tìm ngài để xin tri thức.”",
+              "is_heading": false,
+              "start_sec": 66.104,
+              "end_sec": 73.336
+            },
+            {
+              "seg_index": 5,
+              "display_text": "Nhìn chàng trai trẻ nông cạn và rỗng tuếch, Socrates dẫn anh ta xuống biển, tới vùng nước sâu ngang thắt lưng, ông nói: “Hãy nói lại cho ta biết cậu muốn gì!”",
+              "is_heading": false,
+              "start_sec": 73.336,
+              "end_sec": 84.216
+            },
+            {
+              "seg_index": 6,
+              "display_text": "“Tri thức,” chàng trai mỉm cười trả lời.",
+              "is_heading": false,
+              "start_sec": 84.216,
+              "end_sec": 88.256
+            },
+            {
+              "seg_index": 7,
+              "display_text": "Socrates chộp lấy vai của chàng trai và nhấn đầu anh ta xuống nước, giữ anh ta như thế trong ba mươi giây. “Bây giờ cậu muốn gì?”",
+              "is_heading": false,
+              "start_sec": 88.256,
+              "end_sec": 97.984
+            },
+            {
+              "seg_index": 8,
+              "display_text": "“Trí tuệ, thưa Socrates vĩ đại,” chàng trai trẻ lắp bắp.",
+              "is_heading": false,
+              "start_sec": 97.984,
+              "end_sec": 103.536
+            },
+            {
+              "seg_index": 9,
+              "display_text": "Nhà triết học lại nhấn cậu xuống nước. Khi buông chàng trai ra, ông lại hỏi:",
+              "is_heading": false,
+              "start_sec": 103.536,
+              "end_sec": 110.84
+            },
+            {
+              "seg_index": 10,
+              "display_text": "“Cậu muốn gì nào?”",
+              "is_heading": false,
+              "start_sec": 110.84,
+              "end_sec": 113.68
+            },
+            {
+              "seg_index": 11,
+              "display_text": "“Tri thức, trí tuệ và…”, cậu chỉ kịp thốt ra như vậy trước khi bị nhấn xuống nước lần nữa, lần này thậm chí còn lâu hơn.",
+              "is_heading": false,
+              "start_sec": 113.68,
+              "end_sec": 122.352
+            },
+            {
+              "seg_index": 12,
+              "display_text": "“Cậu muốn gì nào?”, ông hỏi lại khi để chàng trai ngoi lên mặt nước. Chàng trai ho sặc sụa và thở gấp.",
+              "is_heading": false,
+              "start_sec": 122.352,
+              "end_sec": 131.0
+            },
+            {
+              "seg_index": 13,
+              "display_text": "Anh ta hét lên: “Không khí! Tôi cần không khí!”",
+              "is_heading": false,
+              "start_sec": 131.0,
+              "end_sec": 136.6
+            },
+            {
+              "seg_index": 14,
+              "display_text": "Quay về bờ, ông nói: “Khi cậu muốn tri thức như lúc cậu chỉ muốn có không khí thì cậu sẽ nhận được tri thức.”",
+              "is_heading": false,
+              "start_sec": 136.6,
+              "end_sec": 144.504
+            },
+            {
+              "seg_index": 15,
+              "display_text": "Cách duy nhất bạn có thể đạt được một điều gì đó có ý nghĩa là khi bạn thật sự muốn nó. Niềm đam mê đem lại điều đó.",
+              "is_heading": false,
+              "start_sec": 144.504,
+              "end_sec": 153.824
+            },
+            {
+              "seg_index": 16,
+              "display_text": "11. Niềm đam mê làm tăng ý chí Với tư cách là giáo viên về lĩnh vực tạo động lực cho con người, một trong những vai trò của tôi là cố gắng giúp người học đạt đến mức tiềm năng của mình.",
+              "is_heading": false,
+              "start_sec": 153.824,
+              "end_sec": 165.784
+            },
+            {
+              "seg_index": 17,
+              "display_text": "Trong nhiều năm, tôi đã cố truyền cảm hứng đam mê cho người nghe bằng một cách làm sai lầm. Tôi thường nói với mọi người điều gì làm tôi say mê, điều gì thúc đẩy tôi muốn đạt được thành tích và hành động với khả năng tốt nhất.",
+              "is_heading": false,
+              "start_sec": 165.784,
+              "end_sec": 179.904
+            },
+            {
+              "seg_index": 18,
+              "display_text": "Nhưng tôi chỉ thấy những kết quả không như tôi mong đợi – mọi người không phản hồi gì cả. Tôi không thể khơi dậy đam mê của người khác chỉ bằng cách chia sẻ đam mê của mình.",
+              "is_heading": false,
+              "start_sec": 179.904,
+              "end_sec": 191.36
+            },
+            {
+              "seg_index": 19,
+              "display_text": "Tôi quyết định chuyển trọng tâm. Thay vì chia sẻ đam mê, tôi bắt đầu giúp mọi người khám phá niềm đam mê của họ. Để làm điều đó, tôi đặt ra những câu hỏi sau:",
+              "is_heading": false,
+              "start_sec": 191.36,
+              "end_sec": 204.28
+            },
+            {
+              "seg_index": 20,
+              "display_text": "Bạn hát về điều gì?",
+              "is_heading": false,
+              "start_sec": 204.28,
+              "end_sec": 207.48
+            },
+            {
+              "seg_index": 21,
+              "display_text": "Bạn khóc vì cái gì?",
+              "is_heading": false,
+              "start_sec": 207.48,
+              "end_sec": 210.632
+            },
+            {
+              "seg_index": 22,
+              "display_text": "Bạn mơ ước thứ gì?",
+              "is_heading": false,
+              "start_sec": 210.632,
+              "end_sec": 213.76
+            },
+            {
+              "seg_index": 23,
+              "display_text": "Hai câu hỏi đầu đề cập tới những điều chạm vào nơi sâu nhất trong tâm hồn bạn ở hiện tại. Câu thứ ba trả lời điều gì sẽ mang đến cho bạn sự hài lòng trong tương lai. Câu trả lời cho những câu hỏi này thường giúp mọi người khám phá niềm đam mê thật sự của họ. Ai cũng có thể có niềm đam mê, nhưng không phải",
+              "is_heading": false,
+              "start_sec": 213.76,
+              "end_sec": 234.36
+            },
+            {
+              "seg_index": 24,
+              "display_text": "tất cả đều dành thời gian để khám phá nó. Và đó là một điều đáng xấu hổ. Đam mê là nhiên liệu của ý chí. Đam mê biến những cái bạn phải làm thành những điều bạn muốn làm. Những gì chúng ta đạt được trong đời ít được dựa trên những gì chúng ta muốn làm và chúng ta muốn làm điều đó nhiều đến mức nào.",
+              "is_heading": false,
+              "start_sec": 234.36,
+              "end_sec": 256.208
+            }
+          ]
+        },
+        "nam_minh": {
+          "voice_key": "nam_minh",
+          "voice_id": "vi-VN-NamMinhNeural",
+          "label": "Giọng: Nam miền Bắc trầm ấm (Nam Minh)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/nam_minh/part_021.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 253.352,
+          "duration": "04:13",
+          "size_bytes": 3041324,
+          "sha256": "c99052705e858e13be8fc5e79ca18bc5b978f1b374d044deab6ff1d1610bf2b7",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.7,
+          "mean_volume_db": -17.2,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 6: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG — Phần 4",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 7.28
+            },
+            {
+              "seg_index": 1,
+              "display_text": "Khi bạn không thích những gì bạn đang làm, nó sẽ thể hiện rất rõ ràng bất kể bạn cố gắng như thế nào để che giấu điều đó. Bạn có thể rơi vào trường hợp giống cậu bé Eddie. Bà cậu là người yêu thích nhạc kịch và bà có vé xem theo mùa.",
+              "is_heading": false,
+              "start_sec": 7.28,
+              "end_sec": 23.152
+            },
+            {
+              "seg_index": 2,
+              "display_text": "Vào ngày sinh nhật lần thứ tám của Eddie, bà đưa cậu đi xem một vở nhạc kịch của Wagner bằng tiếng Đức và coi đó là món quà sinh nhật dành cho cậu. Ngày hôm sau, theo gợi ý của mẹ, cậu bé viết một bức thư cảm ơn bà: “Bà yêu quý, cháu cảm ơn bà vì món quà sinh nhật. Đó là những gì cháu luôn muốn, nhưng không phải là muốn lắm. Yêu bà, cháu Eddie.”",
+              "is_heading": false,
+              "start_sec": 23.152,
+              "end_sec": 49.344
+            },
+            {
+              "seg_index": 3,
+              "display_text": "Thật khó thành công khi bạn không mong muốn làm điều đó. Đó là lý do vì sao niềm đam mê lại quan trọng đến vậy. Có một câu chuyện thú vị về nhà triết học Socrates và một chàng trai trẻ đầy cao ngạo. Một hôm, chàng trai trẻ tới gặp",
+              "is_heading": false,
+              "start_sec": 49.344,
+              "end_sec": 66.296
+            },
+            {
+              "seg_index": 4,
+              "display_text": "nhà triết học với nụ cười tự mãn và nói: “Thưa Socrates vĩ đại, con tìm ngài để xin tri thức.”",
+              "is_heading": false,
+              "start_sec": 66.296,
+              "end_sec": 73.696
+            },
+            {
+              "seg_index": 5,
+              "display_text": "Nhìn chàng trai trẻ nông cạn và rỗng tuếch, Socrates dẫn anh ta xuống biển, tới vùng nước sâu ngang thắt lưng, ông nói: “Hãy nói lại cho ta biết cậu muốn gì!”",
+              "is_heading": false,
+              "start_sec": 73.696,
+              "end_sec": 85.392
+            },
+            {
+              "seg_index": 6,
+              "display_text": "“Tri thức,” chàng trai mỉm cười trả lời.",
+              "is_heading": false,
+              "start_sec": 85.392,
+              "end_sec": 89.504
+            },
+            {
+              "seg_index": 7,
+              "display_text": "Socrates chộp lấy vai của chàng trai và nhấn đầu anh ta xuống nước, giữ anh ta như thế trong ba mươi giây. “Bây giờ cậu muốn gì?”",
+              "is_heading": false,
+              "start_sec": 89.504,
+              "end_sec": 99.112
+            },
+            {
+              "seg_index": 8,
+              "display_text": "“Trí tuệ, thưa Socrates vĩ đại,” chàng trai trẻ lắp bắp.",
+              "is_heading": false,
+              "start_sec": 99.112,
+              "end_sec": 104.76
+            },
+            {
+              "seg_index": 9,
+              "display_text": "Nhà triết học lại nhấn cậu xuống nước. Khi buông chàng trai ra, ông lại hỏi:",
+              "is_heading": false,
+              "start_sec": 104.76,
+              "end_sec": 112.136
+            },
+            {
+              "seg_index": 10,
+              "display_text": "“Cậu muốn gì nào?”",
+              "is_heading": false,
+              "start_sec": 112.136,
+              "end_sec": 114.952
+            },
+            {
+              "seg_index": 11,
+              "display_text": "“Tri thức, trí tuệ và…”, cậu chỉ kịp thốt ra như vậy trước khi bị nhấn xuống nước lần nữa, lần này thậm chí còn lâu hơn.",
+              "is_heading": false,
+              "start_sec": 114.952,
+              "end_sec": 123.624
+            },
+            {
+              "seg_index": 12,
+              "display_text": "“Cậu muốn gì nào?”, ông hỏi lại khi để chàng trai ngoi lên mặt nước. Chàng trai ho sặc sụa và thở gấp.",
+              "is_heading": false,
+              "start_sec": 123.624,
+              "end_sec": 131.528
+            },
+            {
+              "seg_index": 13,
+              "display_text": "Anh ta hét lên: “Không khí! Tôi cần không khí!”",
+              "is_heading": false,
+              "start_sec": 131.528,
+              "end_sec": 137.296
+            },
+            {
+              "seg_index": 14,
+              "display_text": "Quay về bờ, ông nói: “Khi cậu muốn tri thức như lúc cậu chỉ muốn có không khí thì cậu sẽ nhận được tri thức.”",
+              "is_heading": false,
+              "start_sec": 137.296,
+              "end_sec": 144.816
+            },
+            {
+              "seg_index": 15,
+              "display_text": "Cách duy nhất bạn có thể đạt được một điều gì đó có ý nghĩa là khi bạn thật sự muốn nó. Niềm đam mê đem lại điều đó.",
+              "is_heading": false,
+              "start_sec": 144.816,
+              "end_sec": 153.536
+            },
+            {
+              "seg_index": 16,
+              "display_text": "11. Niềm đam mê làm tăng ý chí Với tư cách là giáo viên về lĩnh vực tạo động lực cho con người, một trong những vai trò của tôi là cố gắng giúp người học đạt đến mức tiềm năng của mình.",
+              "is_heading": false,
+              "start_sec": 153.536,
+              "end_sec": 164.92
+            },
+            {
+              "seg_index": 17,
+              "display_text": "Trong nhiều năm, tôi đã cố truyền cảm hứng đam mê cho người nghe bằng một cách làm sai lầm. Tôi thường nói với mọi người điều gì làm tôi say mê, điều gì thúc đẩy tôi muốn đạt được thành tích và hành động với khả năng tốt nhất.",
+              "is_heading": false,
+              "start_sec": 164.92,
+              "end_sec": 179.712
+            },
+            {
+              "seg_index": 18,
+              "display_text": "Nhưng tôi chỉ thấy những kết quả không như tôi mong đợi – mọi người không phản hồi gì cả. Tôi không thể khơi dậy đam mê của người khác chỉ bằng cách chia sẻ đam mê của mình.",
+              "is_heading": false,
+              "start_sec": 179.712,
+              "end_sec": 190.352
+            },
+            {
+              "seg_index": 19,
+              "display_text": "Tôi quyết định chuyển trọng tâm. Thay vì chia sẻ đam mê, tôi bắt đầu giúp mọi người khám phá niềm đam mê của họ. Để làm điều đó, tôi đặt ra những câu hỏi sau:",
+              "is_heading": false,
+              "start_sec": 190.352,
+              "end_sec": 203.632
+            },
+            {
+              "seg_index": 20,
+              "display_text": "Bạn hát về điều gì?",
+              "is_heading": false,
+              "start_sec": 203.632,
+              "end_sec": 206.568
+            },
+            {
+              "seg_index": 21,
+              "display_text": "Bạn khóc vì cái gì?",
+              "is_heading": false,
+              "start_sec": 206.568,
+              "end_sec": 209.672
+            },
+            {
+              "seg_index": 22,
+              "display_text": "Bạn mơ ước thứ gì?",
+              "is_heading": false,
+              "start_sec": 209.672,
+              "end_sec": 212.656
+            },
+            {
+              "seg_index": 23,
+              "display_text": "Hai câu hỏi đầu đề cập tới những điều chạm vào nơi sâu nhất trong tâm hồn bạn ở hiện tại. Câu thứ ba trả lời điều gì sẽ mang đến cho bạn sự hài lòng trong tương lai. Câu trả lời cho những câu hỏi này thường giúp mọi người khám phá niềm đam mê thật sự của họ. Ai cũng có thể có niềm đam mê, nhưng không phải",
+              "is_heading": false,
+              "start_sec": 212.656,
+              "end_sec": 232.968
+            },
+            {
+              "seg_index": 24,
+              "display_text": "tất cả đều dành thời gian để khám phá nó. Và đó là một điều đáng xấu hổ. Đam mê là nhiên liệu của ý chí. Đam mê biến những cái bạn phải làm thành những điều bạn muốn làm. Những gì chúng ta đạt được trong đời ít được dựa trên những gì chúng ta muốn làm và chúng ta muốn làm điều đó nhiều đến mức nào.",
+              "is_heading": false,
+              "start_sec": 232.968,
+              "end_sec": 253.352
+            }
+          ]
+        }
+      }
     },
     {
       "part_index": 22,
@@ -4370,7 +5623,252 @@
       "chapter_title": "Chương 7: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG (Phần 2)",
       "word_count": 692,
       "segment_count": 15,
-      "voices": {}
+      "voices": {
+        "hoai_my": {
+          "voice_key": "hoai_my",
+          "voice_id": "vi-VN-HoaiMyNeural",
+          "label": "Giọng: Nữ miền Nam ấm áp (Hoài My)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/hoai_my/part_022.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 231.24,
+          "duration": "03:51",
+          "size_bytes": 2775788,
+          "sha256": "b782096906000fc8505dd16c8898920e2390f49e4571968395644a563df228e6",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.9,
+          "mean_volume_db": -17.1,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 7: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG (Phần 2) — Phần 1",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 8.048
+            },
+            {
+              "seg_index": 1,
+              "display_text": "Bí mật của ý chí chính là sức mạnh ham muốn. Những người khao khát đạt được một điều gì đó một cách mạnh mẽ thường tìm thấy ý chí để đạt được nó.",
+              "is_heading": false,
+              "start_sec": 8.048,
+              "end_sec": 17.968
+            },
+            {
+              "seg_index": 2,
+              "display_text": "Bạn không thể giúp người khác trở thành người chiến thắng trừ phi họ muốn giành chiến thắng. Nhà vô địch trở thành nhà vô địch từ bên trong nội tâm chứ không phải chỉ có vẻ bề ngoài.",
+              "is_heading": false,
+              "start_sec": 17.968,
+              "end_sec": 29.16
+            },
+            {
+              "seg_index": 3,
+              "display_text": "12. Niềm đam mê tiếp năng lượng Khi bạn có niềm đam mê, bạn sẽ được tiếp năng lượng. Bạn không phải tạo ra sự kiên trì vì niềm đam mê hiện hữu tự nhiên trong bạn. Nó giúp bạn tận hưởng cuộc hành trình lúc nào cũng như khi bạn đã tới đích. Không có niềm đam mê, con đường dẫn tới thành công sẽ trở nên quá dài và khó khăn.",
+              "is_heading": false,
+              "start_sec": 29.16,
+              "end_sec": 51.608
+            },
+            {
+              "seg_index": 4,
+              "display_text": "Margaret − vợ tôi, luôn gọi tôi là “Chú thỏ năng lượng” sau khi cô ấy xem chương trình quảng cáo về chú thỏ chạy bằng pin liên tục di chuyển. Tôi nghĩ vợ tôi làm thế là có ý tốt. Đúng là tôi có nhiều năng lượng. Với tôi, luôn có những điều để hy vọng, luôn có những người để tìm gặp và luôn có những mục tiêu cần phải đạt được. Lý do chính của tất cả những điều đó là niềm đam mê! Chúng ta thường đánh giá một người giàu hay nghèo năng lượng dựa trên việc họ làm nhiều hay ít, nhưng tôi đã đi đến kết luận là sẽ thích hợp hơn nếu đánh giá họ có",
+              "is_heading": false,
+              "start_sec": 51.608,
+              "end_sec": 89.32
+            },
+            {
+              "seg_index": 5,
+              "display_text": "nhiều hay ít đam mê.",
+              "is_heading": false,
+              "start_sec": 89.32,
+              "end_sec": 92.52
+            },
+            {
+              "seg_index": 6,
+              "display_text": "Trong cuộc giao lưu tại một hội nghị, một người đã hỏi tôi: “Bí quyết của niềm đam mê mà ông có là gì?” Phải mất một lúc tôi mới có thể diễn đạt được câu trả lời:",
+              "is_heading": false,
+              "start_sec": 92.52,
+              "end_sec": 104.384
+            },
+            {
+              "seg_index": 7,
+              "display_text": "1. Tôi giỏi những gì tôi làm (thế mạnh).",
+              "is_heading": false,
+              "start_sec": 104.384,
+              "end_sec": 109.144
+            },
+            {
+              "seg_index": 8,
+              "display_text": "2. Những gì tôi làm tạo ra sự khác biệt (kết quả).",
+              "is_heading": false,
+              "start_sec": 109.144,
+              "end_sec": 114.432
+            },
+            {
+              "seg_index": 9,
+              "display_text": "3. Khi tôi làm những việc buộc phải làm, tôi thấy sung sức nhất (mục đích).",
+              "is_heading": false,
+              "start_sec": 114.432,
+              "end_sec": 120.776
+            },
+            {
+              "seg_index": 10,
+              "display_text": "Tôi tin tất cả những người có niềm đam mê đều cảm thấy như thế. Charles Lindbergh, một người tiên phong trong lĩnh vực hàng không, nhận xét: “Liều adrenalin mạnh nhất là thực hiện những gì bạn nóng lòng muốn làm. Bạn cảm thấy mình có thể bay mà không cần máy bay.”",
+              "is_heading": false,
+              "start_sec": 120.776,
+              "end_sec": 140.392
+            },
+            {
+              "seg_index": 11,
+              "display_text": "Một số người nói rằng họ cảm thấy như mình bùng cháy. Sự thật là họ có thể chưa bao giờ bùng cháy ngay từ đầu. Nhà văn kiêm biên tập viên Norman Cousins nói: “Cái chết không phải là mất mát lớn nhất trong đời. Mất mát lớn nhất là những gì chết đi trong mỗi người khi chúng ta đang sống.” Không có niềm đam mê, một phần trong chúng ta sẽ chết. Nếu không cẩn thận, chúng ta sẽ có kết cục giống một người có bia mộ được khắc như sau: “Chết khi 30. Chôn cất",
+              "is_heading": false,
+              "start_sec": 140.392,
+              "end_sec": 172.248
+            },
+            {
+              "seg_index": 12,
+              "display_text": "khi 60.” Đừng cho phép điều đó xảy ra với bạn. Hãy giống như Rueben Martinez, người vẫn luôn mạnh mẽ vượt qua tuổi sáu mươi. Mọi người vẫn nói về ông như thể ông đang sống bằng nửa số tuổi của mình vậy. Điều gì đem đến cho ông năng lượng đó? Chính là niềm đam mê!",
+              "is_heading": false,
+              "start_sec": 172.248,
+              "end_sec": 194.912
+            },
+            {
+              "seg_index": 13,
+              "display_text": "13. Đam mê là nền tảng của sự xuất sắc Niềm đam mê có thể biến một người từ mức trung bình lên mức xuất sắc. Tôi có thể khẳng định với bạn điều đó từ kinh nghiệm thực tế. Khi còn học trung học, tôi không phải là một học sinh ưu tú. Ưu tiên của tôi: thứ nhất là bóng rổ, thứ hai là bạn bè và thứ ba mới là học tập. Tại sao? Vì chơi bóng rổ và dành thời gian cho bạn bè là những điều tôi say mê. Tôi học, nhưng chỉ để làm hài lòng cha mẹ.",
+              "is_heading": false,
+              "start_sec": 194.912,
+              "end_sec": 226.672
+            },
+            {
+              "seg_index": 14,
+              "display_text": "Với tôi, trường học có rất ít sự lôi cuốn.",
+              "is_heading": false,
+              "start_sec": 226.672,
+              "end_sec": 231.24
+            }
+          ]
+        },
+        "nam_minh": {
+          "voice_key": "nam_minh",
+          "voice_id": "vi-VN-NamMinhNeural",
+          "label": "Giọng: Nam miền Bắc trầm ấm (Nam Minh)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/nam_minh/part_022.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 228.36,
+          "duration": "03:48",
+          "size_bytes": 2741228,
+          "sha256": "61831b09cd17cd9911a0d3e5c1562abd0121882d056f663b4d096dbd63f15766",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.9,
+          "mean_volume_db": -17.0,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 7: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG (Phần 2) — Phần 1",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 8.168
+            },
+            {
+              "seg_index": 1,
+              "display_text": "Bí mật của ý chí chính là sức mạnh ham muốn. Những người khao khát đạt được một điều gì đó một cách mạnh mẽ thường tìm thấy ý chí để đạt được nó.",
+              "is_heading": false,
+              "start_sec": 8.168,
+              "end_sec": 18.448
+            },
+            {
+              "seg_index": 2,
+              "display_text": "Bạn không thể giúp người khác trở thành người chiến thắng trừ phi họ muốn giành chiến thắng. Nhà vô địch trở thành nhà vô địch từ bên trong nội tâm chứ không phải chỉ có vẻ bề ngoài.",
+              "is_heading": false,
+              "start_sec": 18.448,
+              "end_sec": 29.592
+            },
+            {
+              "seg_index": 3,
+              "display_text": "12. Niềm đam mê tiếp năng lượng Khi bạn có niềm đam mê, bạn sẽ được tiếp năng lượng. Bạn không phải tạo ra sự kiên trì vì niềm đam mê hiện hữu tự nhiên trong bạn. Nó giúp bạn tận hưởng cuộc hành trình lúc nào cũng như khi bạn đã tới đích. Không có niềm đam mê, con đường dẫn tới thành công sẽ trở nên quá dài và khó khăn.",
+              "is_heading": false,
+              "start_sec": 29.592,
+              "end_sec": 52.232
+            },
+            {
+              "seg_index": 4,
+              "display_text": "Margaret − vợ tôi, luôn gọi tôi là “Chú thỏ năng lượng” sau khi cô ấy xem chương trình quảng cáo về chú thỏ chạy bằng pin liên tục di chuyển. Tôi nghĩ vợ tôi làm thế là có ý tốt. Đúng là tôi có nhiều năng lượng. Với tôi, luôn có những điều để hy vọng, luôn có những người để tìm gặp và luôn có những mục tiêu cần phải đạt được. Lý do chính của tất cả những điều đó là niềm đam mê! Chúng ta thường đánh giá một người giàu hay nghèo năng lượng dựa trên việc họ làm nhiều hay ít, nhưng tôi đã đi đến kết luận là sẽ thích hợp hơn nếu đánh giá họ có",
+              "is_heading": false,
+              "start_sec": 52.232,
+              "end_sec": 88.672
+            },
+            {
+              "seg_index": 5,
+              "display_text": "nhiều hay ít đam mê.",
+              "is_heading": false,
+              "start_sec": 88.672,
+              "end_sec": 91.824
+            },
+            {
+              "seg_index": 6,
+              "display_text": "Trong cuộc giao lưu tại một hội nghị, một người đã hỏi tôi: “Bí quyết của niềm đam mê mà ông có là gì?” Phải mất một lúc tôi mới có thể diễn đạt được câu trả lời:",
+              "is_heading": false,
+              "start_sec": 91.824,
+              "end_sec": 102.992
+            },
+            {
+              "seg_index": 7,
+              "display_text": "1. Tôi giỏi những gì tôi làm (thế mạnh).",
+              "is_heading": false,
+              "start_sec": 102.992,
+              "end_sec": 107.656
+            },
+            {
+              "seg_index": 8,
+              "display_text": "2. Những gì tôi làm tạo ra sự khác biệt (kết quả).",
+              "is_heading": false,
+              "start_sec": 107.656,
+              "end_sec": 112.608
+            },
+            {
+              "seg_index": 9,
+              "display_text": "3. Khi tôi làm những việc buộc phải làm, tôi thấy sung sức nhất (mục đích).",
+              "is_heading": false,
+              "start_sec": 112.608,
+              "end_sec": 118.688
+            },
+            {
+              "seg_index": 10,
+              "display_text": "Tôi tin tất cả những người có niềm đam mê đều cảm thấy như thế. Charles Lindbergh, một người tiên phong trong lĩnh vực hàng không, nhận xét: “Liều adrenalin mạnh nhất là thực hiện những gì bạn nóng lòng muốn làm. Bạn cảm thấy mình có thể bay mà không cần máy bay.”",
+              "is_heading": false,
+              "start_sec": 118.688,
+              "end_sec": 138.256
+            },
+            {
+              "seg_index": 11,
+              "display_text": "Một số người nói rằng họ cảm thấy như mình bùng cháy. Sự thật là họ có thể chưa bao giờ bùng cháy ngay từ đầu. Nhà văn kiêm biên tập viên Norman Cousins nói: “Cái chết không phải là mất mát lớn nhất trong đời. Mất mát lớn nhất là những gì chết đi trong mỗi người khi chúng ta đang sống.” Không có niềm đam mê, một phần trong chúng ta sẽ chết. Nếu không cẩn thận, chúng ta sẽ có kết cục giống một người có bia mộ được khắc như sau: “Chết khi 30. Chôn cất",
+              "is_heading": false,
+              "start_sec": 138.256,
+              "end_sec": 170.376
+            },
+            {
+              "seg_index": 12,
+              "display_text": "khi 60.” Đừng cho phép điều đó xảy ra với bạn. Hãy giống như Rueben Martinez, người vẫn luôn mạnh mẽ vượt qua tuổi sáu mươi. Mọi người vẫn nói về ông như thể ông đang sống bằng nửa số tuổi của mình vậy. Điều gì đem đến cho ông năng lượng đó? Chính là niềm đam mê!",
+              "is_heading": false,
+              "start_sec": 170.376,
+              "end_sec": 192.416
+            },
+            {
+              "seg_index": 13,
+              "display_text": "13. Đam mê là nền tảng của sự xuất sắc Niềm đam mê có thể biến một người từ mức trung bình lên mức xuất sắc. Tôi có thể khẳng định với bạn điều đó từ kinh nghiệm thực tế. Khi còn học trung học, tôi không phải là một học sinh ưu tú. Ưu tiên của tôi: thứ nhất là bóng rổ, thứ hai là bạn bè và thứ ba mới là học tập. Tại sao? Vì chơi bóng rổ và dành thời gian cho bạn bè là những điều tôi say mê. Tôi học, nhưng chỉ để làm hài lòng cha mẹ.",
+              "is_heading": false,
+              "start_sec": 192.416,
+              "end_sec": 224.056
+            },
+            {
+              "seg_index": 14,
+              "display_text": "Với tôi, trường học có rất ít sự lôi cuốn.",
+              "is_heading": false,
+              "start_sec": 224.056,
+              "end_sec": 228.36
+            }
+          ]
+        }
+      }
     },
     {
       "part_index": 23,
@@ -4380,7 +5878,224 @@
       "chapter_title": "Chương 7: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG (Phần 2)",
       "word_count": 763,
       "segment_count": 13,
-      "voices": {}
+      "voices": {
+        "hoai_my": {
+          "voice_key": "hoai_my",
+          "voice_id": "vi-VN-HoaiMyNeural",
+          "label": "Giọng: Nữ miền Nam ấm áp (Hoài My)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/hoai_my/part_023.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 240.248,
+          "duration": "04:00",
+          "size_bytes": 2884076,
+          "sha256": "a7b14ff2a9d5bdf86fd84bb228524a6924125893a990f8581b5100e94efc00d5",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.8,
+          "mean_volume_db": -17.0,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 7: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG (Phần 2) — Phần 2",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 8.216
+            },
+            {
+              "seg_index": 1,
+              "display_text": "Mọi thứ thay đổi khi tôi học đại học. Lần đầu tiên tôi học những môn có ý nghĩa với mình. Các môn học rất thú vị và sẽ được áp dụng cho nghề nghiệp tương lai của tôi. Điểm số của tôi được nâng cao nhờ niềm đam mê. Khi học phổ thông, thỉnh thoảng tôi vẫn nằm trong “danh sách” của thầy hiệu trưởng (và đây không phải là điều tốt đẹp gì), nhưng ở đại học, tôi liên tục có tên trong danh sách của thầy trưởng khoa. Đam mê đã dấy lên trong tôi niềm mong ước đạt đến sự xuất sắc.",
+              "is_heading": false,
+              "start_sec": 8.216,
+              "end_sec": 41.368
+            },
+            {
+              "seg_index": 2,
+              "display_text": "Martin Luther King Jr., một nhà lãnh đạo luôn đấu tranh vì quyền công dân, khẳng định: “Nếu một người chưa khám phá được điều mà mình có thể chết vì nó thì người đó không đáng sống.” Khi bạn tìm thấy mục đích tức là bạn tìm thấy đam mê. Và khi bạn tìm thấy đam mê, nó sẽ tiếp năng lượng cho tài năng của bạn để bạn trở nên xuất sắc.",
+              "is_heading": false,
+              "start_sec": 41.368,
+              "end_sec": 63.144
+            },
+            {
+              "seg_index": 3,
+              "display_text": "14. Đam mê là chìa khóa của thành công Đối với hầu hết mọi người, mỗi khi có một điều gì đó kích thích tâm hồn họ thì những điều bất khả thi biến mất. Có lẽ đó là lý do vì sao nhà triết học, nhà thơ Ralph Waldo Emerson, đã viết: “Mọi bước tiến vĩ đại và uy nghi trong lịch sử thế giới đều là thắng lợi của lòng nhiệt thành.”",
+              "is_heading": false,
+              "start_sec": 63.144,
+              "end_sec": 85.712
+            },
+            {
+              "seg_index": 4,
+              "display_text": "Khi được hỏi điều gì khiến bạn thành công, khoảng hai trăm vị giám đốc điều hành đều khẳng định phẩm chất số một là sự nhiệt tình, chứ không phải tài năng.",
+              "is_heading": false,
+              "start_sec": 85.712,
+              "end_sec": 94.984
+            },
+            {
+              "seg_index": 5,
+              "display_text": "80% trong số họ thừa nhận cần có ngọn lửa nhiệt huyết mới mong đạt được thành công.",
+              "is_heading": false,
+              "start_sec": 94.984,
+              "end_sec": 101.472
+            },
+            {
+              "seg_index": 6,
+              "display_text": "Những người tài năng nhất không hẳn là người luôn chiến thắng. Nếu không, làm sao có thể giải thích thành công của đội hockey Olympic Hoa Kỳ năm 1980, một sự kiện đã được dựng thành bộ phim Miracle (Điều kỳ diệu); hoặc sự nghiệp giúp ghi danh vào Bảo tàng Danh vọng của cầu thủ bóng rổ Larry Bird và cầu thủ bóng đá Joe Montana? Ronnie Lott, một đồng đội của Montana, đã nhận xét về anh: “Bạn không thể đo được sự nhiệt tâm của anh ấy bằng một cái thước đo hay",
+              "is_heading": false,
+              "start_sec": 101.472,
+              "end_sec": 134.864
+            },
+            {
+              "seg_index": 7,
+              "display_text": "một chiếc đồng hồ bấm giờ.” Cần nhiều hơn tài năng để tạo nên thành công. Bạn cần niềm đam mê.",
+              "is_heading": false,
+              "start_sec": 134.864,
+              "end_sec": 144.016
+            },
+            {
+              "seg_index": 8,
+              "display_text": "15. Đam mê có sức lan tỏa Nhà văn kiêm chuyên gia quảng cáo Eleanor Doan nhận xét: “Bạn không thể nhóm lên ngọn lửa của lòng nhiệt huyết cho bất kỳ người nào cho đến khi nó đang bùng cháy trong chính trái tim bạn.” Tôi tin điều đó đúng. Một trong những môn học yêu thích của tôi là Truyền thông. Tôi đã nghiên cứu và giảng dạy bộ môn này nhiều năm và tôi luôn thích quan sát các đối tượng khi đang giao tiếp.",
+              "is_heading": false,
+              "start_sec": 144.016,
+              "end_sec": 168.696
+            },
+            {
+              "seg_index": 9,
+              "display_text": "Tôi tin rằng con người được chỉ dẫn bởi lý trí nhưng họ được khơi nguồn bởi đam mê.",
+              "is_heading": false,
+              "start_sec": 168.696,
+              "end_sec": 174.824
+            },
+            {
+              "seg_index": 10,
+              "display_text": "Một bản tóm tắt về các nhà lãnh đạo và doanh nhân có tầm ảnh hưởng sâu rộng trong lịch sử cũng cho thấy niềm đam mê của họ có “sức lan tỏa” với những người khác. Một trong những nhân vật mà tôi yêu thích nhất là Winston Churchill. Vào thập niên 1930, Churchill bắt đầu trở nên mờ nhạt trong nền chính trị Anh. Nhưng sự nổi lên của Hitler đã gia tăng niềm đam mê trong Churchill.",
+              "is_heading": false,
+              "start_sec": 174.824,
+              "end_sec": 200.512
+            },
+            {
+              "seg_index": 11,
+              "display_text": "Churchill là một trong những người tiên phong lên tiếng chống chủ nghĩa phát xít. Niềm đam mê của ông chính là bảo vệ tự do và dân chủ. Khi Hitler tuyên bố chiến tranh, mưu toan xâm chiếm châu Âu và thôn tính nước Anh, khát vọng đấu tranh chống lại kẻ thù của Churchill có sức lan truyền mạnh mẽ đến người dân Anh và lan sang cả nước Mỹ. Không có Churchill, số phận của thế giới tự do có thể đã khác đi.",
+              "is_heading": false,
+              "start_sec": 200.512,
+              "end_sec": 227.568
+            },
+            {
+              "seg_index": 12,
+              "display_text": "TÀI NĂNG + ĐAM MÊ = MỘT NGƯỜI TÀI NĂNG ÁP DỤNG CÔNG THỨC TÀI NĂNG VÀO HOẠT ĐỘNG Nếu bạn không có mức năng lượng bạn mong muốn thì bạn cần phải kích thích niềm đam mê của mình. Sau đây là một vài lời khuyên dành cho bạn:",
+              "is_heading": false,
+              "start_sec": 227.568,
+              "end_sec": 240.248
+            }
+          ]
+        },
+        "nam_minh": {
+          "voice_key": "nam_minh",
+          "voice_id": "vi-VN-NamMinhNeural",
+          "label": "Giọng: Nam miền Bắc trầm ấm (Nam Minh)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/nam_minh/part_023.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 241.28,
+          "duration": "04:01",
+          "size_bytes": 2896460,
+          "sha256": "026ac2a5bd00c6313619666d0e6a39663214cb5954b06ad4e9d748989178fa1c",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.8,
+          "mean_volume_db": -16.9,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 7: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG (Phần 2) — Phần 2",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 8.312
+            },
+            {
+              "seg_index": 1,
+              "display_text": "Mọi thứ thay đổi khi tôi học đại học. Lần đầu tiên tôi học những môn có ý nghĩa với mình. Các môn học rất thú vị và sẽ được áp dụng cho nghề nghiệp tương lai của tôi. Điểm số của tôi được nâng cao nhờ niềm đam mê. Khi học phổ thông, thỉnh thoảng tôi vẫn nằm trong “danh sách” của thầy hiệu trưởng (và đây không phải là điều tốt đẹp gì), nhưng ở đại học, tôi liên tục có tên trong danh sách của thầy trưởng khoa. Đam mê đã dấy lên trong tôi niềm mong ước đạt đến sự xuất sắc.",
+              "is_heading": false,
+              "start_sec": 8.312,
+              "end_sec": 40.12
+            },
+            {
+              "seg_index": 2,
+              "display_text": "Martin Luther King Jr., một nhà lãnh đạo luôn đấu tranh vì quyền công dân, khẳng định: “Nếu một người chưa khám phá được điều mà mình có thể chết vì nó thì người đó không đáng sống.” Khi bạn tìm thấy mục đích tức là bạn tìm thấy đam mê. Và khi bạn tìm thấy đam mê, nó sẽ tiếp năng lượng cho tài năng của bạn để bạn trở nên xuất sắc.",
+              "is_heading": false,
+              "start_sec": 40.12,
+              "end_sec": 63.24
+            },
+            {
+              "seg_index": 3,
+              "display_text": "14. Đam mê là chìa khóa của thành công Đối với hầu hết mọi người, mỗi khi có một điều gì đó kích thích tâm hồn họ thì những điều bất khả thi biến mất. Có lẽ đó là lý do vì sao nhà triết học, nhà thơ Ralph Waldo Emerson, đã viết: “Mọi bước tiến vĩ đại và uy nghi trong lịch sử thế giới đều là thắng lợi của lòng nhiệt thành.”",
+              "is_heading": false,
+              "start_sec": 63.24,
+              "end_sec": 85.616
+            },
+            {
+              "seg_index": 4,
+              "display_text": "Khi được hỏi điều gì khiến bạn thành công, khoảng hai trăm vị giám đốc điều hành đều khẳng định phẩm chất số một là sự nhiệt tình, chứ không phải tài năng.",
+              "is_heading": false,
+              "start_sec": 85.616,
+              "end_sec": 95.104
+            },
+            {
+              "seg_index": 5,
+              "display_text": "80% trong số họ thừa nhận cần có ngọn lửa nhiệt huyết mới mong đạt được thành công.",
+              "is_heading": false,
+              "start_sec": 95.104,
+              "end_sec": 101.448
+            },
+            {
+              "seg_index": 6,
+              "display_text": "Những người tài năng nhất không hẳn là người luôn chiến thắng. Nếu không, làm sao có thể giải thích thành công của đội hockey Olympic Hoa Kỳ năm 1980, một sự kiện đã được dựng thành bộ phim Miracle (Điều kỳ diệu); hoặc sự nghiệp giúp ghi danh vào Bảo tàng Danh vọng của cầu thủ bóng rổ Larry Bird và cầu thủ bóng đá Joe Montana? Ronnie Lott, một đồng đội của Montana, đã nhận xét về anh: “Bạn không thể đo được sự nhiệt tâm của anh ấy bằng một cái thước đo hay",
+              "is_heading": false,
+              "start_sec": 101.448,
+              "end_sec": 134.576
+            },
+            {
+              "seg_index": 7,
+              "display_text": "một chiếc đồng hồ bấm giờ.” Cần nhiều hơn tài năng để tạo nên thành công. Bạn cần niềm đam mê.",
+              "is_heading": false,
+              "start_sec": 134.576,
+              "end_sec": 143.584
+            },
+            {
+              "seg_index": 8,
+              "display_text": "15. Đam mê có sức lan tỏa Nhà văn kiêm chuyên gia quảng cáo Eleanor Doan nhận xét: “Bạn không thể nhóm lên ngọn lửa của lòng nhiệt huyết cho bất kỳ người nào cho đến khi nó đang bùng cháy trong chính trái tim bạn.” Tôi tin điều đó đúng. Một trong những môn học yêu thích của tôi là Truyền thông. Tôi đã nghiên cứu và giảng dạy bộ môn này nhiều năm và tôi luôn thích quan sát các đối tượng khi đang giao tiếp.",
+              "is_heading": false,
+              "start_sec": 143.584,
+              "end_sec": 169.248
+            },
+            {
+              "seg_index": 9,
+              "display_text": "Tôi tin rằng con người được chỉ dẫn bởi lý trí nhưng họ được khơi nguồn bởi đam mê.",
+              "is_heading": false,
+              "start_sec": 169.248,
+              "end_sec": 175.28
+            },
+            {
+              "seg_index": 10,
+              "display_text": "Một bản tóm tắt về các nhà lãnh đạo và doanh nhân có tầm ảnh hưởng sâu rộng trong lịch sử cũng cho thấy niềm đam mê của họ có “sức lan tỏa” với những người khác. Một trong những nhân vật mà tôi yêu thích nhất là Winston Churchill. Vào thập niên 1930, Churchill bắt đầu trở nên mờ nhạt trong nền chính trị Anh. Nhưng sự nổi lên của Hitler đã gia tăng niềm đam mê trong Churchill.",
+              "is_heading": false,
+              "start_sec": 175.28,
+              "end_sec": 200.584
+            },
+            {
+              "seg_index": 11,
+              "display_text": "Churchill là một trong những người tiên phong lên tiếng chống chủ nghĩa phát xít. Niềm đam mê của ông chính là bảo vệ tự do và dân chủ. Khi Hitler tuyên bố chiến tranh, mưu toan xâm chiếm châu Âu và thôn tính nước Anh, khát vọng đấu tranh chống lại kẻ thù của Churchill có sức lan truyền mạnh mẽ đến người dân Anh và lan sang cả nước Mỹ. Không có Churchill, số phận của thế giới tự do có thể đã khác đi.",
+              "is_heading": false,
+              "start_sec": 200.584,
+              "end_sec": 228.504
+            },
+            {
+              "seg_index": 12,
+              "display_text": "TÀI NĂNG + ĐAM MÊ = MỘT NGƯỜI TÀI NĂNG ÁP DỤNG CÔNG THỨC TÀI NĂNG VÀO HOẠT ĐỘNG Nếu bạn không có mức năng lượng bạn mong muốn thì bạn cần phải kích thích niềm đam mê của mình. Sau đây là một vài lời khuyên dành cho bạn:",
+              "is_heading": false,
+              "start_sec": 228.504,
+              "end_sec": 241.28
+            }
+          ]
+        }
+      }
     },
     {
       "part_index": 24,
@@ -4390,7 +6105,196 @@
       "chapter_title": "Chương 7: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG (Phần 2)",
       "word_count": 774,
       "segment_count": 11,
-      "voices": {}
+      "voices": {
+        "hoai_my": {
+          "voice_key": "hoai_my",
+          "voice_id": "vi-VN-HoaiMyNeural",
+          "label": "Giọng: Nữ miền Nam ấm áp (Hoài My)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/hoai_my/part_024.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 237.256,
+          "duration": "03:57",
+          "size_bytes": 2848076,
+          "sha256": "56759dfc61f56f77c63dbbf7b4ce00138c5251c999917f47f09356db8c41177e",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.8,
+          "mean_volume_db": -16.9,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 7: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG (Phần 2) — Phần 3",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 8.192
+            },
+            {
+              "seg_index": 1,
+              "display_text": "16. Đặt các ưu tiên của cuộc đời theo niềm đam mê Những người có đam mê nhưng không có sự ưu tiên giống như đang ở trong một căn nhà gỗ nằm lẻ loi trong rừng sâu vào một đêm tuyết rơi lạnh lẽo và chỉ có một bó nến nhỏ thắp sáng căn phòng. Những cây nến đó không tạo đủ ánh sáng để họ nhìn và cũng không đủ sức nóng để họ cảm thấy ấm hơn. Cùng lắm chúng chỉ tô điểm cho căn phòng vui mắt hơn một chút. Mặt khác, những người có sự ưu tiên nhưng không có niềm đam mê giống như dự trữ củi cho lò sưởi trong căn nhà gỗ lạnh lẽo đó nhưng không bao giờ nhóm lửa. Niềm đam mê gắn",
+              "is_heading": false,
+              "start_sec": 8.192,
+              "end_sec": 43.096
+            },
+            {
+              "seg_index": 2,
+              "display_text": "liền với việc đặt ưu tiên sẽ giống như việc nhóm lửa bằng số củi dự trữ và hưởng thụ ánh sáng, sức nóng mà nó tạo ra.",
+              "is_heading": false,
+              "start_sec": 43.096,
+              "end_sec": 51.288
+            },
+            {
+              "seg_index": 3,
+              "display_text": "Vào đầu thập niên 1970, tôi nhận ra rằng tài năng của mình sẽ được phát triển tối đa và tiềm năng của bản thân sẽ được thừa nhận với điều kiện tôi phải hòa hợp niềm đam mê với các ưu tiên của mình. Lúc đó tôi đang lãng phí quá nhiều thời gian vào những việc tôi không có tài năng lẫn đam mê. Tôi phải thay đổi –",
+              "is_heading": false,
+              "start_sec": 51.288,
+              "end_sec": 72.224
+            },
+            {
+              "seg_index": 4,
+              "display_text": "phải hướng vào những điều khiến tôi có cảm xúc mạnh mẽ. Điều đó đã tạo ra một sự khác biệt lớn trong cuộc đời tôi. Nó không xóa bỏ các vấn đề hay chướng ngại nhưng nó đem lại cho tôi sức mạnh để có thể đối mặt với các khó khăn đó, lòng tràn đầy năng lượng và nhiệt tình. Trong hơn ba mươi năm, tôi đã làm việc để duy trì các thứ tự ưu tiên và niềm đam mê. Và như tôi vẫn thường làm, tôi luôn ghi nhớ trong đầu câu nói của nhà báo Tim Redmond, nó chiếm một vị trí nổi bật và giúp tôi luôn đi đúng hướng: “Có nhiều thứ rất bắt mắt nhưng chỉ có",
+              "is_heading": false,
+              "start_sec": 72.224,
+              "end_sec": 109.432
+            },
+            {
+              "seg_index": 5,
+              "display_text": "một vài thứ khiến trái tim tôi rung động. Đó là điều tôi cân nhắc để theo đuổi.”",
+              "is_heading": false,
+              "start_sec": 109.432,
+              "end_sec": 116.64
+            },
+            {
+              "seg_index": 6,
+              "display_text": "Dựa vào niềm đam mê để thiết lập những ưu tiên của cuộc đời có thể là điều mạo hiểm. Đối với hầu hết mọi người, nó đòi hỏi phải sắp xếp lại nhiều thứ trong trong công việc cũng như cuộc sống riêng tư. Nhưng bạn không thể vừa là một người tài năng, đồng thời tiến hành công việc một cách an toàn. Richard Edler, chủ tịch một hãng quảng cáo, đã phát biểu:",
+              "is_heading": false,
+              "start_sec": 116.64,
+              "end_sec": 142.376
+            },
+            {
+              "seg_index": 7,
+              "display_text": "Nói chung sống an toàn sẽ mang lại cảm giác hối tiếc về sau. Tất cả chúng ta đều được ban tặng tài năng và mơ ước. Đôi khi hai điều đó không ăn khớp nhau.",
+              "is_heading": false,
+              "start_sec": 142.376,
+              "end_sec": 154.744
+            },
+            {
+              "seg_index": 8,
+              "display_text": "Chúng ta thường xuyên thỏa hiệp với cả hai trước khi chúng ta tìm ra. Sau đó, dù có thể thành công đến mức nào, chúng ta đều nhìn lại và khát khao khoảng thời gian đáng lẽ chúng ta nên theo đuổi những ước mơ thật sự và những tài năng đích thực cho tất cả những gì xứng đáng. Đừng để bản thân bị áp lực khi phải nghĩ rằng ước mơ hay tài năng của bạn không an toàn. Chúng không bao giờ là an toàn cả. Chính chúng đem lại niềm vui và sự thỏa mãn cho cuộc đời bạn.",
+              "is_heading": false,
+              "start_sec": 154.744,
+              "end_sec": 184.824
+            },
+            {
+              "seg_index": 9,
+              "display_text": "Nếu các ưu tiên không song hành với đam mê của bạn, hãy bắt đầu nghĩ đến việc thay đổi cuộc đời mình. Liệu thay đổi có mạo hiểm không? Có thể! Nhưng bạn thích sống với điều gì? Nỗi đau của sự mạo hiểm hay nỗi ám ảnh của sự nuối tiếc?",
+              "is_heading": false,
+              "start_sec": 184.824,
+              "end_sec": 202.856
+            },
+            {
+              "seg_index": 10,
+              "display_text": "17. Củng cố niềm đam mê Nếu bạn đã từng nhóm lửa, hẳn bạn biết điều này: xu hướng tự nhiên của lửa là tắt. Nếu bạn muốn giữ cho một ngọn lửa cháy, bạn cần tiếp củi cho nó và phải bảo vệ nó. Không phải tất cả mọi người xuất hiện trong cuộc đời bạn đều có thể giúp bạn thực hiện đam mê của mình. Thực tế có hai loại người: người nhóm lửa, những người sẽ rời bỏ con đường của họ để giúp bạn giữ ngọn lửa luôn bùng cháy, và người dập lửa, những người sẽ hắt nước lạnh vào ngọn lửa đam mê đang cháy trong bạn.",
+              "is_heading": false,
+              "start_sec": 202.856,
+              "end_sec": 237.256
+            }
+          ]
+        },
+        "nam_minh": {
+          "voice_key": "nam_minh",
+          "voice_id": "vi-VN-NamMinhNeural",
+          "label": "Giọng: Nam miền Bắc trầm ấm (Nam Minh)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/nam_minh/part_024.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 232.96,
+          "duration": "03:53",
+          "size_bytes": 2796524,
+          "sha256": "cd877e9f5c735a1a6efd031b38ff42ae08348b50abaa2e33c5889e97e593773e",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.8,
+          "mean_volume_db": -17.0,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 7: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG (Phần 2) — Phần 3",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 8.0
+            },
+            {
+              "seg_index": 1,
+              "display_text": "16. Đặt các ưu tiên của cuộc đời theo niềm đam mê Những người có đam mê nhưng không có sự ưu tiên giống như đang ở trong một căn nhà gỗ nằm lẻ loi trong rừng sâu vào một đêm tuyết rơi lạnh lẽo và chỉ có một bó nến nhỏ thắp sáng căn phòng. Những cây nến đó không tạo đủ ánh sáng để họ nhìn và cũng không đủ sức nóng để họ cảm thấy ấm hơn. Cùng lắm chúng chỉ tô điểm cho căn phòng vui mắt hơn một chút. Mặt khác, những người có sự ưu tiên nhưng không có niềm đam mê giống như dự trữ củi cho lò sưởi trong căn nhà gỗ lạnh lẽo đó nhưng không bao giờ nhóm lửa. Niềm đam mê gắn",
+              "is_heading": false,
+              "start_sec": 8.0,
+              "end_sec": 42.832
+            },
+            {
+              "seg_index": 2,
+              "display_text": "liền với việc đặt ưu tiên sẽ giống như việc nhóm lửa bằng số củi dự trữ và hưởng thụ ánh sáng, sức nóng mà nó tạo ra.",
+              "is_heading": false,
+              "start_sec": 42.832,
+              "end_sec": 51.24
+            },
+            {
+              "seg_index": 3,
+              "display_text": "Vào đầu thập niên 1970, tôi nhận ra rằng tài năng của mình sẽ được phát triển tối đa và tiềm năng của bản thân sẽ được thừa nhận với điều kiện tôi phải hòa hợp niềm đam mê với các ưu tiên của mình. Lúc đó tôi đang lãng phí quá nhiều thời gian vào những việc tôi không có tài năng lẫn đam mê. Tôi phải thay đổi –",
+              "is_heading": false,
+              "start_sec": 51.24,
+              "end_sec": 71.888
+            },
+            {
+              "seg_index": 4,
+              "display_text": "phải hướng vào những điều khiến tôi có cảm xúc mạnh mẽ. Điều đó đã tạo ra một sự khác biệt lớn trong cuộc đời tôi. Nó không xóa bỏ các vấn đề hay chướng ngại nhưng nó đem lại cho tôi sức mạnh để có thể đối mặt với các khó khăn đó, lòng tràn đầy năng lượng và nhiệt tình. Trong hơn ba mươi năm, tôi đã làm việc để duy trì các thứ tự ưu tiên và niềm đam mê. Và như tôi vẫn thường làm, tôi luôn ghi nhớ trong đầu câu nói của nhà báo Tim Redmond, nó chiếm một vị trí nổi bật và giúp tôi luôn đi đúng hướng: “Có nhiều thứ rất bắt mắt nhưng chỉ có",
+              "is_heading": false,
+              "start_sec": 71.888,
+              "end_sec": 109.216
+            },
+            {
+              "seg_index": 5,
+              "display_text": "một vài thứ khiến trái tim tôi rung động. Đó là điều tôi cân nhắc để theo đuổi.”",
+              "is_heading": false,
+              "start_sec": 109.216,
+              "end_sec": 116.232
+            },
+            {
+              "seg_index": 6,
+              "display_text": "Dựa vào niềm đam mê để thiết lập những ưu tiên của cuộc đời có thể là điều mạo hiểm. Đối với hầu hết mọi người, nó đòi hỏi phải sắp xếp lại nhiều thứ trong trong công việc cũng như cuộc sống riêng tư. Nhưng bạn không thể vừa là một người tài năng, đồng thời tiến hành công việc một cách an toàn. Richard Edler, chủ tịch một hãng quảng cáo, đã phát biểu:",
+              "is_heading": false,
+              "start_sec": 116.232,
+              "end_sec": 139.472
+            },
+            {
+              "seg_index": 7,
+              "display_text": "Nói chung sống an toàn sẽ mang lại cảm giác hối tiếc về sau. Tất cả chúng ta đều được ban tặng tài năng và mơ ước. Đôi khi hai điều đó không ăn khớp nhau.",
+              "is_heading": false,
+              "start_sec": 139.472,
+              "end_sec": 151.672
+            },
+            {
+              "seg_index": 8,
+              "display_text": "Chúng ta thường xuyên thỏa hiệp với cả hai trước khi chúng ta tìm ra. Sau đó, dù có thể thành công đến mức nào, chúng ta đều nhìn lại và khát khao khoảng thời gian đáng lẽ chúng ta nên theo đuổi những ước mơ thật sự và những tài năng đích thực cho tất cả những gì xứng đáng. Đừng để bản thân bị áp lực khi phải nghĩ rằng ước mơ hay tài năng của bạn không an toàn. Chúng không bao giờ là an toàn cả. Chính chúng đem lại niềm vui và sự thỏa mãn cho cuộc đời bạn.",
+              "is_heading": false,
+              "start_sec": 151.672,
+              "end_sec": 181.08
+            },
+            {
+              "seg_index": 9,
+              "display_text": "Nếu các ưu tiên không song hành với đam mê của bạn, hãy bắt đầu nghĩ đến việc thay đổi cuộc đời mình. Liệu thay đổi có mạo hiểm không? Có thể! Nhưng bạn thích sống với điều gì? Nỗi đau của sự mạo hiểm hay nỗi ám ảnh của sự nuối tiếc?",
+              "is_heading": false,
+              "start_sec": 181.08,
+              "end_sec": 198.992
+            },
+            {
+              "seg_index": 10,
+              "display_text": "17. Củng cố niềm đam mê Nếu bạn đã từng nhóm lửa, hẳn bạn biết điều này: xu hướng tự nhiên của lửa là tắt. Nếu bạn muốn giữ cho một ngọn lửa cháy, bạn cần tiếp củi cho nó và phải bảo vệ nó. Không phải tất cả mọi người xuất hiện trong cuộc đời bạn đều có thể giúp bạn thực hiện đam mê của mình. Thực tế có hai loại người: người nhóm lửa, những người sẽ rời bỏ con đường của họ để giúp bạn giữ ngọn lửa luôn bùng cháy, và người dập lửa, những người sẽ hắt nước lạnh vào ngọn lửa đam mê đang cháy trong bạn.",
+              "is_heading": false,
+              "start_sec": 198.992,
+              "end_sec": 232.96
+            }
+          ]
+        }
+      }
     },
     {
       "part_index": 25,
@@ -4400,7 +6304,462 @@
       "chapter_title": "Chương 7: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG (Phần 2)",
       "word_count": 764,
       "segment_count": 30,
-      "voices": {}
+      "voices": {
+        "hoai_my": {
+          "voice_key": "hoai_my",
+          "voice_id": "vi-VN-HoaiMyNeural",
+          "label": "Giọng: Nữ miền Nam ấm áp (Hoài My)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/hoai_my/part_025.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 264.96,
+          "duration": "04:25",
+          "size_bytes": 3180428,
+          "sha256": "4366733e1ae1df09e704a08ff99a554f096dd3ed7706e97f9245eecc5902de2d",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.9,
+          "mean_volume_db": -17.3,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 7: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG (Phần 2) — Phần 4",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 7.832
+            },
+            {
+              "seg_index": 1,
+              "display_text": "Làm thế nào bạn có thể phân biệt người nhóm lửa với người dập lửa? Hãy lắng nghe những gì họ nói. Những người dập lửa thường dùng các từ ngữ như thế này:",
+              "is_heading": false,
+              "start_sec": 7.832,
+              "end_sec": 20.008
+            },
+            {
+              "seg_index": 2,
+              "display_text": "• “Nó không nằm trong ngân sách.”",
+              "is_heading": false,
+              "start_sec": 20.008,
+              "end_sec": 23.328
+            },
+            {
+              "seg_index": 3,
+              "display_text": "• “Cái đó không thực tế.”",
+              "is_heading": false,
+              "start_sec": 23.328,
+              "end_sec": 26.456
+            },
+            {
+              "seg_index": 4,
+              "display_text": "• “Chúng tôi đã thử cái đó rồi và nó không có tác dụng.”",
+              "is_heading": false,
+              "start_sec": 26.456,
+              "end_sec": 31.432
+            },
+            {
+              "seg_index": 5,
+              "display_text": "• “Chúng ta chưa từng làm thế bao giờ.”",
+              "is_heading": false,
+              "start_sec": 31.432,
+              "end_sec": 35.352
+            },
+            {
+              "seg_index": 6,
+              "display_text": "• “Đồng ý, nhưng…”",
+              "is_heading": false,
+              "start_sec": 35.352,
+              "end_sec": 38.36
+            },
+            {
+              "seg_index": 7,
+              "display_text": "• “Sếp sẽ không ủng hộ.”",
+              "is_heading": false,
+              "start_sec": 38.36,
+              "end_sec": 41.56
+            },
+            {
+              "seg_index": 8,
+              "display_text": "• “Nếu nó không vỡ thì đừng sửa nó.”",
+              "is_heading": false,
+              "start_sec": 41.56,
+              "end_sec": 45.552
+            },
+            {
+              "seg_index": 9,
+              "display_text": "• “Đó không phải là cách chúng ta vẫn thường làm ở đây”",
+              "is_heading": false,
+              "start_sec": 45.552,
+              "end_sec": 50.216
+            },
+            {
+              "seg_index": 10,
+              "display_text": "• “Nó sẽ chẳng bao giờ hoạt động cả.”",
+              "is_heading": false,
+              "start_sec": 50.216,
+              "end_sec": 54.16
+            },
+            {
+              "seg_index": 11,
+              "display_text": "• “Nhưng ai sẽ làm tất cả những công việc phát sinh?”",
+              "is_heading": false,
+              "start_sec": 54.16,
+              "end_sec": 58.584
+            },
+            {
+              "seg_index": 12,
+              "display_text": "• “Anh/chị không đủ thông minh, tài năng, trẻ trung, kinh nghiệm…",
+              "is_heading": false,
+              "start_sec": 58.584,
+              "end_sec": 64.568
+            },
+            {
+              "seg_index": 13,
+              "display_text": "• “Anh/chị đang làm quá sức mình đấy.”",
+              "is_heading": false,
+              "start_sec": 64.568,
+              "end_sec": 68.584
+            },
+            {
+              "seg_index": 14,
+              "display_text": "• “Anh/chị nghĩ mình là ai chứ?”",
+              "is_heading": false,
+              "start_sec": 68.584,
+              "end_sec": 72.432
+            },
+            {
+              "seg_index": 15,
+              "display_text": "Nếu bạn đã từng nghe một hoặc nhiều hơn những lời này từ những người quen biết, chắc hẳn bạn đã muốn tạo một khoảng cách nào đó giữa mình và họ.",
+              "is_heading": false,
+              "start_sec": 72.432,
+              "end_sec": 81.152
+            },
+            {
+              "seg_index": 16,
+              "display_text": "Kẻ dập lửa thường tập trung vào những điều sai hơn là những điều đúng. Họ thấy mây đến cùng với mỗi tia chớp. Họ nghi ngờ. Họ chống lại sự thay đổi. Họ ngăn người khác đạt đến điểm tối đa của tiềm năng bằng cách dập tắt ngọn lửa đam mê. Hãy tránh xa họ. Thay vào đó, hãy dành nhiều thời gian hơn với những người không chỉ nhìn nhận con người hiện tại của bạn mà còn có thể nhìn nhận con người bạn trong tương lai, những người khích lệ ước mơ và kích thích đam mê của bạn. Tôi luôn cố gắng sắp xếp một hoặc hai bữa ăn trưa với những người",
+              "is_heading": false,
+              "start_sec": 81.152,
+              "end_sec": 118.6
+            },
+            {
+              "seg_index": 17,
+              "display_text": "nhóm lửa như vậy mỗi tháng. Họ thật sự thắp lửa cho tôi và tiếp năng lượng giúp tôi có thể làm những gì là tốt nhất cho mình.",
+              "is_heading": false,
+              "start_sec": 118.6,
+              "end_sec": 127.992
+            },
+            {
+              "seg_index": 18,
+              "display_text": "18. Toàn tâm toàn ý theo đuổi niềm đam mê Rudy Ruettiger, nguyên mẫu của bộ phim Rudy, nhận xét: “Nếu bạn thật sự tin vào ước mơ của mình, bạn sẽ đạt được nó. Nhưng bạn phải có niềm đam mê và cam kết trọn vẹn sẽ thực hiện ước mơ đó. Khi bạn có niềm đam mê và sự cam kết, bạn không cần một bản kế hoạch phức tạp. Kế hoạch của bạn là cuộc đời bạn và ước mơ của bạn.”",
+              "is_heading": false,
+              "start_sec": 127.992,
+              "end_sec": 155.288
+            },
+            {
+              "seg_index": 19,
+              "display_text": "Bạn muốn đạt được điều gì trong cuộc đời? Bạn muốn tập trung năng lượng của mình như thế nào: vào sự sinh tồn, thành công hay ý nghĩa? Chúng ta sống trong một thời điểm và một không gian có nhiều cơ hội cho sự sinh tồn. Và cuộc sống cần có nhiều điều hơn là chỉ riêng sự thành công. Chúng ta cần phải có ước mơ lớn lao. Chúng ta phải lựa chọn tầm nhìn giống như nhà viết kịch George Bernard Shaw đã viết:",
+              "is_heading": false,
+              "start_sec": 155.288,
+              "end_sec": 183.568
+            },
+            {
+              "seg_index": 20,
+              "display_text": "Tôi bị thuyết phục rằng cuộc đời tôi thuộc về tất cả cộng đồng; và miễn là tôi còn sống, đặc quyền của tôi là làm bất cứ điều gì có thể cho cộng đồng đó, vì càng làm việc chăm chỉ tôi càng sống được nhiều hơn. Cuộc sống thật thú vị vì ý nghĩa của chính nó. Cuộc đời với tôi không phải là một ngọn nến ngắn ngủi. Nó",
+              "is_heading": false,
+              "start_sec": 183.568,
+              "end_sec": 204.96
+            },
+            {
+              "seg_index": 21,
+              "display_text": "là cây đuốc rực rỡ tôi được nắm giữ trong một khoảnh khắc, và tôi muốn làm nó cháy rực rỡ hết mức có thể trước khi tôi trao nó lại cho các thế hệ tương lai.",
+              "is_heading": false,
+              "start_sec": 204.96,
+              "end_sec": 215.912
+            },
+            {
+              "seg_index": 22,
+              "display_text": "Bernard Shaw có đam mê dành cho cuộc đời và cho công việc. Sức mạnh của niềm đam mê trong bạn đem lại cho bạn năng lượng vượt xa các giới hạn của tài năng. Cuối cùng, bạn sẽ được mọi người nhớ tới nhờ niềm đam mê của bạn.",
+              "is_heading": false,
+              "start_sec": 215.912,
+              "end_sec": 231.952
+            },
+            {
+              "seg_index": 23,
+              "display_text": "Niềm đam mê sẽ tiếp năng lượng cho tài năng của bạn, tiếp sức mạnh để bạn tạo dấu ấn cho bản thân.",
+              "is_heading": false,
+              "start_sec": 231.952,
+              "end_sec": 239.016
+            },
+            {
+              "seg_index": 24,
+              "display_text": "TÀI NĂNG + ĐAM MÊ BÀI TẬP ỨNG DỤNG",
+              "is_heading": false,
+              "start_sec": 239.016,
+              "end_sec": 242.912
+            },
+            {
+              "seg_index": 25,
+              "display_text": "1. Để biết rõ hơn bạn đam mê điều gì, hãy trả lời các câu hỏi sau:",
+              "is_heading": false,
+              "start_sec": 242.912,
+              "end_sec": 248.944
+            },
+            {
+              "seg_index": 26,
+              "display_text": "Điều gì khiến bạn muốn hát?",
+              "is_heading": false,
+              "start_sec": 248.944,
+              "end_sec": 252.192
+            },
+            {
+              "seg_index": 27,
+              "display_text": "Điều gì khiến bạn phải bật khóc?",
+              "is_heading": false,
+              "start_sec": 252.192,
+              "end_sec": 255.704
+            },
+            {
+              "seg_index": 28,
+              "display_text": "Điều gì giúp bạn biết ước mơ?",
+              "is_heading": false,
+              "start_sec": 255.704,
+              "end_sec": 259.168
+            },
+            {
+              "seg_index": 29,
+              "display_text": "2. Lập một danh sách những người cố gắng dập tắt ngọn lửa đam mê của bạn.",
+              "is_heading": false,
+              "start_sec": 259.168,
+              "end_sec": 264.96
+            }
+          ]
+        },
+        "nam_minh": {
+          "voice_key": "nam_minh",
+          "voice_id": "vi-VN-NamMinhNeural",
+          "label": "Giọng: Nam miền Bắc trầm ấm (Nam Minh)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/nam_minh/part_025.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 260.4,
+          "duration": "04:20",
+          "size_bytes": 3125708,
+          "sha256": "b6076d6ddca4422575e2552e65eabc4ef9b8f62451a7da6541354d9a28a64483",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.8,
+          "mean_volume_db": -17.4,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 7: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG (Phần 2) — Phần 4",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 8.336
+            },
+            {
+              "seg_index": 1,
+              "display_text": "Làm thế nào bạn có thể phân biệt người nhóm lửa với người dập lửa? Hãy lắng nghe những gì họ nói. Những người dập lửa thường dùng các từ ngữ như thế này:",
+              "is_heading": false,
+              "start_sec": 8.336,
+              "end_sec": 19.744
+            },
+            {
+              "seg_index": 2,
+              "display_text": "• “Nó không nằm trong ngân sách.”",
+              "is_heading": false,
+              "start_sec": 19.744,
+              "end_sec": 23.136
+            },
+            {
+              "seg_index": 3,
+              "display_text": "• “Cái đó không thực tế.”",
+              "is_heading": false,
+              "start_sec": 23.136,
+              "end_sec": 26.192
+            },
+            {
+              "seg_index": 4,
+              "display_text": "• “Chúng tôi đã thử cái đó rồi và nó không có tác dụng.”",
+              "is_heading": false,
+              "start_sec": 26.192,
+              "end_sec": 30.832
+            },
+            {
+              "seg_index": 5,
+              "display_text": "• “Chúng ta chưa từng làm thế bao giờ.”",
+              "is_heading": false,
+              "start_sec": 30.832,
+              "end_sec": 34.536
+            },
+            {
+              "seg_index": 6,
+              "display_text": "• “Đồng ý, nhưng…”",
+              "is_heading": false,
+              "start_sec": 34.536,
+              "end_sec": 37.592
+            },
+            {
+              "seg_index": 7,
+              "display_text": "• “Sếp sẽ không ủng hộ.”",
+              "is_heading": false,
+              "start_sec": 37.592,
+              "end_sec": 40.744
+            },
+            {
+              "seg_index": 8,
+              "display_text": "• “Nếu nó không vỡ thì đừng sửa nó.”",
+              "is_heading": false,
+              "start_sec": 40.744,
+              "end_sec": 44.712
+            },
+            {
+              "seg_index": 9,
+              "display_text": "• “Đó không phải là cách chúng ta vẫn thường làm ở đây”",
+              "is_heading": false,
+              "start_sec": 44.712,
+              "end_sec": 48.968
+            },
+            {
+              "seg_index": 10,
+              "display_text": "• “Nó sẽ chẳng bao giờ hoạt động cả.”",
+              "is_heading": false,
+              "start_sec": 48.968,
+              "end_sec": 52.96
+            },
+            {
+              "seg_index": 11,
+              "display_text": "• “Nhưng ai sẽ làm tất cả những công việc phát sinh?”",
+              "is_heading": false,
+              "start_sec": 52.96,
+              "end_sec": 57.36
+            },
+            {
+              "seg_index": 12,
+              "display_text": "• “Anh/chị không đủ thông minh, tài năng, trẻ trung, kinh nghiệm…",
+              "is_heading": false,
+              "start_sec": 57.36,
+              "end_sec": 63.392
+            },
+            {
+              "seg_index": 13,
+              "display_text": "• “Anh/chị đang làm quá sức mình đấy.”",
+              "is_heading": false,
+              "start_sec": 63.392,
+              "end_sec": 67.312
+            },
+            {
+              "seg_index": 14,
+              "display_text": "• “Anh/chị nghĩ mình là ai chứ?”",
+              "is_heading": false,
+              "start_sec": 67.312,
+              "end_sec": 71.064
+            },
+            {
+              "seg_index": 15,
+              "display_text": "Nếu bạn đã từng nghe một hoặc nhiều hơn những lời này từ những người quen biết, chắc hẳn bạn đã muốn tạo một khoảng cách nào đó giữa mình và họ.",
+              "is_heading": false,
+              "start_sec": 71.064,
+              "end_sec": 81.08
+            },
+            {
+              "seg_index": 16,
+              "display_text": "Kẻ dập lửa thường tập trung vào những điều sai hơn là những điều đúng. Họ thấy mây đến cùng với mỗi tia chớp. Họ nghi ngờ. Họ chống lại sự thay đổi. Họ ngăn người khác đạt đến điểm tối đa của tiềm năng bằng cách dập tắt ngọn lửa đam mê. Hãy tránh xa họ. Thay vào đó, hãy dành nhiều thời gian hơn với những người không chỉ nhìn nhận con người hiện tại của bạn mà còn có thể nhìn nhận con người bạn trong tương lai, những người khích lệ ước mơ và kích thích đam mê của bạn. Tôi luôn cố gắng sắp xếp một hoặc hai bữa ăn trưa với những người",
+              "is_heading": false,
+              "start_sec": 81.08,
+              "end_sec": 117.784
+            },
+            {
+              "seg_index": 17,
+              "display_text": "nhóm lửa như vậy mỗi tháng. Họ thật sự thắp lửa cho tôi và tiếp năng lượng giúp tôi có thể làm những gì là tốt nhất cho mình.",
+              "is_heading": false,
+              "start_sec": 117.784,
+              "end_sec": 126.72
+            },
+            {
+              "seg_index": 18,
+              "display_text": "18. Toàn tâm toàn ý theo đuổi niềm đam mê Rudy Ruettiger, nguyên mẫu của bộ phim Rudy, nhận xét: “Nếu bạn thật sự tin vào ước mơ của mình, bạn sẽ đạt được nó. Nhưng bạn phải có niềm đam mê và cam kết trọn vẹn sẽ thực hiện ước mơ đó. Khi bạn có niềm đam mê và sự cam kết, bạn không cần một bản kế hoạch phức tạp. Kế hoạch của bạn là cuộc đời bạn và ước mơ của bạn.”",
+              "is_heading": false,
+              "start_sec": 126.72,
+              "end_sec": 153.896
+            },
+            {
+              "seg_index": 19,
+              "display_text": "Bạn muốn đạt được điều gì trong cuộc đời? Bạn muốn tập trung năng lượng của mình như thế nào: vào sự sinh tồn, thành công hay ý nghĩa? Chúng ta sống trong một thời điểm và một không gian có nhiều cơ hội cho sự sinh tồn. Và cuộc sống cần có nhiều điều hơn là chỉ riêng sự thành công. Chúng ta cần phải có ước mơ lớn lao. Chúng ta phải lựa chọn tầm nhìn giống như nhà viết kịch George Bernard Shaw đã viết:",
+              "is_heading": false,
+              "start_sec": 153.896,
+              "end_sec": 180.904
+            },
+            {
+              "seg_index": 20,
+              "display_text": "Tôi bị thuyết phục rằng cuộc đời tôi thuộc về tất cả cộng đồng; và miễn là tôi còn sống, đặc quyền của tôi là làm bất cứ điều gì có thể cho cộng đồng đó, vì càng làm việc chăm chỉ tôi càng sống được nhiều hơn. Cuộc sống thật thú vị vì ý nghĩa của chính nó. Cuộc đời với tôi không phải là một ngọn nến ngắn ngủi. Nó",
+              "is_heading": false,
+              "start_sec": 180.904,
+              "end_sec": 202.968
+            },
+            {
+              "seg_index": 21,
+              "display_text": "là cây đuốc rực rỡ tôi được nắm giữ trong một khoảnh khắc, và tôi muốn làm nó cháy rực rỡ hết mức có thể trước khi tôi trao nó lại cho các thế hệ tương lai.",
+              "is_heading": false,
+              "start_sec": 202.968,
+              "end_sec": 212.456
+            },
+            {
+              "seg_index": 22,
+              "display_text": "Bernard Shaw có đam mê dành cho cuộc đời và cho công việc. Sức mạnh của niềm đam mê trong bạn đem lại cho bạn năng lượng vượt xa các giới hạn của tài năng. Cuối cùng, bạn sẽ được mọi người nhớ tới nhờ niềm đam mê của bạn.",
+              "is_heading": false,
+              "start_sec": 212.456,
+              "end_sec": 227.464
+            },
+            {
+              "seg_index": 23,
+              "display_text": "Niềm đam mê sẽ tiếp năng lượng cho tài năng của bạn, tiếp sức mạnh để bạn tạo dấu ấn cho bản thân.",
+              "is_heading": false,
+              "start_sec": 227.464,
+              "end_sec": 234.408
+            },
+            {
+              "seg_index": 24,
+              "display_text": "TÀI NĂNG + ĐAM MÊ BÀI TẬP ỨNG DỤNG",
+              "is_heading": false,
+              "start_sec": 234.408,
+              "end_sec": 238.424
+            },
+            {
+              "seg_index": 25,
+              "display_text": "1. Để biết rõ hơn bạn đam mê điều gì, hãy trả lời các câu hỏi sau:",
+              "is_heading": false,
+              "start_sec": 238.424,
+              "end_sec": 244.336
+            },
+            {
+              "seg_index": 26,
+              "display_text": "Điều gì khiến bạn muốn hát?",
+              "is_heading": false,
+              "start_sec": 244.336,
+              "end_sec": 247.632
+            },
+            {
+              "seg_index": 27,
+              "display_text": "Điều gì khiến bạn phải bật khóc?",
+              "is_heading": false,
+              "start_sec": 247.632,
+              "end_sec": 251.12
+            },
+            {
+              "seg_index": 28,
+              "display_text": "Điều gì giúp bạn biết ước mơ?",
+              "is_heading": false,
+              "start_sec": 251.12,
+              "end_sec": 254.656
+            },
+            {
+              "seg_index": 29,
+              "display_text": "2. Lập một danh sách những người cố gắng dập tắt ngọn lửa đam mê của bạn.",
+              "is_heading": false,
+              "start_sec": 254.656,
+              "end_sec": 260.4
+            }
+          ]
+        }
+      }
     },
     {
       "part_index": 26,
@@ -4410,7 +6769,126 @@
       "chapter_title": "Chương 7: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG (Phần 2)",
       "word_count": 316,
       "segment_count": 6,
-      "voices": {}
+      "voices": {
+        "hoai_my": {
+          "voice_key": "hoai_my",
+          "voice_id": "vi-VN-HoaiMyNeural",
+          "label": "Giọng: Nữ miền Nam ấm áp (Hoài My)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/hoai_my/part_026.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 99.144,
+          "duration": "01:39",
+          "size_bytes": 1190636,
+          "sha256": "6653daddc91ab604bfb219e44cfdfba02798d949b0c9fdecdf0de8b78cab7ef7",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.4,
+          "mean_volume_db": -17.0,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 7: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG (Phần 2) — Phần 5",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 8.144
+            },
+            {
+              "seg_index": 1,
+              "display_text": "Đơn giản là hãy lên kế hoạch tránh xa những người đó nếu có thể. Với những người bạn buộc phải tiếp xúc, hãy tạo ra một chiến lược để giảm thiểu những thiệt hại họ có thể gây ra cho bạn. Nếu bạn đã kết hôn và chồng/vợ bạn nằm trong danh sách này, hãy tìm một chuyên gia giúp bạn khắc phục các thiệt hại và xây dựng lại các cầu nối quan hệ.",
+              "is_heading": false,
+              "start_sec": 8.144,
+              "end_sec": 31.528
+            },
+            {
+              "seg_index": 2,
+              "display_text": "3. Hãy nghĩ về những người nhóm lửa chính trong cuộc đời bạn, cả trong quá khứ lẫn hiện tại. Hãy ưu tiên tiếp xúc với một vài người nhóm lửa hiện tại trong những tuần sắp tới. Hãy viết một dòng nhắn tới một người nhóm lửa trong quá khứ để cảm ơn người đó vì đã khơi nguồn cảm hứng giúp bạn đạt thành công.",
+              "is_heading": false,
+              "start_sec": 31.528,
+              "end_sec": 50.64
+            },
+            {
+              "seg_index": 3,
+              "display_text": "4. Bạn nên dành một khoảng thời gian nhất định để xác định các ưu tiên hàng đầu trong cuộc đời bạn. Hãy nghĩ đến mọi lĩnh vực như công việc, gia đình, giải trí, sức khỏe, v.v… và cố gắng viết ra các ưu tiên theo trật tự mức độ quan trọng.",
+              "is_heading": false,
+              "start_sec": 50.64,
+              "end_sec": 66.848
+            },
+            {
+              "seg_index": 4,
+              "display_text": "5. Hãy so sánh những gì bạn vừa viết về các đam mê và tài năng từ Chương 1 và danh sách ưu tiên bạn vừa hoàn thành. Chúng hòa hợp với nhau thế nào? Bạn có thể thay đổi những gì để giúp chúng song hành? Bạn sẽ phải trả giá thế nào nếu bạn bỏ mặc không thay đổi?",
+              "is_heading": false,
+              "start_sec": 66.848,
+              "end_sec": 85.072
+            },
+            {
+              "seg_index": 5,
+              "display_text": "6. Bạn có thể là một người nhóm lửa cho ai? Ở đâu và khi nào niềm đam mê của bạn có sức lan tỏa? Bạn có thể nhóm ngọn lửa đam mê làm tăng giá trị của một người như thế nào?",
+              "is_heading": false,
+              "start_sec": 85.072,
+              "end_sec": 99.144
+            }
+          ]
+        },
+        "nam_minh": {
+          "voice_key": "nam_minh",
+          "voice_id": "vi-VN-NamMinhNeural",
+          "label": "Giọng: Nam miền Bắc trầm ấm (Nam Minh)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/nam_minh/part_026.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 96.912,
+          "duration": "01:37",
+          "size_bytes": 1163852,
+          "sha256": "6fb1f3b15c2f019f207e0d67099f8be8d4ce7f3451718c980aa4e00a494b413d",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.8,
+          "mean_volume_db": -16.9,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 7: 2. ĐAM MÊ TIẾP NĂNG LƯỢNG CHO TÀI NĂNG (Phần 2) — Phần 5",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 8.288
+            },
+            {
+              "seg_index": 1,
+              "display_text": "Đơn giản là hãy lên kế hoạch tránh xa những người đó nếu có thể. Với những người bạn buộc phải tiếp xúc, hãy tạo ra một chiến lược để giảm thiểu những thiệt hại họ có thể gây ra cho bạn. Nếu bạn đã kết hôn và chồng/vợ bạn nằm trong danh sách này, hãy tìm một chuyên gia giúp bạn khắc phục các thiệt hại và xây dựng lại các cầu nối quan hệ.",
+              "is_heading": false,
+              "start_sec": 8.288,
+              "end_sec": 31.0
+            },
+            {
+              "seg_index": 2,
+              "display_text": "3. Hãy nghĩ về những người nhóm lửa chính trong cuộc đời bạn, cả trong quá khứ lẫn hiện tại. Hãy ưu tiên tiếp xúc với một vài người nhóm lửa hiện tại trong những tuần sắp tới. Hãy viết một dòng nhắn tới một người nhóm lửa trong quá khứ để cảm ơn người đó vì đã khơi nguồn cảm hứng giúp bạn đạt thành công.",
+              "is_heading": false,
+              "start_sec": 31.0,
+              "end_sec": 49.992
+            },
+            {
+              "seg_index": 3,
+              "display_text": "4. Bạn nên dành một khoảng thời gian nhất định để xác định các ưu tiên hàng đầu trong cuộc đời bạn. Hãy nghĩ đến mọi lĩnh vực như công việc, gia đình, giải trí, sức khỏe, v.v… và cố gắng viết ra các ưu tiên theo trật tự mức độ quan trọng.",
+              "is_heading": false,
+              "start_sec": 49.992,
+              "end_sec": 65.792
+            },
+            {
+              "seg_index": 4,
+              "display_text": "5. Hãy so sánh những gì bạn vừa viết về các đam mê và tài năng từ Chương 1 và danh sách ưu tiên bạn vừa hoàn thành. Chúng hòa hợp với nhau thế nào? Bạn có thể thay đổi những gì để giúp chúng song hành? Bạn sẽ phải trả giá thế nào nếu bạn bỏ mặc không thay đổi?",
+              "is_heading": false,
+              "start_sec": 65.792,
+              "end_sec": 83.728
+            },
+            {
+              "seg_index": 5,
+              "display_text": "6. Bạn có thể là một người nhóm lửa cho ai? Ở đâu và khi nào niềm đam mê của bạn có sức lan tỏa? Bạn có thể nhóm ngọn lửa đam mê làm tăng giá trị của một người như thế nào?",
+              "is_heading": false,
+              "start_sec": 83.728,
+              "end_sec": 96.912
+            }
+          ]
+        }
+      }
     },
     {
       "part_index": 27,
@@ -4420,7 +6898,182 @@
       "chapter_title": "Chương 8: 3. ĐI ĐẦU KÍCH HOẠT TÀI NĂNG",
       "word_count": 679,
       "segment_count": 10,
-      "voices": {}
+      "voices": {
+        "hoai_my": {
+          "voice_key": "hoai_my",
+          "voice_id": "vi-VN-HoaiMyNeural",
+          "label": "Giọng: Nữ miền Nam ấm áp (Hoài My)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/hoai_my/part_027.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 217.016,
+          "duration": "03:37",
+          "size_bytes": 2605292,
+          "sha256": "9cc7fd362b55ebc799b36a6e5ce8391a9a1a9f6eb2ddf266cc6b58c2793ed05b",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.9,
+          "mean_volume_db": -16.9,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 8: 3. ĐI ĐẦU KÍCH HOẠT TÀI NĂNG — Phần 1",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 6.488
+            },
+            {
+              "seg_index": 1,
+              "display_text": "3. ĐI ĐẦU KÍCH HOẠT TÀI NĂNG Sẽ là sáo mòn khi nói rằng mọi cuộc hành trình đều khởi đầu với bước đầu tiên, nhưng điều đó vẫn đúng. Những người có tài năng không đợi đến lúc mọi thứ hoàn hảo mới tiến về phía trước. Họ không đợi tới khi tất cả các vấn đề và trở ngại biến mất. Họ không đợi cho đến khi nỗi lo sợ lắng xuống. Họ đi đầu. Họ biết một bí quyết mà các nhà lãnh đạo giỏi đều hiểu: đà tiến là người bạn đồng hành. Ngay khi họ bước những bước đầu tiên và bắt đầu tiến về phía trước, mọi chuyện sẽ trở nên dễ dàng hơn một chút. Nếu đà tiến đủ mạnh, họ sẽ tự mình giải",
+              "is_heading": false,
+              "start_sec": 6.488,
+              "end_sec": 46.744
+            },
+            {
+              "seg_index": 2,
+              "display_text": "quyết được rất nhiều vấn đề và phát huy tài năng của bản thân hơn. Nhưng nó chỉ bắt đầu sau khi bạn đã đi được những bước đầu tiên.",
+              "is_heading": false,
+              "start_sec": 46.744,
+              "end_sec": 56.232
+            },
+            {
+              "seg_index": 3,
+              "display_text": "THẢM HỌA Ngày 17 tháng 01 năm 1997, vào lúc 4h30 sáng, một trận động đất 6,7 độ ríchte đã làm rung chuyển khu vực Los Angeles. Trận động đất được đánh giá là có mức độ vừa phải (so với trận động đất ở San Francisco năm 1906) nhưng nó vẫn gây ra những thiệt hại khôn lường. Hơn 22 nghìn người bị mất nhà cửa và 7 nghìn tòa nhà bị hư hỏng nặng, 9 bệnh viện phải đóng cửa, một số đường cao tốc bị phá hủy và 9 cây cầu bị sập.",
+              "is_heading": false,
+              "start_sec": 56.232,
+              "end_sec": 88.904
+            },
+            {
+              "seg_index": 4,
+              "display_text": "Các chuyên gia gọi thảm họa này là trận động đất Northridge, nó có tâm ở phía dưới thung lũng San Fernando, gây thiệt hại tới 44 tỷ đô la. Một vài chuyên gia cho rằng những người dân sống trong khu vực này rất may mắn vì trận động đất xảy ra vào buổi sáng sớm của một ngày nghỉ - Ngày Martin Luther King .",
+              "is_heading": false,
+              "start_sec": 88.904,
+              "end_sec": 108.688
+            },
+            {
+              "seg_index": 5,
+              "display_text": "Nhưng đó vẫn là trận động đất gây thiệt hại về vật chất lớn nhất trong lịch sử nước Mỹ.",
+              "is_heading": false,
+              "start_sec": 108.688,
+              "end_sec": 114.744
+            },
+            {
+              "seg_index": 6,
+              "display_text": "THÁO GỠ BẾ TẮC Los Angeles luôn là nơi có tình trạng tắc nghẽn giao thông tồi tệ nhất trong tất cả các thành phố lớn của nước Mỹ. Tác động của trận động đất Northridge càng làm mọi thứ tồi tệ hơn. Một trong những khu vực gặp nhiều vấn đề nhất là khu Giao lộ 10, được gọi là Xa lộ Santa Monica, nằm ở trung tâm Los Angeles – xa lộ với lưu lượng xe sử dụng nhiều nhất trên thế giới. Mỗi ngày trên con đường này có khoảng 341 nghìn phương tiện đi lại. Ước tính nếu con đường này bị đóng băng, mỗi ngày California sẽ thiệt hại 1 triệu đô la do lương bổng bị mất, chi phí",
+              "is_heading": false,
+              "start_sec": 114.744,
+              "end_sec": 153.176
+            },
+            {
+              "seg_index": 7,
+              "display_text": "nhiên liệu gia tăng và hoạt động kinh doanh đình trệ.",
+              "is_heading": false,
+              "start_sec": 153.176,
+              "end_sec": 157.696
+            },
+            {
+              "seg_index": 8,
+              "display_text": "Các bản đánh giá môi trường và các yêu cầu cấp phép ở California thông thường phải mất từ 18-24 tháng. Thêm vào đó, để xây dựng những dự án quy mô như vậy thường phải mất hơn 6 tháng. Chỉ riêng sự đình trệ của Xa lộ Santa Monica cũng có thể gây ra một tác động tiêu cực và tốn kém cho Los Angeles, ước tính hơn 900 triệu đô la.",
+              "is_heading": false,
+              "start_sec": 157.696,
+              "end_sec": 182.16
+            },
+            {
+              "seg_index": 9,
+              "display_text": "Thống đốc Pete Wilson hiểu rằng ông cần hành động để giải quyết vấn đề này. Ông đề xuất một kế hoạch giải tỏa đường để việc tái xây dựng sau trận động đất được tiến hành nhanh chóng và thuận tiện. Wilson kể lại: “Tôi ban hành một văn bản yêu cầu bỏ qua tất cả các quy chế và quy định liên quan đến việc ký hợp đồng… Mục tiêu của tôi là mở lại Giao lộ 10 trong vòng 6 tháng. Mỗi hợp đồng bao gồm một ưu đãi. Nếu công việc chậm trễ, chúng tôi sẽ phạt và nếu nó được hoàn thành sớm, chúng tôi sẽ có thưởng.”",
+              "is_heading": false,
+              "start_sec": 182.16,
+              "end_sec": 217.016
+            }
+          ]
+        },
+        "nam_minh": {
+          "voice_key": "nam_minh",
+          "voice_id": "vi-VN-NamMinhNeural",
+          "label": "Giọng: Nam miền Bắc trầm ấm (Nam Minh)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/nam_minh/part_027.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 212.768,
+          "duration": "03:33",
+          "size_bytes": 2554316,
+          "sha256": "6c4cb8b940e96d52ac4b13a358375aa5ab66ae166ebab56699e290a381fc3f98",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.8,
+          "mean_volume_db": -16.8,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 8: 3. ĐI ĐẦU KÍCH HOẠT TÀI NĂNG — Phần 1",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 6.848
+            },
+            {
+              "seg_index": 1,
+              "display_text": "3. ĐI ĐẦU KÍCH HOẠT TÀI NĂNG Sẽ là sáo mòn khi nói rằng mọi cuộc hành trình đều khởi đầu với bước đầu tiên, nhưng điều đó vẫn đúng. Những người có tài năng không đợi đến lúc mọi thứ hoàn hảo mới tiến về phía trước. Họ không đợi tới khi tất cả các vấn đề và trở ngại biến mất. Họ không đợi cho đến khi nỗi lo sợ lắng xuống. Họ đi đầu. Họ biết một bí quyết mà các nhà lãnh đạo giỏi đều hiểu: đà tiến là người bạn đồng hành. Ngay khi họ bước những bước đầu tiên và bắt đầu tiến về phía trước, mọi chuyện sẽ trở nên dễ dàng hơn một chút. Nếu đà tiến đủ mạnh, họ sẽ tự mình giải",
+              "is_heading": false,
+              "start_sec": 6.848,
+              "end_sec": 45.568
+            },
+            {
+              "seg_index": 2,
+              "display_text": "quyết được rất nhiều vấn đề và phát huy tài năng của bản thân hơn. Nhưng nó chỉ bắt đầu sau khi bạn đã đi được những bước đầu tiên.",
+              "is_heading": false,
+              "start_sec": 45.568,
+              "end_sec": 54.72
+            },
+            {
+              "seg_index": 3,
+              "display_text": "THẢM HỌA Ngày 17 tháng 01 năm 1997, vào lúc 4h30 sáng, một trận động đất 6,7 độ ríchte đã làm rung chuyển khu vực Los Angeles. Trận động đất được đánh giá là có mức độ vừa phải (so với trận động đất ở San Francisco năm 1906) nhưng nó vẫn gây ra những thiệt hại khôn lường. Hơn 22 nghìn người bị mất nhà cửa và 7 nghìn tòa nhà bị hư hỏng nặng, 9 bệnh viện phải đóng cửa, một số đường cao tốc bị phá hủy và 9 cây cầu bị sập.",
+              "is_heading": false,
+              "start_sec": 54.72,
+              "end_sec": 85.64
+            },
+            {
+              "seg_index": 4,
+              "display_text": "Các chuyên gia gọi thảm họa này là trận động đất Northridge, nó có tâm ở phía dưới thung lũng San Fernando, gây thiệt hại tới 44 tỷ đô la. Một vài chuyên gia cho rằng những người dân sống trong khu vực này rất may mắn vì trận động đất xảy ra vào buổi sáng sớm của một ngày nghỉ - Ngày Martin Luther King .",
+              "is_heading": false,
+              "start_sec": 85.64,
+              "end_sec": 105.328
+            },
+            {
+              "seg_index": 5,
+              "display_text": "Nhưng đó vẫn là trận động đất gây thiệt hại về vật chất lớn nhất trong lịch sử nước Mỹ.",
+              "is_heading": false,
+              "start_sec": 105.328,
+              "end_sec": 111.456
+            },
+            {
+              "seg_index": 6,
+              "display_text": "THÁO GỠ BẾ TẮC Los Angeles luôn là nơi có tình trạng tắc nghẽn giao thông tồi tệ nhất trong tất cả các thành phố lớn của nước Mỹ. Tác động của trận động đất Northridge càng làm mọi thứ tồi tệ hơn. Một trong những khu vực gặp nhiều vấn đề nhất là khu Giao lộ 10, được gọi là Xa lộ Santa Monica, nằm ở trung tâm Los Angeles – xa lộ với lưu lượng xe sử dụng nhiều nhất trên thế giới. Mỗi ngày trên con đường này có khoảng 341 nghìn phương tiện đi lại. Ước tính nếu con đường này bị đóng băng, mỗi ngày California sẽ thiệt hại 1 triệu đô la do lương bổng bị mất, chi phí",
+              "is_heading": false,
+              "start_sec": 111.456,
+              "end_sec": 150.728
+            },
+            {
+              "seg_index": 7,
+              "display_text": "nhiên liệu gia tăng và hoạt động kinh doanh đình trệ.",
+              "is_heading": false,
+              "start_sec": 150.728,
+              "end_sec": 155.224
+            },
+            {
+              "seg_index": 8,
+              "display_text": "Các bản đánh giá môi trường và các yêu cầu cấp phép ở California thông thường phải mất từ 18-24 tháng. Thêm vào đó, để xây dựng những dự án quy mô như vậy thường phải mất hơn 6 tháng. Chỉ riêng sự đình trệ của Xa lộ Santa Monica cũng có thể gây ra một tác động tiêu cực và tốn kém cho Los Angeles, ước tính hơn 900 triệu đô la.",
+              "is_heading": false,
+              "start_sec": 155.224,
+              "end_sec": 177.768
+            },
+            {
+              "seg_index": 9,
+              "display_text": "Thống đốc Pete Wilson hiểu rằng ông cần hành động để giải quyết vấn đề này. Ông đề xuất một kế hoạch giải tỏa đường để việc tái xây dựng sau trận động đất được tiến hành nhanh chóng và thuận tiện. Wilson kể lại: “Tôi ban hành một văn bản yêu cầu bỏ qua tất cả các quy chế và quy định liên quan đến việc ký hợp đồng… Mục tiêu của tôi là mở lại Giao lộ 10 trong vòng 6 tháng. Mỗi hợp đồng bao gồm một ưu đãi. Nếu công việc chậm trễ, chúng tôi sẽ phạt và nếu nó được hoàn thành sớm, chúng tôi sẽ có thưởng.”",
+              "is_heading": false,
+              "start_sec": 177.768,
+              "end_sec": 212.768
+            }
+          ]
+        }
+      }
     },
     {
       "part_index": 28,
@@ -4430,7 +7083,196 @@
       "chapter_title": "Chương 8: 3. ĐI ĐẦU KÍCH HOẠT TÀI NĂNG",
       "word_count": 738,
       "segment_count": 11,
-      "voices": {}
+      "voices": {
+        "hoai_my": {
+          "voice_key": "hoai_my",
+          "voice_id": "vi-VN-HoaiMyNeural",
+          "label": "Giọng: Nữ miền Nam ấm áp (Hoài My)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/hoai_my/part_028.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 242.536,
+          "duration": "04:03",
+          "size_bytes": 2911436,
+          "sha256": "da1acaeed7d28ad9c302640f74aaff06a73323cd16a491aeaf8ad3661f55558b",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.5,
+          "mean_volume_db": -17.0,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 8: 3. ĐI ĐẦU KÍCH HOẠT TÀI NĂNG — Phần 2",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 6.92
+            },
+            {
+              "seg_index": 1,
+              "display_text": "Công việc phá dỡ được bắt đầu chỉ sáu giờ đồng hồ sau trận động đất. Và vào thứ hai, ngày 31 tháng 01, chỉ hai tuần sau trận động đất, CalTrans − cơ quan chịu trách nhiệm xây dựng xa lộ đã mời năm nhà thầu tới đấu thầu công trình tái xây dựng Xa lộ Santa Monica. Các kế hoạch sơ bộ được chuyển tới các nhà thầu ngay tối hôm đó. Các cuộc đấu thầu sẽ kết thúc lúc 10h sáng thứ sáu, ngày 04 tháng 02. Hợp đồng sẽ được trao ngay tối hôm đó và việc xây dựng sẽ bắt đầu vào thứ bảy, ngày 05 tháng 02. Có hai thông tin quan trọng: Thứ nhất, lượng thời",
+              "is_heading": false,
+              "start_sec": 6.92,
+              "end_sec": 45.448
+            },
+            {
+              "seg_index": 2,
+              "display_text": "gian tối đa cho phép xây dựng là 140 ngày; thứ hai, khoản tài chính dành cho việc hoàn thành dự án đúng hạn là rất cao. Nếu nhà thầu hoàn thành dự án chậm, mức phạt là 200 nghìn đô la một ngày. Tuy nhiên, nhà thầu sẽ nhận được 200 nghìn đô la cho mỗi ngày dự án được hoàn thành trước kế hoạch.",
+              "is_heading": false,
+              "start_sec": 45.448,
+              "end_sec": 66.072
+            },
+            {
+              "seg_index": 3,
+              "display_text": "TIẾN VỀ PHÍA TRƯỚC Công ty duy nhất trúng thầu là C. C. Myers, đây là công ty đã hoàn thành một vài dự án của CalTrans trước đây. Công ty nhận thầu dự án ở mức 14,7 triệu đôla với cam kết sẽ hoàn thành trong vòng 140 ngày. Tuy nhiên, nhóm quản lý đã tự đặt ra mục tiêu hoàn thành trong 100 ngày. Nếu mọi việc thuận lợi, công ty có thể kiếm thêm 8 triệu đô la.",
+              "is_heading": false,
+              "start_sec": 66.072,
+              "end_sec": 94.016
+            },
+            {
+              "seg_index": 4,
+              "display_text": "Nhưng tất nhiên, mọi thứ không phải bao giờ cũng suôn sẻ. C. C. Myers dự định cho công nhân làm 24 tiếng mỗi ngày, 7 ngày trong tuần, mỗi nhóm sẽ làm 12 tiếng một ca. Như vậy công nhân sẽ nhanh chóng mệt mỏi. Vậy đâu là giải pháp ? Những người quản lý tiến hành thuê thêm thợ. Một công việc quy mô thường cần 65 thợ mộc. Họ thuê 228 người. Thay vì 15 công nhân rèn sắt, họ mướn 134 người. Họ liên tục đề xuất các phương án đẩy nhanh tiến độ dự án, ví dụ như dùng loại bê tông nhanh khô nhưng đắt tiền thay vì loại nguyên liệu thông",
+              "is_heading": false,
+              "start_sec": 94.016,
+              "end_sec": 135.304
+            },
+            {
+              "seg_index": 5,
+              "display_text": "thường. Và khi công ty được thông báo là tàu cần ba tuần để chuyển những thanh sắt cần cho dự án, C. C. Myers cử ngay tàu của công ty nhận nguồn hàng từ Arkansas và Texas tới Los Angeles.",
+              "is_heading": false,
+              "start_sec": 135.304,
+              "end_sec": 148.2
+            },
+            {
+              "seg_index": 6,
+              "display_text": "Sự tiên phong của C. C. Myers được trả công rất xứng đáng. Công ty không chỉ hoàn thành vượt mức thời hạn 140 ngày, thậm chí còn vượt mức kế hoạch 100 ngày do họ đề ra. Nhóm xây dựng hoàn thành công việc chỉ trong 66 ngày – sớm hơn 74 ngày so với kế hoạch. Và trong hợp đồng này, công ty C. C. Myers",
+              "is_heading": false,
+              "start_sec": 148.2,
+              "end_sec": 171.416
+            },
+            {
+              "seg_index": 7,
+              "display_text": "đã kiếm được tổng số tiền thưởng lên đến 14,5 triệu đô-la, gần bằng số tiền ký kết ban đầu.",
+              "is_heading": false,
+              "start_sec": 171.416,
+              "end_sec": 178.96
+            },
+            {
+              "seg_index": 8,
+              "display_text": "Công ty C. C. Myers có trình độ, kinh nghiệm và một bảng thành tích dài đã được chứng minh. Nhưng lãnh đạo công ty không chỉ dựa vào những điều đó. Vì sao ? Họ biết rằng chỉ tài năng thôi không bao giờ là đủ. Họ biết họ cần tài năng.",
+              "is_heading": false,
+              "start_sec": 178.96,
+              "end_sec": 196.872
+            },
+            {
+              "seg_index": 9,
+              "display_text": "Để hoàn thành dự án Xa lộ Santa Monica, họ cần thể hiện sự đi đầu trong tiến trình thầu, trong việc lãnh đạo nguồn nhân lực và trong cả việc quản lý các chi tiết. Sự đi đầu đó mang lại cho họ thành công lớn. Và công ty tiếp tục thể hiện sự đi đầu của mình. Ngay sau trận động đất Northridge, C. C. Myers đã bắt đầu làm việc với các kỹ sư của trường Đại học Nam California về các sáng kiến nhằm gia cố các xa lộ hiện tại để chống lại các thiệt hại do động đất gây ra.",
+              "is_heading": false,
+              "start_sec": 196.872,
+              "end_sec": 228.104
+            },
+            {
+              "seg_index": 10,
+              "display_text": "BẢN CHẤT CỦA SỰ ĐI ĐẦU Nếu bạn muốn phát huy tối đa tiềm năng, bạn phải thể hiện sự đi đầu, giống như Thống đốc Pete Wilson và các nhà lãnh đạo C. C. Myers đã làm. Đây chính là lý do tại sao bạn phải đi đầu :",
+              "is_heading": false,
+              "start_sec": 228.104,
+              "end_sec": 242.536
+            }
+          ]
+        },
+        "nam_minh": {
+          "voice_key": "nam_minh",
+          "voice_id": "vi-VN-NamMinhNeural",
+          "label": "Giọng: Nam miền Bắc trầm ấm (Nam Minh)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/nam_minh/part_028.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 239.08,
+          "duration": "03:59",
+          "size_bytes": 2869964,
+          "sha256": "b0e7dbc75072315442aa2c9d4f3305d2285fceb8c2afe312e4fb6a41230ca66e",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.8,
+          "mean_volume_db": -16.9,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 8: 3. ĐI ĐẦU KÍCH HOẠT TÀI NĂNG — Phần 2",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 6.728
+            },
+            {
+              "seg_index": 1,
+              "display_text": "Công việc phá dỡ được bắt đầu chỉ sáu giờ đồng hồ sau trận động đất. Và vào thứ hai, ngày 31 tháng 01, chỉ hai tuần sau trận động đất, CalTrans − cơ quan chịu trách nhiệm xây dựng xa lộ đã mời năm nhà thầu tới đấu thầu công trình tái xây dựng Xa lộ Santa Monica. Các kế hoạch sơ bộ được chuyển tới các nhà thầu ngay tối hôm đó. Các cuộc đấu thầu sẽ kết thúc lúc 10h sáng thứ sáu, ngày 04 tháng 02. Hợp đồng sẽ được trao ngay tối hôm đó và việc xây dựng sẽ bắt đầu vào thứ bảy, ngày 05 tháng 02. Có hai thông tin quan trọng: Thứ nhất, lượng thời",
+              "is_heading": false,
+              "start_sec": 6.728,
+              "end_sec": 45.64
+            },
+            {
+              "seg_index": 2,
+              "display_text": "gian tối đa cho phép xây dựng là 140 ngày; thứ hai, khoản tài chính dành cho việc hoàn thành dự án đúng hạn là rất cao. Nếu nhà thầu hoàn thành dự án chậm, mức phạt là 200 nghìn đô la một ngày. Tuy nhiên, nhà thầu sẽ nhận được 200 nghìn đô la cho mỗi ngày dự án được hoàn thành trước kế hoạch.",
+              "is_heading": false,
+              "start_sec": 45.64,
+              "end_sec": 65.808
+            },
+            {
+              "seg_index": 3,
+              "display_text": "TIẾN VỀ PHÍA TRƯỚC Công ty duy nhất trúng thầu là C. C. Myers, đây là công ty đã hoàn thành một vài dự án của CalTrans trước đây. Công ty nhận thầu dự án ở mức 14,7 triệu đôla với cam kết sẽ hoàn thành trong vòng 140 ngày. Tuy nhiên, nhóm quản lý đã tự đặt ra mục tiêu hoàn thành trong 100 ngày. Nếu mọi việc thuận lợi, công ty có thể kiếm thêm 8 triệu đô la.",
+              "is_heading": false,
+              "start_sec": 65.808,
+              "end_sec": 92.936
+            },
+            {
+              "seg_index": 4,
+              "display_text": "Nhưng tất nhiên, mọi thứ không phải bao giờ cũng suôn sẻ. C. C. Myers dự định cho công nhân làm 24 tiếng mỗi ngày, 7 ngày trong tuần, mỗi nhóm sẽ làm 12 tiếng một ca. Như vậy công nhân sẽ nhanh chóng mệt mỏi. Vậy đâu là giải pháp ? Những người quản lý tiến hành thuê thêm thợ. Một công việc quy mô thường cần 65 thợ mộc. Họ thuê 228 người. Thay vì 15 công nhân rèn sắt, họ mướn 134 người. Họ liên tục đề xuất các phương án đẩy nhanh tiến độ dự án, ví dụ như dùng loại bê tông nhanh khô nhưng đắt tiền thay vì loại nguyên liệu thông",
+              "is_heading": false,
+              "start_sec": 92.936,
+              "end_sec": 133.648
+            },
+            {
+              "seg_index": 5,
+              "display_text": "thường. Và khi công ty được thông báo là tàu cần ba tuần để chuyển những thanh sắt cần cho dự án, C. C. Myers cử ngay tàu của công ty nhận nguồn hàng từ Arkansas và Texas tới Los Angeles.",
+              "is_heading": false,
+              "start_sec": 133.648,
+              "end_sec": 146.4
+            },
+            {
+              "seg_index": 6,
+              "display_text": "Sự tiên phong của C. C. Myers được trả công rất xứng đáng. Công ty không chỉ hoàn thành vượt mức thời hạn 140 ngày, thậm chí còn vượt mức kế hoạch 100 ngày do họ đề ra. Nhóm xây dựng hoàn thành công việc chỉ trong 66 ngày – sớm hơn 74 ngày so với kế hoạch. Và trong hợp đồng này, công ty C. C. Myers",
+              "is_heading": false,
+              "start_sec": 146.4,
+              "end_sec": 168.704
+            },
+            {
+              "seg_index": 7,
+              "display_text": "đã kiếm được tổng số tiền thưởng lên đến 14,5 triệu đô-la, gần bằng số tiền ký kết ban đầu.",
+              "is_heading": false,
+              "start_sec": 168.704,
+              "end_sec": 175.768
+            },
+            {
+              "seg_index": 8,
+              "display_text": "Công ty C. C. Myers có trình độ, kinh nghiệm và một bảng thành tích dài đã được chứng minh. Nhưng lãnh đạo công ty không chỉ dựa vào những điều đó. Vì sao ? Họ biết rằng chỉ tài năng thôi không bao giờ là đủ. Họ biết họ cần tài năng.",
+              "is_heading": false,
+              "start_sec": 175.768,
+              "end_sec": 193.776
+            },
+            {
+              "seg_index": 9,
+              "display_text": "Để hoàn thành dự án Xa lộ Santa Monica, họ cần thể hiện sự đi đầu trong tiến trình thầu, trong việc lãnh đạo nguồn nhân lực và trong cả việc quản lý các chi tiết. Sự đi đầu đó mang lại cho họ thành công lớn. Và công ty tiếp tục thể hiện sự đi đầu của mình. Ngay sau trận động đất Northridge, C. C. Myers đã bắt đầu làm việc với các kỹ sư của trường Đại học Nam California về các sáng kiến nhằm gia cố các xa lộ hiện tại để chống lại các thiệt hại do động đất gây ra.",
+              "is_heading": false,
+              "start_sec": 193.776,
+              "end_sec": 224.84
+            },
+            {
+              "seg_index": 10,
+              "display_text": "BẢN CHẤT CỦA SỰ ĐI ĐẦU Nếu bạn muốn phát huy tối đa tiềm năng, bạn phải thể hiện sự đi đầu, giống như Thống đốc Pete Wilson và các nhà lãnh đạo C. C. Myers đã làm. Đây chính là lý do tại sao bạn phải đi đầu :",
+              "is_heading": false,
+              "start_sec": 224.84,
+              "end_sec": 239.08
+            }
+          ]
+        }
+      }
     },
     {
       "part_index": 29,
