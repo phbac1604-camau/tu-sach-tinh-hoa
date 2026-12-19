@@ -341,6 +341,30 @@ def run_batch_worker(
                         log_msg(f"[WARN] Lỗi đẩy GitHub lần {dep_try}/3: {exc}")
                         time.sleep(4 * dep_try)
 
+        # Vòng quét lại các cuốn gặp lỗi mạng tạm thời ở lượt đầu (nếu có) trước khi kết thúc
+        if failed_books:
+            retry_ids = [item for item in queue if f"{item['title']} ({item['book_id']})" in failed_books]
+            log_msg(f"=== VÒNG PHỤC HỒI: Thử lại {len(retry_ids)} cuốn từng lỗi mạng tạm thời ===")
+            still_failed: List[str] = []
+            for r_pos, item in enumerate(retry_ids, start=1):
+                bid = item["book_id"]
+                btitle = item["title"]
+                log_msg(f"--- [RETRY PASS {r_pos}/{len(retry_ids)}] '{btitle}' ({bid}) ---")
+                try:
+                    res = process_book_studio(book_id=bid, concurrency=concurrency, force=False)
+                    log_msg(f"[BOOK RECOVERED] '{btitle}' ({bid}) | Tổng phần: {res['total_parts']}")
+                    completed_count += 1
+                    processed_this_run += 1
+                    undeployed_books += 1
+                    try:
+                        build_web()
+                    except Exception as exc:
+                        log_msg(f"[WARN] Lỗi build_web sau '{btitle}': {exc}")
+                except Exception as exc:
+                    log_msg(f"[RETRY PASS FAIL] '{btitle}' ({bid}): {exc}")
+                    still_failed.append(f"{btitle} ({bid})")
+            failed_books = still_failed
+
         if not no_deploy and undeployed_books > 0:
             try:
                 deploy_to_github(
