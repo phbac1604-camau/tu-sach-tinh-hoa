@@ -6,7 +6,7 @@
   "category": "Phát triển bản thân & Năng suất",
   "total_parts": 144,
   "default_voice_id": "hoai_my",
-  "updated_at": "2026-12-19T11:54:20.375975+00:00",
+  "updated_at": "2026-12-19T13:00:11.341995+00:00",
   "parts": [
     {
       "part_index": 1,
@@ -10510,7 +10510,196 @@
       "chapter_title": "Chương 11: 4. TẬP TRUNG ĐỊNH HƯỚNG TÀI NĂNG",
       "word_count": 723,
       "segment_count": 11,
-      "voices": {}
+      "voices": {
+        "hoai_my": {
+          "voice_key": "hoai_my",
+          "voice_id": "vi-VN-HoaiMyNeural",
+          "label": "Giọng: Nữ miền Nam ấm áp (Hoài My)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/hoai_my/part_041.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 221.704,
+          "duration": "03:42",
+          "size_bytes": 2661452,
+          "sha256": "c474a06deea0b0c0ca5c9c54c5fa7aceed1bc52d142f75cb40811a5352db06d8",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.9,
+          "mean_volume_db": -17.0,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 11: 4. TẬP TRUNG ĐỊNH HƯỚNG TÀI NĂNG — Phần 3",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 7.016
+            },
+            {
+              "seg_index": 1,
+              "display_text": "Tôi cố gắng duy trì sự tập trung của mình trong giây lát bằng cách chú ý tới lời khuyên của Jim Elliott, một nhà truyền giáo tử vì đạo: “Dù bạn ở đâu, hãy toàn tâm toàn ý ở đó.” Là một nhà lãnh đạo, tôi luôn tự hỏi: “Tôi có đang giúp người khác tiến bộ không?” Tôi thận trọng với việc sử dụng thời gian như thế nào, với ai và liệu nó có đem lại kết quả hay không. Và trợ lý của tôi, Linda Eggers, cũng giữ cho tôi luôn đi đúng đường bằng cách theo dõi lịch làm việc của tôi. Cô là một kho báu vì đã giúp tôi duy trì các ưu tiên của mình. Nếu tôi",
+              "is_heading": false,
+              "start_sec": 7.016,
+              "end_sec": 43.816
+            },
+            {
+              "seg_index": 2,
+              "display_text": "cảm thấy hiện tại mình không tiến về phía trước và mỗi ngày không giúp đỡ",
+              "is_heading": false,
+              "start_sec": 43.816,
+              "end_sec": 49.56
+            },
+            {
+              "seg_index": 3,
+              "display_text": "được những người khác thì đó là lúc tôi đang đi sai đường. Linda giúp tôi giám sát điều đó.",
+              "is_heading": false,
+              "start_sec": 49.56,
+              "end_sec": 57.248
+            },
+            {
+              "seg_index": 4,
+              "display_text": "36. Tập trung làm tăng năng lượng của bạn Nếu bạn mong muốn đạt được một điều gì đó, trước tiên bạn cần phải xác định mục tiêu. Điều đó đúng ngay cả khi nói tới sự phát triển cá nhân. Nếu bạn thiếu tập trung, bạn sẽ ở khắp nơi. Bạn cố gắng mọi thứ cũng giống như không cố gắng gì cả, điều này sẽ khiến cuộc sống mất dần ý nghĩa. Nó sẽ hút hết năng lượng và các cơ hội mới của bạn. Và dù bạn có bất kỳ động lực nào để phấn đấu thì bạn cũng sẽ bị kiệt quệ.",
+              "is_heading": false,
+              "start_sec": 57.248,
+              "end_sec": 90.952
+            },
+            {
+              "seg_index": 5,
+              "display_text": "Trái lại, tập trung mang lại cho bạn năng lượng. Đô đốc Richard E. Byrd, một nhà thám hiểm, khẳng định: “Chỉ một số người có thể khai thác cạn kiệt các nguồn lực ngự trị trong họ. Có những chiếc giếng sâu chứa đầy năng lượng không bao giờ được dùng tới.” Một trong những lý do khiến những chiếc giếng đó không bao giờ được chạm đến là sự thiếu tập trung. Những điều tuyệt vời sẽ xảy ra khi chúng ta thu hẹp sự tập trung của mình và đề ra mục tiêu. Trí tuệ không đạt tới thành công cho đến khi nó có mục tiêu rõ ràng.",
+              "is_heading": false,
+              "start_sec": 90.952,
+              "end_sec": 124.296
+            },
+            {
+              "seg_index": 6,
+              "display_text": "Sau khi các nhà du hành vũ trụ Mỹ đặt chân thành công lên mặt trăng, Albert Siepert, Phó chỉ huy Trung tâm Vũ trụ Kennedy, cho rằng NASA thành công là bởi họ có sự tập trung. Trong suốt một thập kỷ, tổ chức này đã dành gần như toàn bộ thời gian và năng lượng của mình vào mục tiêu lên mặt trăng. Siepert nhận xét: “Lý do NASA thành công là vì NASA có một mục tiêu rõ ràng và thể hiện rõ mục tiêu của mình. Bằng cách làm này, chúng ta đã có được nguồn nhân lực tốt nhất cho mục tiêu của mình cũng như sự hỗ trợ của chính phủ cho mỗi giai đoạn",
+              "is_heading": false,
+              "start_sec": 124.296,
+              "end_sec": 158.0
+            },
+            {
+              "seg_index": 7,
+              "display_text": "nhằm đạt được mục tiêu.”",
+              "is_heading": false,
+              "start_sec": 158.0,
+              "end_sec": 161.128
+            },
+            {
+              "seg_index": 8,
+              "display_text": "37. Tập trung nâng cao bản thân David Star Jordan, học giả và là nhà giáo dục, nói: “Thế giới đứng sang bên lề để cho bất kỳ ai vượt qua, và đó là người biết mình đang đi đâu.” Trong cuộc sống, chỉ cần biết mình muốn gì và nỗ lực theo đuổi điều đó sẽ khiến bạn trở nên khác biệt với những người khác.",
+              "is_heading": false,
+              "start_sec": 161.128,
+              "end_sec": 180.888
+            },
+            {
+              "seg_index": 9,
+              "display_text": "Nhà văn Mỹ Henry David Thoreau đã có lần đặt ra câu hỏi: “Bạn từng nghe nói một người nỗ lực cả đời cho duy nhất một mục tiêu và không có cách nào đạt được nó chưa? Nếu một người không ngừng khao khát thì sẽ có chuyện người đó không thể khá hơn không?” Sự tập trung luôn có tác động. Chỉ bằng cách cố gắng phát triển bản thân, bạn sẽ được nâng cao – ngay cả nếu bạn không đạt được những gì mình muốn, thậm chí khi người khác không nhường đường cho bạn.",
+              "is_heading": false,
+              "start_sec": 180.888,
+              "end_sec": 208.616
+            },
+            {
+              "seg_index": 10,
+              "display_text": "38. Tập trung mở rộng cuộc đời bạn Vài năm trước đây, tôi viết cuốn sách có nhan đề là Thinking for a Change (Suy ngẫm cho một sự thay đổi) miêu tả các kỹ năng tư duy khác nhau",
+              "is_heading": false,
+              "start_sec": 208.616,
+              "end_sec": 221.704
+            }
+          ]
+        },
+        "nam_minh": {
+          "voice_key": "nam_minh",
+          "voice_id": "vi-VN-NamMinhNeural",
+          "label": "Giọng: Nam miền Bắc trầm ấm (Nam Minh)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/nam_minh/part_041.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 228.064,
+          "duration": "03:48",
+          "size_bytes": 2737772,
+          "sha256": "ee3eac80f1c5d576ec3f13b308f598ac1d5d337d263d40e90859b717eec6493a",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.7,
+          "mean_volume_db": -17.1,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 11: 4. TẬP TRUNG ĐỊNH HƯỚNG TÀI NĂNG — Phần 3",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 7.184
+            },
+            {
+              "seg_index": 1,
+              "display_text": "Tôi cố gắng duy trì sự tập trung của mình trong giây lát bằng cách chú ý tới lời khuyên của Jim Elliott, một nhà truyền giáo tử vì đạo: “Dù bạn ở đâu, hãy toàn tâm toàn ý ở đó.” Là một nhà lãnh đạo, tôi luôn tự hỏi: “Tôi có đang giúp người khác tiến bộ không?” Tôi thận trọng với việc sử dụng thời gian như thế nào, với ai và liệu nó có đem lại kết quả hay không. Và trợ lý của tôi, Linda Eggers, cũng giữ cho tôi luôn đi đúng đường bằng cách theo dõi lịch làm việc của tôi. Cô là một kho báu vì đã giúp tôi duy trì các ưu tiên của mình. Nếu tôi",
+              "is_heading": false,
+              "start_sec": 7.184,
+              "end_sec": 47.128
+            },
+            {
+              "seg_index": 2,
+              "display_text": "cảm thấy hiện tại mình không tiến về phía trước và mỗi ngày không giúp đỡ",
+              "is_heading": false,
+              "start_sec": 47.128,
+              "end_sec": 52.536
+            },
+            {
+              "seg_index": 3,
+              "display_text": "được những người khác thì đó là lúc tôi đang đi sai đường. Linda giúp tôi giám sát điều đó.",
+              "is_heading": false,
+              "start_sec": 52.536,
+              "end_sec": 59.816
+            },
+            {
+              "seg_index": 4,
+              "display_text": "36. Tập trung làm tăng năng lượng của bạn Nếu bạn mong muốn đạt được một điều gì đó, trước tiên bạn cần phải xác định mục tiêu. Điều đó đúng ngay cả khi nói tới sự phát triển cá nhân. Nếu bạn thiếu tập trung, bạn sẽ ở khắp nơi. Bạn cố gắng mọi thứ cũng giống như không cố gắng gì cả, điều này sẽ khiến cuộc sống mất dần ý nghĩa. Nó sẽ hút hết năng lượng và các cơ hội mới của bạn. Và dù bạn có bất kỳ động lực nào để phấn đấu thì bạn cũng sẽ bị kiệt quệ.",
+              "is_heading": false,
+              "start_sec": 59.816,
+              "end_sec": 91.408
+            },
+            {
+              "seg_index": 5,
+              "display_text": "Trái lại, tập trung mang lại cho bạn năng lượng. Đô đốc Richard E. Byrd, một nhà thám hiểm, khẳng định: “Chỉ một số người có thể khai thác cạn kiệt các nguồn lực ngự trị trong họ. Có những chiếc giếng sâu chứa đầy năng lượng không bao giờ được dùng tới.” Một trong những lý do khiến những chiếc giếng đó không bao giờ được chạm đến là sự thiếu tập trung. Những điều tuyệt vời sẽ xảy ra khi chúng ta thu hẹp sự tập trung của mình và đề ra mục tiêu. Trí tuệ không đạt tới thành công cho đến khi nó có mục tiêu rõ ràng.",
+              "is_heading": false,
+              "start_sec": 91.408,
+              "end_sec": 124.512
+            },
+            {
+              "seg_index": 6,
+              "display_text": "Sau khi các nhà du hành vũ trụ Mỹ đặt chân thành công lên mặt trăng, Albert Siepert, Phó chỉ huy Trung tâm Vũ trụ Kennedy, cho rằng NASA thành công là bởi họ có sự tập trung. Trong suốt một thập kỷ, tổ chức này đã dành gần như toàn bộ thời gian và năng lượng của mình vào mục tiêu lên mặt trăng. Siepert nhận xét: “Lý do NASA thành công là vì NASA có một mục tiêu rõ ràng và thể hiện rõ mục tiêu của mình. Bằng cách làm này, chúng ta đã có được nguồn nhân lực tốt nhất cho mục tiêu của mình cũng như sự hỗ trợ của chính phủ cho mỗi giai đoạn",
+              "is_heading": false,
+              "start_sec": 124.512,
+              "end_sec": 162.416
+            },
+            {
+              "seg_index": 7,
+              "display_text": "nhằm đạt được mục tiêu.”",
+              "is_heading": false,
+              "start_sec": 162.416,
+              "end_sec": 165.664
+            },
+            {
+              "seg_index": 8,
+              "display_text": "37. Tập trung nâng cao bản thân David Star Jordan, học giả và là nhà giáo dục, nói: “Thế giới đứng sang bên lề để cho bất kỳ ai vượt qua, và đó là người biết mình đang đi đâu.” Trong cuộc sống, chỉ cần biết mình muốn gì và nỗ lực theo đuổi điều đó sẽ khiến bạn trở nên khác biệt với những người khác.",
+              "is_heading": false,
+              "start_sec": 165.664,
+              "end_sec": 186.384
+            },
+            {
+              "seg_index": 9,
+              "display_text": "Nhà văn Mỹ Henry David Thoreau đã có lần đặt ra câu hỏi: “Bạn từng nghe nói một người nỗ lực cả đời cho duy nhất một mục tiêu và không có cách nào đạt được nó chưa? Nếu một người không ngừng khao khát thì sẽ có chuyện người đó không thể khá hơn không?” Sự tập trung luôn có tác động. Chỉ bằng cách cố gắng phát triển bản thân, bạn sẽ được nâng cao – ngay cả nếu bạn không đạt được những gì mình muốn, thậm chí khi người khác không nhường đường cho bạn.",
+              "is_heading": false,
+              "start_sec": 186.384,
+              "end_sec": 215.48
+            },
+            {
+              "seg_index": 10,
+              "display_text": "38. Tập trung mở rộng cuộc đời bạn Vài năm trước đây, tôi viết cuốn sách có nhan đề là Thinking for a Change (Suy ngẫm cho một sự thay đổi) miêu tả các kỹ năng tư duy khác nhau",
+              "is_heading": false,
+              "start_sec": 215.48,
+              "end_sec": 228.064
+            }
+          ]
+        }
+      }
     },
     {
       "part_index": 42,
@@ -10520,7 +10709,280 @@
       "chapter_title": "Chương 11: 4. TẬP TRUNG ĐỊNH HƯỚNG TÀI NĂNG",
       "word_count": 714,
       "segment_count": 17,
-      "voices": {}
+      "voices": {
+        "hoai_my": {
+          "voice_key": "hoai_my",
+          "voice_id": "vi-VN-HoaiMyNeural",
+          "label": "Giọng: Nữ miền Nam ấm áp (Hoài My)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/hoai_my/part_042.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 229.288,
+          "duration": "03:49",
+          "size_bytes": 2752460,
+          "sha256": "f15f5783efb1dd63d6933c19e76079eb735ecf0898b7634216f7c68f6ae05da2",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.9,
+          "mean_volume_db": -17.0,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 11: 4. TẬP TRUNG ĐỊNH HƯỚNG TÀI NĂNG — Phần 4",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 6.992
+            },
+            {
+              "seg_index": 1,
+              "display_text": "có thể giúp một người thành công hơn. Một chương trong đó nói về tư duy tập trung, khả năng xóa bỏ các tác nhân gây nhiễu và các phiền nhiễu về tinh thần, giải thích cách tôi thường tập hợp một nhóm người giúp tôi kích thích suy nghĩ khi làm một dự án. Vì tập trung sự chú ý vào đối tượng có sẵn nên chúng tôi có thể mở rộng ý tưởng theo đúng cách.",
+              "is_heading": false,
+              "start_sec": 6.992,
+              "end_sec": 28.288
+            },
+            {
+              "seg_index": 2,
+              "display_text": "Mike Kendrick khẳng định: “Những gì bạn tập trung sẽ được mở rộng.” Có vẻ nghịch lý nhưng đó là sự thật. Bạn có nhận thấy rằng khi cân nhắc mua một loại xe cụ thể, bạn bắt đầu nhìn thấy chúng ở khắp mọi nơi không? Thu hẹp tầm nhìn sẽ giúp bạn mở rộng triển vọng. Mặt khác, nếu bạn thật sự cố gắng mở rộng tầm nhìn, thay vì thu nhỏ nó lại, điều đó chỉ khiến bạn mệt mỏi. Nếu bạn muốn mở rộng khả năng của mình, hãy tập trung.",
+              "is_heading": false,
+              "start_sec": 28.288,
+              "end_sec": 59.52
+            },
+            {
+              "seg_index": 3,
+              "display_text": "39. Tập trung phải được duy trì theo chủ định Khả năng duy trì của mỗi người không tự nhiên kéo dài. Cũng giống như ánh sáng tự nhiên luôn bị phân tán, sự chú ý của con người cũng vậy. Điều đó đòi hỏi sự cố gắng lớn nhưng sẽ đem lại kết quả ý nghĩa. Hank Aaron, một cầu thủ bóng chày được ghi danh tại Bảo tàng Danh vọng, nói: “Tôi nghĩ điều làm nên sự khác biệt giữa một siêu sao và một cầu thủ bình thường chính là sự tập trung.” Aaron cho thấy anh có thể duy trì khả năng tập trung của mình, giữ kỷ lục về số lần đánh trúng bóng trong các giải đấu lớn.",
+              "is_heading": false,
+              "start_sec": 59.52,
+              "end_sec": 95.648
+            },
+            {
+              "seg_index": 4,
+              "display_text": "Trong cuốn sách Laughter, Joy, and Healing (Tiếng cười, niềm vui và sự hàn gắn), Donald E. Demaray viết về một nhà báo trẻ luôn bị cha mình phê bình gay gắt vì anh không có vẻ tiến bộ trong sự nghiệp. Không nản lòng, chàng trai trẻ viết thư trả lời cha và giải thích rằng anh đang tập trung một kế hoạch để đạt tới thành công. Kế hoạch của chàng trai như sau:",
+              "is_heading": false,
+              "start_sec": 95.648,
+              "end_sec": 121.0
+            },
+            {
+              "seg_index": 5,
+              "display_text": "• 30 tuổi, trở thành một phóng viên tài năng;",
+              "is_heading": false,
+              "start_sec": 121.0,
+              "end_sec": 125.688
+            },
+            {
+              "seg_index": 6,
+              "display_text": "• 40 tuổi, trở thành một biên tập viên giỏi;",
+              "is_heading": false,
+              "start_sec": 125.688,
+              "end_sec": 130.424
+            },
+            {
+              "seg_index": 7,
+              "display_text": "• 50 tuổi, trở thành nhà văn xuất sắc;",
+              "is_heading": false,
+              "start_sec": 130.424,
+              "end_sec": 134.872
+            },
+            {
+              "seg_index": 8,
+              "display_text": "• 60 tuổi, trở thành tiểu thuyết gia lớn;",
+              "is_heading": false,
+              "start_sec": 134.872,
+              "end_sec": 139.464
+            },
+            {
+              "seg_index": 9,
+              "display_text": "• 70 tuổi, trở thành một người ông tuyệt vời;",
+              "is_heading": false,
+              "start_sec": 139.464,
+              "end_sec": 144.344
+            },
+            {
+              "seg_index": 10,
+              "display_text": "• 80 tuổi, trở thành người được những phụ nữ xinh đẹp ngưỡng mộ;",
+              "is_heading": false,
+              "start_sec": 144.344,
+              "end_sec": 149.896
+            },
+            {
+              "seg_index": 11,
+              "display_text": "• 90 tuổi, anh sẽ là nỗi mất mát lớn lao của cả cộng đồng.",
+              "is_heading": false,
+              "start_sec": 149.896,
+              "end_sec": 155.52
+            },
+            {
+              "seg_index": 12,
+              "display_text": "Demaray nói rằng cha ông đã cười rất nhiều khi đọc lá thư và thật sự hài lòng khi bắt đầu nhận thấy sự nghiệp con trai mình đang tiến triển theo hướng đó.",
+              "is_heading": false,
+              "start_sec": 155.52,
+              "end_sec": 164.888
+            },
+            {
+              "seg_index": 13,
+              "display_text": "Một vài năm trước, tôi rất tâm đắc với một câu nói đã giúp tôi thành công trong sự nghiệp: “Thành công là từng bước đạt được một mục tiêu đáng giá đã đề ra từ trước.” Điều tôi học được từ câu nói này: thành công không phải là một sự kiện mà là một quá trình. Và bất kỳ khi nào bạn tham gia vào một tiến trình đòi hỏi thời gian, việc tập trung là vô cùng cần thiết. Chỉ những người có thể tập",
+              "is_heading": false,
+              "start_sec": 164.888,
+              "end_sec": 189.616
+            },
+            {
+              "seg_index": 14,
+              "display_text": "trung mới có hy vọng định hướng tài năng và đạt được thành công ở một mức độ nhất định.",
+              "is_heading": false,
+              "start_sec": 189.616,
+              "end_sec": 195.888
+            },
+            {
+              "seg_index": 15,
+              "display_text": "TÀI NĂNG + TẬP TRUNG = MỘT NGƯỜI TÀI NĂNG ÁP DỤNG CÔNG THỨC TÀI NĂNG VÀO HOẠT ĐỘNG Nếu bạn mong muốn trở thành một người tài năng, bạn cần tập trung. Và sau đây là một số cách thức:",
+              "is_heading": false,
+              "start_sec": 195.888,
+              "end_sec": 207.704
+            },
+            {
+              "seg_index": 16,
+              "display_text": "40. Hãy chủ định. Mọi hành động đều phải có ý nghĩa Một gia đình vừa chuyển tới một khu dân cư mới. Một buổi sáng, họ ra khỏi nhà muộn và kết quả là cô con gái sáu tuổi bị lỡ xe buýt tới trường. Dù có thể bị muộn làm, người cha vẫn đồng ý đưa con gái tới trường nếu cô bé chỉ đường cho anh.",
+              "is_heading": false,
+              "start_sec": 207.704,
+              "end_sec": 229.288
+            }
+          ]
+        },
+        "nam_minh": {
+          "voice_key": "nam_minh",
+          "voice_id": "vi-VN-NamMinhNeural",
+          "label": "Giọng: Nam miền Bắc trầm ấm (Nam Minh)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/nam_minh/part_042.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 232.48,
+          "duration": "03:52",
+          "size_bytes": 2790764,
+          "sha256": "4f2a467bf7b36e124539bef3ceab60e3e5d2ab7be000188c53d1cce347f740a3",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.8,
+          "mean_volume_db": -17.2,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 11: 4. TẬP TRUNG ĐỊNH HƯỚNG TÀI NĂNG — Phần 4",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 7.232
+            },
+            {
+              "seg_index": 1,
+              "display_text": "có thể giúp một người thành công hơn. Một chương trong đó nói về tư duy tập trung, khả năng xóa bỏ các tác nhân gây nhiễu và các phiền nhiễu về tinh thần, giải thích cách tôi thường tập hợp một nhóm người giúp tôi kích thích suy nghĩ khi làm một dự án. Vì tập trung sự chú ý vào đối tượng có sẵn nên chúng tôi có thể mở rộng ý tưởng theo đúng cách.",
+              "is_heading": false,
+              "start_sec": 7.232,
+              "end_sec": 29.488
+            },
+            {
+              "seg_index": 2,
+              "display_text": "Mike Kendrick khẳng định: “Những gì bạn tập trung sẽ được mở rộng.” Có vẻ nghịch lý nhưng đó là sự thật. Bạn có nhận thấy rằng khi cân nhắc mua một loại xe cụ thể, bạn bắt đầu nhìn thấy chúng ở khắp mọi nơi không? Thu hẹp tầm nhìn sẽ giúp bạn mở rộng triển vọng. Mặt khác, nếu bạn thật sự cố gắng mở rộng tầm nhìn, thay vì thu nhỏ nó lại, điều đó chỉ khiến bạn mệt mỏi. Nếu bạn muốn mở rộng khả năng của mình, hãy tập trung.",
+              "is_heading": false,
+              "start_sec": 29.488,
+              "end_sec": 60.384
+            },
+            {
+              "seg_index": 3,
+              "display_text": "39. Tập trung phải được duy trì theo chủ định Khả năng duy trì của mỗi người không tự nhiên kéo dài. Cũng giống như ánh sáng tự nhiên luôn bị phân tán, sự chú ý của con người cũng vậy. Điều đó đòi hỏi sự cố gắng lớn nhưng sẽ đem lại kết quả ý nghĩa. Hank Aaron, một cầu thủ bóng chày được ghi danh tại Bảo tàng Danh vọng, nói: “Tôi nghĩ điều làm nên sự khác biệt giữa một siêu sao và một cầu thủ bình thường chính là sự tập trung.” Aaron cho thấy anh có thể duy trì khả năng tập trung của mình, giữ kỷ lục về số lần đánh trúng bóng trong các giải đấu lớn.",
+              "is_heading": false,
+              "start_sec": 60.384,
+              "end_sec": 98.216
+            },
+            {
+              "seg_index": 4,
+              "display_text": "Trong cuốn sách Laughter, Joy, and Healing (Tiếng cười, niềm vui và sự hàn gắn), Donald E. Demaray viết về một nhà báo trẻ luôn bị cha mình phê bình gay gắt vì anh không có vẻ tiến bộ trong sự nghiệp. Không nản lòng, chàng trai trẻ viết thư trả lời cha và giải thích rằng anh đang tập trung một kế hoạch để đạt tới thành công. Kế hoạch của chàng trai như sau:",
+              "is_heading": false,
+              "start_sec": 98.216,
+              "end_sec": 123.808
+            },
+            {
+              "seg_index": 5,
+              "display_text": "• 30 tuổi, trở thành một phóng viên tài năng;",
+              "is_heading": false,
+              "start_sec": 123.808,
+              "end_sec": 128.16
+            },
+            {
+              "seg_index": 6,
+              "display_text": "• 40 tuổi, trở thành một biên tập viên giỏi;",
+              "is_heading": false,
+              "start_sec": 128.16,
+              "end_sec": 132.824
+            },
+            {
+              "seg_index": 7,
+              "display_text": "• 50 tuổi, trở thành nhà văn xuất sắc;",
+              "is_heading": false,
+              "start_sec": 132.824,
+              "end_sec": 137.224
+            },
+            {
+              "seg_index": 8,
+              "display_text": "• 60 tuổi, trở thành tiểu thuyết gia lớn;",
+              "is_heading": false,
+              "start_sec": 137.224,
+              "end_sec": 141.696
+            },
+            {
+              "seg_index": 9,
+              "display_text": "• 70 tuổi, trở thành một người ông tuyệt vời;",
+              "is_heading": false,
+              "start_sec": 141.696,
+              "end_sec": 146.216
+            },
+            {
+              "seg_index": 10,
+              "display_text": "• 80 tuổi, trở thành người được những phụ nữ xinh đẹp ngưỡng mộ;",
+              "is_heading": false,
+              "start_sec": 146.216,
+              "end_sec": 151.6
+            },
+            {
+              "seg_index": 11,
+              "display_text": "• 90 tuổi, anh sẽ là nỗi mất mát lớn lao của cả cộng đồng.",
+              "is_heading": false,
+              "start_sec": 151.6,
+              "end_sec": 156.984
+            },
+            {
+              "seg_index": 12,
+              "display_text": "Demaray nói rằng cha ông đã cười rất nhiều khi đọc lá thư và thật sự hài lòng khi bắt đầu nhận thấy sự nghiệp con trai mình đang tiến triển theo hướng đó.",
+              "is_heading": false,
+              "start_sec": 156.984,
+              "end_sec": 166.328
+            },
+            {
+              "seg_index": 13,
+              "display_text": "Một vài năm trước, tôi rất tâm đắc với một câu nói đã giúp tôi thành công trong sự nghiệp: “Thành công là từng bước đạt được một mục tiêu đáng giá đã đề ra từ trước.” Điều tôi học được từ câu nói này: thành công không phải là một sự kiện mà là một quá trình. Và bất kỳ khi nào bạn tham gia vào một tiến trình đòi hỏi thời gian, việc tập trung là vô cùng cần thiết. Chỉ những người có thể tập",
+              "is_heading": false,
+              "start_sec": 166.328,
+              "end_sec": 192.28
+            },
+            {
+              "seg_index": 14,
+              "display_text": "trung mới có hy vọng định hướng tài năng và đạt được thành công ở một mức độ nhất định.",
+              "is_heading": false,
+              "start_sec": 192.28,
+              "end_sec": 198.504
+            },
+            {
+              "seg_index": 15,
+              "display_text": "TÀI NĂNG + TẬP TRUNG = MỘT NGƯỜI TÀI NĂNG ÁP DỤNG CÔNG THỨC TÀI NĂNG VÀO HOẠT ĐỘNG Nếu bạn mong muốn trở thành một người tài năng, bạn cần tập trung. Và sau đây là một số cách thức:",
+              "is_heading": false,
+              "start_sec": 198.504,
+              "end_sec": 210.248
+            },
+            {
+              "seg_index": 16,
+              "display_text": "40. Hãy chủ định. Mọi hành động đều phải có ý nghĩa Một gia đình vừa chuyển tới một khu dân cư mới. Một buổi sáng, họ ra khỏi nhà muộn và kết quả là cô con gái sáu tuổi bị lỡ xe buýt tới trường. Dù có thể bị muộn làm, người cha vẫn đồng ý đưa con gái tới trường nếu cô bé chỉ đường cho anh.",
+              "is_heading": false,
+              "start_sec": 210.248,
+              "end_sec": 232.48
+            }
+          ]
+        }
+      }
     },
     {
       "part_index": 43,
@@ -10530,7 +10992,294 @@
       "chapter_title": "Chương 12: 4. TẬP TRUNG ĐỊNH HƯỚNG TÀI NĂNG (Phần 2)",
       "word_count": 765,
       "segment_count": 18,
-      "voices": {}
+      "voices": {
+        "hoai_my": {
+          "voice_key": "hoai_my",
+          "voice_id": "vi-VN-HoaiMyNeural",
+          "label": "Giọng: Nữ miền Nam ấm áp (Hoài My)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/hoai_my/part_043.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 251.208,
+          "duration": "04:11",
+          "size_bytes": 3015404,
+          "sha256": "a1e42c87f67e1719258cce5f22a96e824559f13975989614ecb1de91f88c7cd7",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.9,
+          "mean_volume_db": -17.1,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 12: 4. TẬP TRUNG ĐỊNH HƯỚNG TÀI NĂNG (Phần 2) — Phần 1",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 7.808
+            },
+            {
+              "seg_index": 1,
+              "display_text": "Hai cha con rời khu nhà và cô bé bắt đầu chỉ đường cho người cha rẽ hết lối này sang lối khác. Sau hai mươi phút lái xe vòng vèo, cuối cùng họ cũng đến trường và hóa ra nó chỉ cách nhà họ tám dãy nhà. Rất bực mình, người cha hỏi con gái vì sao lại chỉ đường vòng vèo như vậy trong khi trường học ở rất gần nhà. Cô bé trả lời: “Chúng ta đi đường của xe buýt và đó là con đường duy nhất con biết.”",
+              "is_heading": false,
+              "start_sec": 7.808,
+              "end_sec": 35.056
+            },
+            {
+              "seg_index": 2,
+              "display_text": "Nếu bạn muốn phát triển tối đa tài năng và trở thành một người tài năng, mọi hành động của bạn phải có ý nghĩa. Bạn phải xác định mình muốn đi đâu và tới đó bằng cách nào. Bạn không thể giống nhân vật Alice trong tác phẩm Through the Looking Glass (Thấu qua tấm kính) của Lewis Carroll. Khi gặp chú mèo Cheshire cô bé đã hỏi đường như thế này:",
+              "is_heading": false,
+              "start_sec": 35.056,
+              "end_sec": 58.32
+            },
+            {
+              "seg_index": 3,
+              "display_text": "“Cậu có thể làm ơn nói cho mình biết mình nên đi đường nào từ đây được không?”",
+              "is_heading": false,
+              "start_sec": 58.32,
+              "end_sec": 64.088
+            },
+            {
+              "seg_index": 4,
+              "display_text": "Chú mèo nhoẻn miệng cười, trả lời: “Điều đó còn phụ thuộc vào việc cô bé muốn tới đâu.”",
+              "is_heading": false,
+              "start_sec": 64.088,
+              "end_sec": 70.816
+            },
+            {
+              "seg_index": 5,
+              "display_text": "Cô bé trả lời: “Mình không quan tâm lắm sẽ đi đâu.”",
+              "is_heading": false,
+              "start_sec": 70.816,
+              "end_sec": 75.816
+            },
+            {
+              "seg_index": 6,
+              "display_text": "Và chú mèo lại đáp: “Vậy thì đi đường nào cũng đâu có quan trọng.”",
+              "is_heading": false,
+              "start_sec": 75.816,
+              "end_sec": 81.392
+            },
+            {
+              "seg_index": 7,
+              "display_text": "Những người không quyết định được họ muốn làm gì hoặc muốn đi đâu không thể khơi dậy nguồn sức mạnh ý chí hay tài năng của họ. Kết quả là họ sẽ chỉ trôi nổi theo dòng nước.",
+              "is_heading": false,
+              "start_sec": 81.392,
+              "end_sec": 92.536
+            },
+            {
+              "seg_index": 8,
+              "display_text": "Điều tra viên Bill Copeland khuyên: “Bạn sẽ dỡ bỏ được phần lớn chướng ngại vật trên đường tới thành công khi nhận thức được sự khác biệt giữa chuyển động và định hướng.” Đã bao giờ bạn tự hỏi mình thật sự muốn làm gì? Đã bao giờ bạn quyết tâm theo đuổi điều đó và chống lại tất cả rào cản, mặc cho các khó khăn và bất chấp mọi hoàn cảnh? Chủ định chính là tập trung làm những điều đúng đắn từng giây phút và nhất quán theo đuổi nó. Như Tổng thống John F.Kennedy khẳng định: “Nỗ lực và dũng khí là không đủ nếu không có mục đích",
+              "is_heading": false,
+              "start_sec": 92.536,
+              "end_sec": 125.52
+            },
+            {
+              "seg_index": 9,
+              "display_text": "và định hướng.”",
+              "is_heading": false,
+              "start_sec": 125.52,
+              "end_sec": 128.192
+            },
+            {
+              "seg_index": 10,
+              "display_text": "41. Thách thức những lời bào chữa Một tấm biển trên bàn làm việc của một nhân viên ở Lầu Năm Góc viết: “Bí mật công việc của tôi không cho phép tôi biết mình đang làm gì.” Đó là một câu đùa thông minh, nhưng nó sẽ nghiêm trọng nếu điều đó là thật. Người không biết mình đang làm gì sẽ nhanh chóng nản lòng.",
+              "is_heading": false,
+              "start_sec": 128.192,
+              "end_sec": 149.512
+            },
+            {
+              "seg_index": 11,
+              "display_text": "Chúng ta luôn có lý do để bào chữa những việc mình không làm. Chúng ta không có đủ thời gian. Chúng ta không có đủ các nguồn lực. Chúng ta không có đủ sự giúp đỡ. Chúng ta có nhiều vấn đề. Chúng ta có thiếu sót. Chúng ta vướng bận quá nhiều thứ. Liệu có nên để những điều đó kéo chúng ta đi chệch hướng?",
+              "is_heading": false,
+              "start_sec": 149.512,
+              "end_sec": 174.144
+            },
+            {
+              "seg_index": 12,
+              "display_text": "Không!",
+              "is_heading": false,
+              "start_sec": 174.144,
+              "end_sec": 176.816
+            },
+            {
+              "seg_index": 13,
+              "display_text": "42. Đừng bận tâm quá khứ Nhà văn Will Rogers chia sẻ suy nghĩ: “Đừng để ngày hôm qua chiếm quá nhiều thời gian của ngày hôm nay.” Tôi chưa từng thấy người nào bận tâm về quá khứ lại có được một tương lai tốt đẹp hơn. Quá nhiều người nuối tiếc quá khứ và mắc kẹt trong đó.",
+              "is_heading": false,
+              "start_sec": 176.816,
+              "end_sec": 196.216
+            },
+            {
+              "seg_index": 14,
+              "display_text": "Thay vì thế, họ nên học hỏi từ quá khứ và hãy để quá khứ ra đi.",
+              "is_heading": false,
+              "start_sec": 196.216,
+              "end_sec": 202.344
+            },
+            {
+              "seg_index": 15,
+              "display_text": "Alvin Dark, từng quản lý Hiệp hội Điền kinh thành phố Kansas, nói: “Không có cái gọi là thay một cầu thủ ra. Chỉ có thay một cầu thủ khác vào.” Điều đó trái ngược những gì bạn thường nghe trong các trận đấu bóng chày, nhưng đấy chính là điểm đáng nói. Khi bạn nói sắp sửa thay một cầu thủ ra, có thể bạn đang tập trung vào những lỗi cầu thủ đó mắc. Điều đó không giúp bạn giành chiến thắng.",
+              "is_heading": false,
+              "start_sec": 202.344,
+              "end_sec": 230.144
+            },
+            {
+              "seg_index": 16,
+              "display_text": "Ngược lại, khi bạn nói sắp thay một cầu thủ vào, bạn đang tập trung vào việc cầu thủ mới đó chuẩn bị làm gì để đánh bại đối thủ. Nó có thể tạo ra một sự khác biệt lớn trong thái độ của toàn đội – đặc biệt là với các cầu thủ hướng tới thành công.",
+              "is_heading": false,
+              "start_sec": 230.144,
+              "end_sec": 246.064
+            },
+            {
+              "seg_index": 17,
+              "display_text": "Elbert Hubbard, chủ báo kiêm biên tập viên, đã viết:",
+              "is_heading": false,
+              "start_sec": 246.064,
+              "end_sec": 251.208
+            }
+          ]
+        },
+        "nam_minh": {
+          "voice_key": "nam_minh",
+          "voice_id": "vi-VN-NamMinhNeural",
+          "label": "Giọng: Nam miền Bắc trầm ấm (Nam Minh)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/nam_minh/part_043.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 244.224,
+          "duration": "04:04",
+          "size_bytes": 2931596,
+          "sha256": "613dd719ad4f980fdc16720f1df5d99c188a32e14b716fc74ef7c16c2d54c9e2",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.8,
+          "mean_volume_db": -17.1,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 12: 4. TẬP TRUNG ĐỊNH HƯỚNG TÀI NĂNG (Phần 2) — Phần 1",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 8.048
+            },
+            {
+              "seg_index": 1,
+              "display_text": "Hai cha con rời khu nhà và cô bé bắt đầu chỉ đường cho người cha rẽ hết lối này sang lối khác. Sau hai mươi phút lái xe vòng vèo, cuối cùng họ cũng đến trường và hóa ra nó chỉ cách nhà họ tám dãy nhà. Rất bực mình, người cha hỏi con gái vì sao lại chỉ đường vòng vèo như vậy trong khi trường học ở rất gần nhà. Cô bé trả lời: “Chúng ta đi đường của xe buýt và đó là con đường duy nhất con biết.”",
+              "is_heading": false,
+              "start_sec": 8.048,
+              "end_sec": 34.96
+            },
+            {
+              "seg_index": 2,
+              "display_text": "Nếu bạn muốn phát triển tối đa tài năng và trở thành một người tài năng, mọi hành động của bạn phải có ý nghĩa. Bạn phải xác định mình muốn đi đâu và tới đó bằng cách nào. Bạn không thể giống nhân vật Alice trong tác phẩm Through the Looking Glass (Thấu qua tấm kính) của Lewis Carroll. Khi gặp chú mèo Cheshire cô bé đã hỏi đường như thế này:",
+              "is_heading": false,
+              "start_sec": 34.96,
+              "end_sec": 57.552
+            },
+            {
+              "seg_index": 3,
+              "display_text": "“Cậu có thể làm ơn nói cho mình biết mình nên đi đường nào từ đây được không?”",
+              "is_heading": false,
+              "start_sec": 57.552,
+              "end_sec": 62.984
+            },
+            {
+              "seg_index": 4,
+              "display_text": "Chú mèo nhoẻn miệng cười, trả lời: “Điều đó còn phụ thuộc vào việc cô bé muốn tới đâu.”",
+              "is_heading": false,
+              "start_sec": 62.984,
+              "end_sec": 69.616
+            },
+            {
+              "seg_index": 5,
+              "display_text": "Cô bé trả lời: “Mình không quan tâm lắm sẽ đi đâu.”",
+              "is_heading": false,
+              "start_sec": 69.616,
+              "end_sec": 74.496
+            },
+            {
+              "seg_index": 6,
+              "display_text": "Và chú mèo lại đáp: “Vậy thì đi đường nào cũng đâu có quan trọng.”",
+              "is_heading": false,
+              "start_sec": 74.496,
+              "end_sec": 79.832
+            },
+            {
+              "seg_index": 7,
+              "display_text": "Những người không quyết định được họ muốn làm gì hoặc muốn đi đâu không thể khơi dậy nguồn sức mạnh ý chí hay tài năng của họ. Kết quả là họ sẽ chỉ trôi nổi theo dòng nước.",
+              "is_heading": false,
+              "start_sec": 79.832,
+              "end_sec": 90.952
+            },
+            {
+              "seg_index": 8,
+              "display_text": "Điều tra viên Bill Copeland khuyên: “Bạn sẽ dỡ bỏ được phần lớn chướng ngại vật trên đường tới thành công khi nhận thức được sự khác biệt giữa chuyển động và định hướng.” Đã bao giờ bạn tự hỏi mình thật sự muốn làm gì? Đã bao giờ bạn quyết tâm theo đuổi điều đó và chống lại tất cả rào cản, mặc cho các khó khăn và bất chấp mọi hoàn cảnh? Chủ định chính là tập trung làm những điều đúng đắn từng giây phút và nhất quán theo đuổi nó. Như Tổng thống John F.Kennedy khẳng định: “Nỗ lực và dũng khí là không đủ nếu không có mục đích",
+              "is_heading": false,
+              "start_sec": 90.952,
+              "end_sec": 125.016
+            },
+            {
+              "seg_index": 9,
+              "display_text": "và định hướng.”",
+              "is_heading": false,
+              "start_sec": 125.016,
+              "end_sec": 127.784
+            },
+            {
+              "seg_index": 10,
+              "display_text": "41. Thách thức những lời bào chữa Một tấm biển trên bàn làm việc của một nhân viên ở Lầu Năm Góc viết: “Bí mật công việc của tôi không cho phép tôi biết mình đang làm gì.” Đó là một câu đùa thông minh, nhưng nó sẽ nghiêm trọng nếu điều đó là thật. Người không biết mình đang làm gì sẽ nhanh chóng nản lòng.",
+              "is_heading": false,
+              "start_sec": 127.784,
+              "end_sec": 147.832
+            },
+            {
+              "seg_index": 11,
+              "display_text": "Chúng ta luôn có lý do để bào chữa những việc mình không làm. Chúng ta không có đủ thời gian. Chúng ta không có đủ các nguồn lực. Chúng ta không có đủ sự giúp đỡ. Chúng ta có nhiều vấn đề. Chúng ta có thiếu sót. Chúng ta vướng bận quá nhiều thứ. Liệu có nên để những điều đó kéo chúng ta đi chệch hướng?",
+              "is_heading": false,
+              "start_sec": 147.832,
+              "end_sec": 171.744
+            },
+            {
+              "seg_index": 12,
+              "display_text": "Không!",
+              "is_heading": false,
+              "start_sec": 171.744,
+              "end_sec": 174.416
+            },
+            {
+              "seg_index": 13,
+              "display_text": "42. Đừng bận tâm quá khứ Nhà văn Will Rogers chia sẻ suy nghĩ: “Đừng để ngày hôm qua chiếm quá nhiều thời gian của ngày hôm nay.” Tôi chưa từng thấy người nào bận tâm về quá khứ lại có được một tương lai tốt đẹp hơn. Quá nhiều người nuối tiếc quá khứ và mắc kẹt trong đó.",
+              "is_heading": false,
+              "start_sec": 174.416,
+              "end_sec": 192.256
+            },
+            {
+              "seg_index": 14,
+              "display_text": "Thay vì thế, họ nên học hỏi từ quá khứ và hãy để quá khứ ra đi.",
+              "is_heading": false,
+              "start_sec": 192.256,
+              "end_sec": 198.024
+            },
+            {
+              "seg_index": 15,
+              "display_text": "Alvin Dark, từng quản lý Hiệp hội Điền kinh thành phố Kansas, nói: “Không có cái gọi là thay một cầu thủ ra. Chỉ có thay một cầu thủ khác vào.” Điều đó trái ngược những gì bạn thường nghe trong các trận đấu bóng chày, nhưng đấy chính là điểm đáng nói. Khi bạn nói sắp sửa thay một cầu thủ ra, có thể bạn đang tập trung vào những lỗi cầu thủ đó mắc. Điều đó không giúp bạn giành chiến thắng.",
+              "is_heading": false,
+              "start_sec": 198.024,
+              "end_sec": 223.64
+            },
+            {
+              "seg_index": 16,
+              "display_text": "Ngược lại, khi bạn nói sắp thay một cầu thủ vào, bạn đang tập trung vào việc cầu thủ mới đó chuẩn bị làm gì để đánh bại đối thủ. Nó có thể tạo ra một sự khác biệt lớn trong thái độ của toàn đội – đặc biệt là với các cầu thủ hướng tới thành công.",
+              "is_heading": false,
+              "start_sec": 223.64,
+              "end_sec": 238.936
+            },
+            {
+              "seg_index": 17,
+              "display_text": "Elbert Hubbard, chủ báo kiêm biên tập viên, đã viết:",
+              "is_heading": false,
+              "start_sec": 238.936,
+              "end_sec": 244.224
+            }
+          ]
+        }
+      }
     },
     {
       "part_index": 44,
@@ -10540,7 +11289,294 @@
       "chapter_title": "Chương 12: 4. TẬP TRUNG ĐỊNH HƯỚNG TÀI NĂNG (Phần 2)",
       "word_count": 778,
       "segment_count": 18,
-      "voices": {}
+      "voices": {
+        "hoai_my": {
+          "voice_key": "hoai_my",
+          "voice_id": "vi-VN-HoaiMyNeural",
+          "label": "Giọng: Nữ miền Nam ấm áp (Hoài My)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/hoai_my/part_044.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 253.272,
+          "duration": "04:13",
+          "size_bytes": 3040172,
+          "sha256": "fb90a7131695a69bdbeba7c3c7533f7e2ee78bf479a006b26ded42baaa8d1812",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.8,
+          "mean_volume_db": -17.2,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 12: 4. TẬP TRUNG ĐỊNH HƯỚNG TÀI NĂNG (Phần 2) — Phần 2",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 7.928
+            },
+            {
+              "seg_index": 1,
+              "display_text": "Một trí nhớ tốt là một điều tuyệt vời nhưng khả năng quên cũng là một biểu hiện của sự vĩ đại. Người thành công biết cách quên. Quá khứ là điều không thể xóa bỏ. Họ đang chạy đua. Họ không cho phép mình ngoái lại. Mắt họ phải hướng về vạch đích. Những người rộng lượng cũng biết cách quên. Nếu ai đó làm gì sai với họ, họ xem xét căn nguyên và giữ bình tĩnh. Chỉ những người nhỏ nhen là hay trả đũa. Hãy là một người biết cách quên. Công việc đòi hỏi điều đó và thành công cũng cần đến nó.",
+              "is_heading": false,
+              "start_sec": 7.928,
+              "end_sec": 46.408
+            },
+            {
+              "seg_index": 2,
+              "display_text": "Nếu muốn tận dụng tối đa tài năng và đạt được thành công, bạn cần thực hiện những việc bạn đang tập trung. Nỗ lực đạt thành công tương tự việc lái một chiếc xe ôtô. Thỉnh thoảng kiểm tra gương chiếu hậu thì tốt, nhưng đừng dành toàn bộ sự chú ý vào đó. Nếu không, cuối cùng bạn sẽ không thể tiến lên phía trước, dù chỉ một bước.",
+              "is_heading": false,
+              "start_sec": 46.408,
+              "end_sec": 69.048
+            },
+            {
+              "seg_index": 3,
+              "display_text": "43. Tập trung vào hiện tại",
+              "is_heading": false,
+              "start_sec": 69.048,
+              "end_sec": 73.28
+            },
+            {
+              "seg_index": 4,
+              "display_text": "Tương tự việc đừng nên bận tâm vào quá khứ, bạn cũng không nên toàn tâm để ý đến tương lai. Nếu lúc nào cũng nghĩ tới tương lai thì bạn không làm được gì tại thời điểm hiện tại. Bạn cần duy trì sự tập trung trong phạm vi có thể kiểm soát – đó là ngày hôm nay. Nếu bạn tập trung vào ngày hôm nay, bạn sẽ có một ngày mai tốt đẹp hơn.",
+              "is_heading": false,
+              "start_sec": 73.28,
+              "end_sec": 95.872
+            },
+            {
+              "seg_index": 5,
+              "display_text": "Tôi đã cố gắng làm một số việc mỗi ngày. Mỗi ngày tôi đọc sách để phát triển đời sống cá nhân. Mỗi ngày tôi nghe người khác nói chuyện để mở rộng tầm hiểu biết. Mỗi ngày tôi dành thời gian suy nghĩ để áp dụng những gì đã học. Mỗi ngày tôi cố viết ra những điều vừa học để ghi nhớ. Mỗi ngày tôi cũng cố gắng chia sẻ những bài học đó với mọi người (Những bài học của ngày hôm nay sẽ làm nên những cuốn sách của ngày mai). Mỗi ngày tôi đọc to bản danh sách mười hai điều từ cuốn sách do tôi viết, Today Matters (Ý nghĩa của ngày hôm nay), để tôi",
+              "is_heading": false,
+              "start_sec": 95.872,
+              "end_sec": 132.552
+            },
+            {
+              "seg_index": 6,
+              "display_text": "tập trung và có lối tư duy đúng đắn.",
+              "is_heading": false,
+              "start_sec": 132.552,
+              "end_sec": 136.592
+            },
+            {
+              "seg_index": 7,
+              "display_text": "Bạn nên làm một điều gì đó tương tự. Bạn không thể thay đổi ngày hôm qua.",
+              "is_heading": false,
+              "start_sec": 136.592,
+              "end_sec": 143.56
+            },
+            {
+              "seg_index": 8,
+              "display_text": "Bạn không thể dựa vào ngày mai. Nhưng bạn có thể chọn lựa làm gì ngày hôm nay. Tập trung hiện tại sẽ đem đến cho bạn nhiều lợi ích.",
+              "is_heading": false,
+              "start_sec": 143.56,
+              "end_sec": 154.464
+            },
+            {
+              "seg_index": 9,
+              "display_text": "44. Tập trung vào kết quả Bất cứ khi nào tập trung vào những khó khăn của công việc trước mắt thay vì kết quả hay phần thưởng của nó, bạn sẽ dễ dàng nản chí. Chìm ngập trong khó khăn quá lâu, bạn sẽ cảm thấy yếu đuối thay vì hình thành cho mình ý thức kỷ luật, đồng thời sự tập trung của bạn sẽ bị phân tán thay vì phải tập trung hơn.",
+              "is_heading": false,
+              "start_sec": 154.464,
+              "end_sec": 177.896
+            },
+            {
+              "seg_index": 10,
+              "display_text": "Cuối cùng kết quả mà bạn đạt được sẽ ngày càng ít. Bằng cách tập trung vào kết quả, bạn sẽ có cảm giác tích cực và có động lực để làm việc.",
+              "is_heading": false,
+              "start_sec": 177.896,
+              "end_sec": 188.872
+            },
+            {
+              "seg_index": 11,
+              "display_text": "Một lý do nữa khiến bạn không tập trung vào kết quả, đó là việc bạn luôn tiếp xúc với những người khó chịu. Bạn thường phải tiếp xúc với nhiều người và họ có thể tác động tới các nỗ lực của bạn trong quá trình phấn đấu đạt được ước mơ – một số sẽ tác động tiêu cực. Sau đây là năm loại người chúng ta có thể gặp:",
+              "is_heading": false,
+              "start_sec": 188.872,
+              "end_sec": 208.896
+            },
+            {
+              "seg_index": 12,
+              "display_text": "• Người làm mới – họ tạo cảm hứng cho ước mơ cũng như tiếp năng lượng cho tài năng của bạn.",
+              "is_heading": false,
+              "start_sec": 208.896,
+              "end_sec": 215.528
+            },
+            {
+              "seg_index": 13,
+              "display_text": "• Người tinh lọc – họ mài sắc ý tưởng cũng như chỉ rõ tầm nhìn của bạn.",
+              "is_heading": false,
+              "start_sec": 215.528,
+              "end_sec": 221.128
+            },
+            {
+              "seg_index": 14,
+              "display_text": "• Người phản ánh – họ phản ánh chính xác khả năng của bạn, không thêm hay bớt.",
+              "is_heading": false,
+              "start_sec": 221.128,
+              "end_sec": 227.184
+            },
+            {
+              "seg_index": 15,
+              "display_text": "• Người hạ thấp – họ cố làm giảm khả năng và nỗ lực của bạn đến mức họ cảm thấy thoải mái.",
+              "is_heading": false,
+              "start_sec": 227.184,
+              "end_sec": 233.96
+            },
+            {
+              "seg_index": 16,
+              "display_text": "• Người phủ nhận – họ phủ nhận tài năng, ngăn cản các nỗ lực cũng như che lấp tầm nhìn của bạn.",
+              "is_heading": false,
+              "start_sec": 233.96,
+              "end_sec": 240.904
+            },
+            {
+              "seg_index": 17,
+              "display_text": "Nếu tập trung vào kết quả, bạn sẽ kiên định với mục tiêu của mình. Việc người khác khen ngợi khó có thể làm bạn ngộ nhận, những tác động tiêu cực từ họ cũng sẽ được giảm thiểu.",
+              "is_heading": false,
+              "start_sec": 240.904,
+              "end_sec": 253.272
+            }
+          ]
+        },
+        "nam_minh": {
+          "voice_key": "nam_minh",
+          "voice_id": "vi-VN-NamMinhNeural",
+          "label": "Giọng: Nam miền Bắc trầm ấm (Nam Minh)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/nam_minh/part_044.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 249.576,
+          "duration": "04:10",
+          "size_bytes": 2995820,
+          "sha256": "1278d7439626074dd20c89d88559a717b630ead615461a4d057867f8fe7a8f23",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.8,
+          "mean_volume_db": -17.4,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 12: 4. TẬP TRUNG ĐỊNH HƯỚNG TÀI NĂNG (Phần 2) — Phần 2",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 8.12
+            },
+            {
+              "seg_index": 1,
+              "display_text": "Một trí nhớ tốt là một điều tuyệt vời nhưng khả năng quên cũng là một biểu hiện của sự vĩ đại. Người thành công biết cách quên. Quá khứ là điều không thể xóa bỏ. Họ đang chạy đua. Họ không cho phép mình ngoái lại. Mắt họ phải hướng về vạch đích. Những người rộng lượng cũng biết cách quên. Nếu ai đó làm gì sai với họ, họ xem xét căn nguyên và giữ bình tĩnh. Chỉ những người nhỏ nhen là hay trả đũa. Hãy là một người biết cách quên. Công việc đòi hỏi điều đó và thành công cũng cần đến nó.",
+              "is_heading": false,
+              "start_sec": 8.12,
+              "end_sec": 46.336
+            },
+            {
+              "seg_index": 2,
+              "display_text": "Nếu muốn tận dụng tối đa tài năng và đạt được thành công, bạn cần thực hiện những việc bạn đang tập trung. Nỗ lực đạt thành công tương tự việc lái một chiếc xe ôtô. Thỉnh thoảng kiểm tra gương chiếu hậu thì tốt, nhưng đừng dành toàn bộ sự chú ý vào đó. Nếu không, cuối cùng bạn sẽ không thể tiến lên phía trước, dù chỉ một bước.",
+              "is_heading": false,
+              "start_sec": 46.336,
+              "end_sec": 69.024
+            },
+            {
+              "seg_index": 3,
+              "display_text": "43. Tập trung vào hiện tại",
+              "is_heading": false,
+              "start_sec": 69.024,
+              "end_sec": 73.064
+            },
+            {
+              "seg_index": 4,
+              "display_text": "Tương tự việc đừng nên bận tâm vào quá khứ, bạn cũng không nên toàn tâm để ý đến tương lai. Nếu lúc nào cũng nghĩ tới tương lai thì bạn không làm được gì tại thời điểm hiện tại. Bạn cần duy trì sự tập trung trong phạm vi có thể kiểm soát – đó là ngày hôm nay. Nếu bạn tập trung vào ngày hôm nay, bạn sẽ có một ngày mai tốt đẹp hơn.",
+              "is_heading": false,
+              "start_sec": 73.064,
+              "end_sec": 96.304
+            },
+            {
+              "seg_index": 5,
+              "display_text": "Tôi đã cố gắng làm một số việc mỗi ngày. Mỗi ngày tôi đọc sách để phát triển đời sống cá nhân. Mỗi ngày tôi nghe người khác nói chuyện để mở rộng tầm hiểu biết. Mỗi ngày tôi dành thời gian suy nghĩ để áp dụng những gì đã học. Mỗi ngày tôi cố viết ra những điều vừa học để ghi nhớ. Mỗi ngày tôi cũng cố gắng chia sẻ những bài học đó với mọi người (Những bài học của ngày hôm nay sẽ làm nên những cuốn sách của ngày mai). Mỗi ngày tôi đọc to bản danh sách mười hai điều từ cuốn sách do tôi viết, Today Matters (Ý nghĩa của ngày hôm nay), để tôi",
+              "is_heading": false,
+              "start_sec": 96.304,
+              "end_sec": 132.12
+            },
+            {
+              "seg_index": 6,
+              "display_text": "tập trung và có lối tư duy đúng đắn.",
+              "is_heading": false,
+              "start_sec": 132.12,
+              "end_sec": 136.064
+            },
+            {
+              "seg_index": 7,
+              "display_text": "Bạn nên làm một điều gì đó tương tự. Bạn không thể thay đổi ngày hôm qua.",
+              "is_heading": false,
+              "start_sec": 136.064,
+              "end_sec": 142.744
+            },
+            {
+              "seg_index": 8,
+              "display_text": "Bạn không thể dựa vào ngày mai. Nhưng bạn có thể chọn lựa làm gì ngày hôm nay. Tập trung hiện tại sẽ đem đến cho bạn nhiều lợi ích.",
+              "is_heading": false,
+              "start_sec": 142.744,
+              "end_sec": 153.288
+            },
+            {
+              "seg_index": 9,
+              "display_text": "44. Tập trung vào kết quả Bất cứ khi nào tập trung vào những khó khăn của công việc trước mắt thay vì kết quả hay phần thưởng của nó, bạn sẽ dễ dàng nản chí. Chìm ngập trong khó khăn quá lâu, bạn sẽ cảm thấy yếu đuối thay vì hình thành cho mình ý thức kỷ luật, đồng thời sự tập trung của bạn sẽ bị phân tán thay vì phải tập trung hơn.",
+              "is_heading": false,
+              "start_sec": 153.288,
+              "end_sec": 175.76
+            },
+            {
+              "seg_index": 10,
+              "display_text": "Cuối cùng kết quả mà bạn đạt được sẽ ngày càng ít. Bằng cách tập trung vào kết quả, bạn sẽ có cảm giác tích cực và có động lực để làm việc.",
+              "is_heading": false,
+              "start_sec": 175.76,
+              "end_sec": 186.664
+            },
+            {
+              "seg_index": 11,
+              "display_text": "Một lý do nữa khiến bạn không tập trung vào kết quả, đó là việc bạn luôn tiếp xúc với những người khó chịu. Bạn thường phải tiếp xúc với nhiều người và họ có thể tác động tới các nỗ lực của bạn trong quá trình phấn đấu đạt được ước mơ – một số sẽ tác động tiêu cực. Sau đây là năm loại người chúng ta có thể gặp:",
+              "is_heading": false,
+              "start_sec": 186.664,
+              "end_sec": 205.992
+            },
+            {
+              "seg_index": 12,
+              "display_text": "• Người làm mới – họ tạo cảm hứng cho ước mơ cũng như tiếp năng lượng cho tài năng của bạn.",
+              "is_heading": false,
+              "start_sec": 205.992,
+              "end_sec": 212.408
+            },
+            {
+              "seg_index": 13,
+              "display_text": "• Người tinh lọc – họ mài sắc ý tưởng cũng như chỉ rõ tầm nhìn của bạn.",
+              "is_heading": false,
+              "start_sec": 212.408,
+              "end_sec": 218.176
+            },
+            {
+              "seg_index": 14,
+              "display_text": "• Người phản ánh – họ phản ánh chính xác khả năng của bạn, không thêm hay bớt.",
+              "is_heading": false,
+              "start_sec": 218.176,
+              "end_sec": 224.112
+            },
+            {
+              "seg_index": 15,
+              "display_text": "• Người hạ thấp – họ cố làm giảm khả năng và nỗ lực của bạn đến mức họ cảm thấy thoải mái.",
+              "is_heading": false,
+              "start_sec": 224.112,
+              "end_sec": 230.552
+            },
+            {
+              "seg_index": 16,
+              "display_text": "• Người phủ nhận – họ phủ nhận tài năng, ngăn cản các nỗ lực cũng như che lấp tầm nhìn của bạn.",
+              "is_heading": false,
+              "start_sec": 230.552,
+              "end_sec": 237.496
+            },
+            {
+              "seg_index": 17,
+              "display_text": "Nếu tập trung vào kết quả, bạn sẽ kiên định với mục tiêu của mình. Việc người khác khen ngợi khó có thể làm bạn ngộ nhận, những tác động tiêu cực từ họ cũng sẽ được giảm thiểu.",
+              "is_heading": false,
+              "start_sec": 237.496,
+              "end_sec": 249.576
+            }
+          ]
+        }
+      }
     },
     {
       "part_index": 45,
@@ -10550,7 +11586,224 @@
       "chapter_title": "Chương 12: 4. TẬP TRUNG ĐỊNH HƯỚNG TÀI NĂNG (Phần 2)",
       "word_count": 760,
       "segment_count": 13,
-      "voices": {}
+      "voices": {
+        "hoai_my": {
+          "voice_key": "hoai_my",
+          "voice_id": "vi-VN-HoaiMyNeural",
+          "label": "Giọng: Nữ miền Nam ấm áp (Hoài My)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/hoai_my/part_045.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 244.136,
+          "duration": "04:04",
+          "size_bytes": 2930732,
+          "sha256": "aea320f2727a8ebe064b0cc27fdc122590fd39467334886869154c9a117443d8",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.9,
+          "mean_volume_db": -17.0,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 12: 4. TẬP TRUNG ĐỊNH HƯỚNG TÀI NĂNG (Phần 2) — Phần 3",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 7.904
+            },
+            {
+              "seg_index": 1,
+              "display_text": "45. Phát triển và tuân theo những ưu tiên Người xưa có câu nói là nếu bạn đuổi theo hai con thỏ, cả hai sẽ chạy thoát.",
+              "is_heading": false,
+              "start_sec": 7.904,
+              "end_sec": 16.648
+            },
+            {
+              "seg_index": 2,
+              "display_text": "Không may là có nhiều người lại rơi vào trường hợp ấy. Họ không tập trung chú ý, do đó công việc không hiệu quả. Một lý do khả dĩ là nền văn hóa của chúng ta có quá nhiều lựa chọn, gần như là vô hạn. Chuyên gia quản lý Peter Drucker thừa nhận hiện tượng này. Ông nói: “Tập trung là điểm then chốt của các thành quả kinh tế. Ngày nay không có nguyên tắc hiệu quả nào bị vi phạm thường xuyên như nguyên tắc tập trung… Có vẻ như khẩu hiệu của chúng ta đã chuyển thành:",
+              "is_heading": false,
+              "start_sec": 16.648,
+              "end_sec": 50.4
+            },
+            {
+              "seg_index": 3,
+              "display_text": "Hãy làm mỗi thứ một ít.”",
+              "is_heading": false,
+              "start_sec": 50.4,
+              "end_sec": 53.648
+            },
+            {
+              "seg_index": 4,
+              "display_text": "Nếu muốn phát triển tài năng của mình, bạn cần tập trung. Nếu tập trung, bạn cần xác định các ưu tiên thật sự của mình là gì và tuân theo chúng. Đây là điều tôi áp dụng từ trước tới nay. Tôi thích các lựa chọn. Tôi muốn tự do theo đuổi cách hành động tốt nhất tại bất cứ thời điểm nào. Khi ở độ tuổi 20, tôi làm mọi việc khá tốt nhưng vẫn chưa thật sự tập trung đúng mức. Mãi đến tuổi 40 tôi mới bắt đầu có sự chọn lọc về việc dành thời gian và năng lượng của bản thân để làm việc. Hiện nay, khi sắp bước sang tuổi 60, tôi lọc tất cả những điều mình đã làm",
+              "is_heading": false,
+              "start_sec": 53.648,
+              "end_sec": 94.552
+            },
+            {
+              "seg_index": 5,
+              "display_text": "và chỉ hướng tới ưu tiên cao nhất: Tôi có đang làm tăng giá trị cho người khác không? Với tôi, tất cả mọi điều chỉ để hướng tới mục tiêu đó.",
+              "is_heading": false,
+              "start_sec": 94.552,
+              "end_sec": 105.192
+            },
+            {
+              "seg_index": 6,
+              "display_text": "46. Tập trung vào thế mạnh, chứ không phải điểm yếu Một cặp vợ chồng nọ mua một mảnh đất mới và họ dự định xây trang trại. Đó là mảnh đất tuyệt vời và họ háo hức được chuyển tới đó để bắt đầu mọi thứ. Vào một buổi tối, khi lên kế hoạch chuyển nhà, họ bắt đầu tranh cãi về việc sẽ làm gì trước tiên. Người vợ muốn xây nhà. Dù sao khi họ chuyển đến, mảnh đất mới sẽ là nhà của họ. Người chồng từng trưởng thành ở nông trại lại muốn xây chuồng gia súc để lấy chỗ cho các con vật nuôi của họ. Cuối cùng, sau khi họ bàn tới bàn",
+              "is_heading": false,
+              "start_sec": 105.192,
+              "end_sec": 142.64
+            },
+            {
+              "seg_index": 7,
+              "display_text": "lui, người chồng nói: “Hãy xem nào, chúng ta phải xây chuồng gia súc trước – vì từ đó chúng ta sẽ có cơ sở để xây nhà, ga-ra, hầm chứa thóc, xích đu cho bọn trẻ và mọi thứ khác!” Khi bạn tập trung vào các ưu tiên của mình và đặt ưu tiên cao nhất lên hàng đầu, mọi thứ khác sẽ trở về đúng vị trí của nó.",
+              "is_heading": false,
+              "start_sec": 142.64,
+              "end_sec": 164.632
+            },
+            {
+              "seg_index": 8,
+              "display_text": "Anthony Campolo, Giáo sư danh dự môn Xã hội học thuộc Đại học Eastern, bang Pennsylvania, nói:",
+              "is_heading": false,
+              "start_sec": 164.632,
+              "end_sec": 173.16
+            },
+            {
+              "seg_index": 9,
+              "display_text": "Điều bạn cam kết sẽ thay đổi bản thân bạn và biến bạn thành một con người hoàn toàn khác. Hãy để tôi nhắc lại điều đó. Không phải quá khứ mà là tương lai quy định bạn, vì những gì bạn cam kết sẽ quyết định bạn trở thành người như thế nào – hơn bất kỳ thứ gì khác từng xảy đến với bạn ngày hôm qua hay ngày hôm trước nữa. Vì thế, tôi chỉ hỏi bạn một số câu đơn giản: Các cam kết của bạn là gì?",
+              "is_heading": false,
+              "start_sec": 173.16,
+              "end_sec": 200.408
+            },
+            {
+              "seg_index": 10,
+              "display_text": "Bạn đang đi về đâu? Bạn định làm gì? Hãy chỉ cho tôi một ai đó không đưa ra được quyết định và tôi sẽ chỉ cho bạn thấy một người không có danh tính, tính cách và định hướng.",
+              "is_heading": false,
+              "start_sec": 200.408,
+              "end_sec": 214.24
+            },
+            {
+              "seg_index": 11,
+              "display_text": "Tập trung vào điểm yếu thay vì thế mạnh cũng giống như bạn có một nắm tiền xu – một ít là vàng nguyên chất và số còn lại làm bằng đồng đã bị hoen rỉ – bạn đặt những đồng tiền vàng sang một bên và dành toàn bộ thời gian để làm sạch, đánh bóng những đồng tiền hoen rỉ với hy vọng làm nó trông có giá trị hơn.",
+              "is_heading": false,
+              "start_sec": 214.24,
+              "end_sec": 231.96
+            },
+            {
+              "seg_index": 12,
+              "display_text": "Cho dù bạn dành nhiều thời gian như thế nào, chúng cũng không bao giờ có giá trị bằng những đồng tiền vàng. Hãy biết sử dụng những tài sản quý giá nhất của mình, đừng lãng phí thời gian.",
+              "is_heading": false,
+              "start_sec": 231.96,
+              "end_sec": 244.136
+            }
+          ]
+        },
+        "nam_minh": {
+          "voice_key": "nam_minh",
+          "voice_id": "vi-VN-NamMinhNeural",
+          "label": "Giọng: Nam miền Bắc trầm ấm (Nam Minh)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/nam_minh/part_045.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 241.544,
+          "duration": "04:02",
+          "size_bytes": 2899628,
+          "sha256": "8ecf3e2ed6f81bbf29eca45fecbc2f0e199b05182256b99c4e2eb67592e5bef7",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.8,
+          "mean_volume_db": -17.1,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 12: 4. TẬP TRUNG ĐỊNH HƯỚNG TÀI NĂNG (Phần 2) — Phần 3",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 8.096
+            },
+            {
+              "seg_index": 1,
+              "display_text": "45. Phát triển và tuân theo những ưu tiên Người xưa có câu nói là nếu bạn đuổi theo hai con thỏ, cả hai sẽ chạy thoát.",
+              "is_heading": false,
+              "start_sec": 8.096,
+              "end_sec": 16.504
+            },
+            {
+              "seg_index": 2,
+              "display_text": "Không may là có nhiều người lại rơi vào trường hợp ấy. Họ không tập trung chú ý, do đó công việc không hiệu quả. Một lý do khả dĩ là nền văn hóa của chúng ta có quá nhiều lựa chọn, gần như là vô hạn. Chuyên gia quản lý Peter Drucker thừa nhận hiện tượng này. Ông nói: “Tập trung là điểm then chốt của các thành quả kinh tế. Ngày nay không có nguyên tắc hiệu quả nào bị vi phạm thường xuyên như nguyên tắc tập trung… Có vẻ như khẩu hiệu của chúng ta đã chuyển thành:",
+              "is_heading": false,
+              "start_sec": 16.504,
+              "end_sec": 49.584
+            },
+            {
+              "seg_index": 3,
+              "display_text": "Hãy làm mỗi thứ một ít.”",
+              "is_heading": false,
+              "start_sec": 49.584,
+              "end_sec": 52.784
+            },
+            {
+              "seg_index": 4,
+              "display_text": "Nếu muốn phát triển tài năng của mình, bạn cần tập trung. Nếu tập trung, bạn cần xác định các ưu tiên thật sự của mình là gì và tuân theo chúng. Đây là điều tôi áp dụng từ trước tới nay. Tôi thích các lựa chọn. Tôi muốn tự do theo đuổi cách hành động tốt nhất tại bất cứ thời điểm nào. Khi ở độ tuổi 20, tôi làm mọi việc khá tốt nhưng vẫn chưa thật sự tập trung đúng mức. Mãi đến tuổi 40 tôi mới bắt đầu có sự chọn lọc về việc dành thời gian và năng lượng của bản thân để làm việc. Hiện nay, khi sắp bước sang tuổi 60, tôi lọc tất cả những điều mình đã làm",
+              "is_heading": false,
+              "start_sec": 52.784,
+              "end_sec": 94.072
+            },
+            {
+              "seg_index": 5,
+              "display_text": "và chỉ hướng tới ưu tiên cao nhất: Tôi có đang làm tăng giá trị cho người khác không? Với tôi, tất cả mọi điều chỉ để hướng tới mục tiêu đó.",
+              "is_heading": false,
+              "start_sec": 94.072,
+              "end_sec": 105.12
+            },
+            {
+              "seg_index": 6,
+              "display_text": "46. Tập trung vào thế mạnh, chứ không phải điểm yếu Một cặp vợ chồng nọ mua một mảnh đất mới và họ dự định xây trang trại. Đó là mảnh đất tuyệt vời và họ háo hức được chuyển tới đó để bắt đầu mọi thứ. Vào một buổi tối, khi lên kế hoạch chuyển nhà, họ bắt đầu tranh cãi về việc sẽ làm gì trước tiên. Người vợ muốn xây nhà. Dù sao khi họ chuyển đến, mảnh đất mới sẽ là nhà của họ. Người chồng từng trưởng thành ở nông trại lại muốn xây chuồng gia súc để lấy chỗ cho các con vật nuôi của họ. Cuối cùng, sau khi họ bàn tới bàn",
+              "is_heading": false,
+              "start_sec": 105.12,
+              "end_sec": 141.248
+            },
+            {
+              "seg_index": 7,
+              "display_text": "lui, người chồng nói: “Hãy xem nào, chúng ta phải xây chuồng gia súc trước – vì từ đó chúng ta sẽ có cơ sở để xây nhà, ga-ra, hầm chứa thóc, xích đu cho bọn trẻ và mọi thứ khác!” Khi bạn tập trung vào các ưu tiên của mình và đặt ưu tiên cao nhất lên hàng đầu, mọi thứ khác sẽ trở về đúng vị trí của nó.",
+              "is_heading": false,
+              "start_sec": 141.248,
+              "end_sec": 162.688
+            },
+            {
+              "seg_index": 8,
+              "display_text": "Anthony Campolo, Giáo sư danh dự môn Xã hội học thuộc Đại học Eastern, bang Pennsylvania, nói:",
+              "is_heading": false,
+              "start_sec": 162.688,
+              "end_sec": 171.336
+            },
+            {
+              "seg_index": 9,
+              "display_text": "Điều bạn cam kết sẽ thay đổi bản thân bạn và biến bạn thành một con người hoàn toàn khác. Hãy để tôi nhắc lại điều đó. Không phải quá khứ mà là tương lai quy định bạn, vì những gì bạn cam kết sẽ quyết định bạn trở thành người như thế nào – hơn bất kỳ thứ gì khác từng xảy đến với bạn ngày hôm qua hay ngày hôm trước nữa. Vì thế, tôi chỉ hỏi bạn một số câu đơn giản: Các cam kết của bạn là gì?",
+              "is_heading": false,
+              "start_sec": 171.336,
+              "end_sec": 198.224
+            },
+            {
+              "seg_index": 10,
+              "display_text": "Bạn đang đi về đâu? Bạn định làm gì? Hãy chỉ cho tôi một ai đó không đưa ra được quyết định và tôi sẽ chỉ cho bạn thấy một người không có danh tính, tính cách và định hướng.",
+              "is_heading": false,
+              "start_sec": 198.224,
+              "end_sec": 211.528
+            },
+            {
+              "seg_index": 11,
+              "display_text": "Tập trung vào điểm yếu thay vì thế mạnh cũng giống như bạn có một nắm tiền xu – một ít là vàng nguyên chất và số còn lại làm bằng đồng đã bị hoen rỉ – bạn đặt những đồng tiền vàng sang một bên và dành toàn bộ thời gian để làm sạch, đánh bóng những đồng tiền hoen rỉ với hy vọng làm nó trông có giá trị hơn.",
+              "is_heading": false,
+              "start_sec": 211.528,
+              "end_sec": 229.608
+            },
+            {
+              "seg_index": 12,
+              "display_text": "Cho dù bạn dành nhiều thời gian như thế nào, chúng cũng không bao giờ có giá trị bằng những đồng tiền vàng. Hãy biết sử dụng những tài sản quý giá nhất của mình, đừng lãng phí thời gian.",
+              "is_heading": false,
+              "start_sec": 229.608,
+              "end_sec": 241.544
+            }
+          ]
+        }
+      }
     },
     {
       "part_index": 46,
@@ -10560,7 +11813,123 @@
       "chapter_title": "Chương 12: 4. TẬP TRUNG ĐỊNH HƯỚNG TÀI NĂNG (Phần 2)",
       "word_count": 755,
       "segment_count": 14,
-      "voices": {}
+      "voices": {
+        "hoai_my": {
+          "voice_key": "hoai_my",
+          "voice_id": "vi-VN-HoaiMyNeural",
+          "label": "Giọng: Nữ miền Nam ấm áp (Hoài My)",
+          "audio_url": "./audio_parts/1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7/hoai_my/part_046.mp3",
+          "audio_cloud_url": "",
+          "duration_sec": 234.832,
+          "duration": "03:55",
+          "size_bytes": 2818988,
+          "sha256": "08a32b5cd28cc4b4ec2363e4dc8cd6181f4fde997d2aaa1d5a64c7a47e5bb7ab",
+          "sample_rate": 24000,
+          "bitrate": "96k",
+          "max_volume_db": -1.9,
+          "mean_volume_db": -17.0,
+          "segments": [
+            {
+              "seg_index": 0,
+              "display_text": "Chương 12: 4. TẬP TRUNG ĐỊNH HƯỚNG TÀI NĂNG (Phần 2) — Phần 4",
+              "is_heading": true,
+              "start_sec": 0.0,
+              "end_sec": 7.904
+            },
+            {
+              "seg_index": 1,
+              "display_text": "47. Trì hoãn phần thưởng cho đến khi công việc hoàn thành Một trong những mẹo tôi thường áp dụng với bản thân trong nhiều năm nay là tự thưởng cho mình khi hoàn thành công việc nên làm. Cha tôi đã dạy tôi từ khi tôi còn bé rằng, hãy hoàn thành xong việc được giao rồi mới chơi. Tôi cho rằng mọi người thường quá mong muốn có phần thưởng trước khi đạt kết quả, và vì lý do đó họ không tập trung tới mức có thể.",
+              "is_heading": false,
+              "start_sec": 7.904,
+              "end_sec": 32.752
+            },
+            {
+              "seg_index": 2,
+              "display_text": "Một bí quyết để sống tốt là mọi hành động đều phải ý nghĩa – hãy chủ định.",
+              "is_heading": false,
+              "start_sec": 32.752,
+              "end_sec": 38.616
+            },
+            {
+              "seg_index": 3,
+              "display_text": "Cách tập trung đó giúp mọi người sống mà không phải hối tiếc vì nó định hướng và sử dụng tối đa tài năng cũng như cơ hội của họ. Nếu bạn biết bản thân có tài năng, tràn đầy năng lượng và hoạt bát nhưng lại không thể thấy thành quả cụ thể thì việc thiếu tập trung có thể là vấn đề của bạn. Ngoài tài năng, bạn cần có sự tập trung để phát huy tối đa tiềm năng và trở thành hình mẫu như mong muốn.",
+              "is_heading": false,
+              "start_sec": 38.616,
+              "end_sec": 64.544
+            },
+            {
+              "seg_index": 4,
+              "display_text": "TÀI NĂNG + TẬP TRUNG BÀI TẬP ỨNG DỤNG",
+              "is_heading": false,
+              "start_sec": 64.544,
+              "end_sec": 68.56
+            },
+            {
+              "seg_index": 5,
+              "display_text": "1. Trước đây, sự thiếu tập trung trong lĩnh vực nào đã tác động tới nguồn năng lượng của bạn? Nếu có, hãy xác định lý do cụ thể.",
+              "is_heading": false,
+              "start_sec": 68.56,
+              "end_sec": 79.44
+            },
+            {
+              "seg_index": 6,
+              "display_text": "2. Lấy một ví dụ về một thời điểm mà khả năng tập trung tốt giúp bạn đạt được kết quả xuất sắc. Điều gì giúp bạn duy trì sự tập trung? Bạn có thể học được gì từ kinh nghiệm đó?",
+              "is_heading": false,
+              "start_sec": 79.44,
+              "end_sec": 92.624
+            },
+            {
+              "seg_index": 7,
+              "display_text": "3. Bạn dành sự tập trung vào lĩnh vực nào? Bạn có dành phần lớn thời gian để nghĩ về những điều xảy ra trong quá khứ không? Bạn có đặt quá nhiều hy vọng vào tương lai, như hy vọng được tăng lương, thiết lập một mối quan hệ, đi nghỉ hoặc thú vui lúc nghỉ hưu không? Hoặc bạn đang tập trung vào cái này hay cái khác không? Hãy cố phân chia thời gian bạn suy nghĩ theo tỷ lệ phần trăm và viết xuống đây (phải đảm bảo tổng cộng là 100%):",
+              "is_heading": false,
+              "start_sec": 92.624,
+              "end_sec": 121.648
+            },
+            {
+              "seg_index": 8,
+              "display_text": "Quá khứ Hiện tại Tương lai",
+              "is_heading": false,
+              "start_sec": 121.648,
+              "end_sec": 125.136
+            },
+            {
+              "seg_index": 9,
+              "display_text": "4. Tôi tin sẽ là tốt nếu dành 90% thời gian tập trung cho hiện tại. Nghĩ về quá khứ chiếm 5% sẽ hữu ích nếu bạn rút ra bài học từ những thành công và thất bại của mình. Nên dành 5% thời gian để nghĩ về tương lai nhằm đảm bảo những gì bạn đang làm được tiến hành đúng hướng. Nếu vượt qua ngưỡng ấy, dù chỉ một",
+              "is_heading": false,
+              "start_sec": 125.136,
+              "end_sec": 147.776
+            },
+            {
+              "seg_index": 10,
+              "display_text": "chút, nó cũng có thể làm giảm hiệu suất của bạn. Trong trường hợp đó bạn phải điều chỉnh lại để tập trung vào hiện tại.",
+              "is_heading": false,
+              "start_sec": 147.776,
+              "end_sec": 156.784
+            },
+            {
+              "seg_index": 11,
+              "display_text": "5. Ở cuối Chương 1, tôi đã yêu cầu bạn xác định các thế mạnh của mình. Bạn có thường tập trung vào việc phát triển và hoàn thiện nó không? Hay bạn đang ghìm mình xuống để cải thiện các điểm yếu? Bạn có thể làm gì để nhấn mạnh hơn nữa các thế mạnh? Bạn có thể từ bỏ điều gì đang ảnh hưởng đến sự tập trung của bạn? Đâu là thế mạnh hay tài năng bạn nghĩ mình có nhưng chưa hề được động đến? Bạn có thể bắt đầu tiến hành những bước đi cụ thể nào để sử dụng chúng?",
+              "is_heading": false,
+              "start_sec": 156.784,
+              "end_sec": 188.088
+            },
+            {
+              "seg_index": 12,
+              "display_text": "6. Vì hiện tại là thời điểm duy nhất bạn có thể kiểm soát, vậy bạn làm thế nào để các hoạt động của mình trở nên tập trung hơn? Bạn cần xác định mục tiêu là biến mọi hành động đều trở nên có ý nghĩa và hướng đến những kết quả mà bạn mong muốn.",
+              "is_heading": false,
+              "start_sec": 188.088,
+              "end_sec": 203.72
+            },
+            {
+              "seg_index": 13,
+              "display_text": "7. Hãy nghĩ về một thứ gì đó bạn muốn có. Nó có thể là bất cứ cái gì – cuốn sách, chiếc đĩa CD, bộ gậy chơi golf, một kỳ nghỉ hoặc thậm chí một chiếc xe ôtô mới. Thay vì chỉ mua nó, hãy coi đó là phần thưởng bạn tự cho phép mình có một khi bạn đạt được một thành quả mà mình mong muốn. Hãy đảm bảo rằng nỗ lực phải phù hợp với phần thưởng (Nếu bạn không chắc nó có phù hợp hay không, hãy hỏi bạn bè hoặc người bạn đời của mình).",
+              "is_heading": false,
+              "start_sec": 203.72,
+              "end_sec": 234.832
+            }
+          ]
+        }
+      }
     },
     {
       "part_index": 47,

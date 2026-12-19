@@ -54,6 +54,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 CONFIG_PATH = ROOT_DIR / "config.json"
+READING_RULES_PATH = ROOT_DIR / "data" / "reading_rules.json"
 PRONUNCIATION_DICT_PATH = ROOT_DIR / "data" / "pronunciation_dict.json"
 LIBRARY_JSON_PATH = ROOT_DIR / "data" / "books_library.json"
 CHAPTERS_DIR = ROOT_DIR / "data" / "chapters"
@@ -129,6 +130,18 @@ def load_studio_config() -> Dict[str, Any]:
     studio.setdefault("paragraph_pause_ms", 800)
     studio.setdefault("chapter_pause_ms", 1400)
     studio.setdefault("github_pages_max_mb", 500)
+    studio.setdefault("skip_toc_and_frontmatter", True)
+    studio.setdefault("skip_inline_titles_in_tts", True)
+    studio.setdefault("announce_chapter_once", True)
+    if READING_RULES_PATH.exists():
+        try:
+            rr = json.loads(READING_RULES_PATH.read_text(encoding="utf-8-sig"))
+            if isinstance(rr, dict):
+                for rk in ("skip_toc_and_frontmatter", "skip_inline_titles_in_tts", "announce_chapter_once"):
+                    if rk in rr:
+                        studio[rk] = bool(rr[rk])
+        except Exception:
+            pass
     if not studio.get("voices"):
         studio["voices"] = [
             {
@@ -313,13 +326,106 @@ class PreparedPart:
     segments: List[PreparedSegment]
 
 
-def _normalize_chapter_heading_label(ch_idx: int, raw_title: str) -> str:
+TOC_TITLE_RE = re.compile(
+    r"^(?:mục\s+lục|table\s+of\s+contents|contents|trang\s+bìa|bìa\s+sách|bản\s+quyền|copyright|"
+    r"thông\s+tin\s+xuất\s+bản|nhà\s+xuất\s+bản|lời\s+cảm\s+ơn|tài\s+liệu\s+tham\s+khảo|phụ\s+lục)\b",
+    re.IGNORECASE,
+)
+TOC_DOT_LINE_RE = re.compile(r"(?:\.{3,}|…{2,})\s*\d{1,4}\s*$|\btrang\s+\d{1,4}\s*$", re.IGNORECASE)
+FRONTMATTER_META_RE = re.compile(
+    r"\b(?:nhà\s+xuất\s+bản|nxb\b|tái\s+bản|biên\s+tập|chịu\s+trách\s+nhiệm\s+xuất\s+bản|"
+    r"giấy\s+phép|isbn|in\s+\d+\s+cuốn|bản\s+quyền|copyright|dịch\s+giả|nguyên\s+tác)\b",
+    re.IGNORECASE,
+)
+PART_SUFFIX_RE = re.compile(r"\s*[\(\[]\s*(?:phần|part|tiếp(?:\s+theo)?)\s*\d*\s*[\)\]]\s*$", re.IGNORECASE)
+PURE_ROMAN_RE = re.compile(r"^[IVXLCDM]{1,8}$", re.IGNORECASE)
+
+
+def _canonical_chapter_title(raw_title: str) -> str:
     clean_t = clean_display_text(raw_title or "").rstrip(".…:")
+    clean_t = PART_SUFFIX_RE.sub("", clean_t).strip().rstrip(".…:")
+    return clean_t
+
+
+def _normalize_chapter_heading_label(ch_idx: int, raw_title: str) -> str:
+    clean_t = _canonical_chapter_title(raw_title)
     if not clean_t:
         return f"Chương {ch_idx}"
-    if re.match(r"^(?:chương|phần|lời\s+|kết\s+luận|nghịch\s+lý|nguyên\s+tắc)\b", clean_t, re.IGNORECASE):
+    if PURE_ROMAN_RE.match(clean_t):
+        num = roman_to_int(clean_t)
+        return f"Chương {num}" if num is not None else f"Chương {ch_idx}"
+    if re.match(r"^(?:chương|phần|lời\s+|kết\s+luận|nghịch\s+lý|nguyên\s+tắc|gửi\s+)\b", clean_t, re.IGNORECASE):
         return clean_t
+    if re.match(r"^\d+[\.\)]\s+", clean_t):
+        return f"Chương {clean_t}"
     return f"Chương {ch_idx}: {clean_t}"
+
+
+def _is_toc_or_frontmatter_chapter(raw_ch_title: str, raw_body: str, ch_idx: int, book_title: str) -> bool:
+    canon = _canonical_chapter_title(raw_ch_title)
+    if canon and TOC_TITLE_RE.match(canon):
+        return True
+    lines = [ln.strip() for ln in (raw_body or "").splitlines() if ln.strip()]
+    if lines:
+        toc_hits = sum(1 for ln in lines if TOC_DOT_LINE_RE.search(ln))
+        if toc_hits >= 3 and (toc_hits / len(lines) >= 0.25 or len(lines) <= 60):
+            return True
+    words = (raw_body or "").split()
+    if ch_idx <= 2 and len(words) < 320:
+        if FRONTMATTER_META_RE.search(raw_body or ""):
+            return True
+        if canon and book_title and canon.lower() == clean_display_text(book_title).rstrip(".…:").lower() and len(words) < 220:
+            return True
+    return False
+
+
+def _is_standalone_title_or_toc_para(disp: str, raw_ch_title: str, canon_ch_title: str, book_title: str) -> bool:
+    if not disp:
+        return True
+    if TOC_DOT_LINE_RE.search(disp):
+        return True
+    norm_d = disp.rstrip(".…:!?").strip().lower()
+    for ref in (raw_ch_title, canon_ch_title, book_title):
+        ref_norm = clean_display_text(ref or "").rstrip(".…:!?").strip().lower()
+        if ref_norm and norm_d == ref_norm:
+            return True
+    if PURE_ROMAN_RE.match(disp.strip().rstrip(".…:")):
+        return True
+    words = disp.split()
+    if len(words) <= 14:
+        if HEADING_PREFIX_RE.match(disp) and len(SENTENCE_SPLIT_RE.split(disp)) <= 1:
+            return True
+        letters = LETTER_RE.findall(disp)
+        if len(letters) >= 2 and disp == disp.upper() and not re.search(r"[a-zà-ỹ]", disp):
+            return True
+    return False
+
+
+def _strip_leading_title_prefix(disp: str, raw_ch_title: str, canon_ch_title: str) -> str:
+    s = disp
+    for ref in sorted({clean_display_text(raw_ch_title or ""), canon_ch_title}, key=len, reverse=True):
+        ref_c = ref.rstrip(".…:").strip()
+        if not ref_c:
+            continue
+        if PURE_ROMAN_RE.match(ref_c):
+            m_rom = re.match(rf"^{re.escape(ref_c)}\s+(?=[A-ZÀ-Ỹ“\"])", s)
+            if m_rom and len(s) > m_rom.end() + 10:
+                s = s[m_rom.end() :].strip()
+            continue
+        if len(ref_c) < 3:
+            continue
+        pat = re.compile(
+            rf"^{re.escape(ref_c)}(?:\s*\([^)]{{2,40}}\))?(?:[\s\.…:\-–—]+)(?=[A-ZÀ-Ỹa-zà-ỹ0-9“\"])",
+            re.IGNORECASE,
+        )
+        m = pat.match(s)
+        if m and len(s) > m.end() + 10:
+            s = s[m.end() :].strip()
+    # Nếu đầu đoạn vẫn dính sub-title IN HOA đứng trước câu thường (vd: "KHI NÀO CHỈ CÓ TÀI NĂNG LÀ ĐỦ? Tài năng...")
+    m_sub = re.match(r"^([A-ZÀ-Ỹ0-9\s,\.\-:?!]{8,110}[?!:])\s+([A-ZÀ-Ỹ][a-zà-ỹ].+)$", s)
+    if m_sub and not re.search(r"[a-zà-ỹ]", m_sub.group(1)):
+        s = m_sub.group(2).strip()
+    return s
 
 
 def prepare_book_parts(
@@ -327,11 +433,20 @@ def prepare_book_parts(
     chapter_payload: Optional[Dict[str, Any]],
     pron_rules: List[Tuple[re.Pattern[str], str]],
     max_words_per_part: int = 780,
+    studio_cfg: Optional[Dict[str, Any]] = None,
 ) -> List[PreparedPart]:
     """
-    Chia nội dung các chương của sách thành các phần ngắn ~750-780 từ/phần (~4-6 phút nghe),
-    lọc sạch đoạn câm (< 2 chữ cái hợp lệ) và tách sẵn `display_text` + `tts_text`.
+    Chia nội dung chính các chương của sách thành các phần ngắn ~750-780 từ/phần (~4-6 phút nghe):
+    - Bỏ qua Mục lục, trang bìa/bản quyền và các tiêu đề phụ đứng riêng trong thân bài.
+    - Chỉ thông báo tên chương ĐÚNG 1 LẦN duy nhất khi chuyển sang chương mới;
+      các phần tiếp theo đọc tuần tự liền mạch đến hết sách.
     """
+    cfg = studio_cfg or load_studio_config()
+    skip_toc = bool(cfg.get("skip_toc_and_frontmatter", True))
+    skip_inline_titles = bool(cfg.get("skip_inline_titles_in_tts", True))
+    announce_once = bool(cfg.get("announce_chapter_once", True))
+    book_title = str(book.get("title") or "").strip()
+
     raw_chapters: List[Dict[str, Any]] = []
     if chapter_payload and isinstance(chapter_payload.get("chapters"), list) and chapter_payload["chapters"]:
         raw_chapters = chapter_payload["chapters"]
@@ -341,25 +456,32 @@ def prepare_book_parts(
             or (book.get("knowledge_card") or {}).get("audio_script")
             or book.get("summary_short")
             or book.get("core_message")
-            or book.get("title", "")
+            or book_title
         )
         raw_chapters = [
             {
                 "chapter_index": 1,
-                "chapter_title": book.get("title") or "Tóm tắt tinh hoa",
+                "chapter_title": book_title or "Nội dung chính",
                 "text_content": fallback_text,
             }
         ]
 
     parts: List[PreparedPart] = []
     global_part_idx = 1
+    last_announced_key: Optional[str] = None
+    is_multi_chapter = len(raw_chapters) > 1
 
     for c_pos, ch in enumerate(raw_chapters, start=1):
         ch_idx = int(ch.get("chapter_index") or c_pos)
         raw_ch_title = str(ch.get("chapter_title") or ch.get("title") or f"Chương {ch_idx}").strip()
+        canon_title = _canonical_chapter_title(raw_ch_title) or f"Chương {ch_idx}"
+        canon_key = re.sub(r"\s+", " ", canon_title).strip().lower()
         ch_label = _normalize_chapter_heading_label(ch_idx, raw_ch_title)
         raw_body = str(ch.get("text_content") or ch.get("narration_text") or "").strip()
         if not raw_body:
+            continue
+
+        if skip_toc and _is_toc_or_frontmatter_chapter(raw_ch_title, raw_body, ch_idx, book_title):
             continue
 
         raw_paras = [p.strip() for p in re.split(r"\n\s*\n", raw_body) if p.strip()]
@@ -369,16 +491,21 @@ def prepare_book_parts(
             disp = clean_display_text(rp)
             if not disp:
                 continue
-            # Bỏ dòng đầu nếu trùng y hệt tiêu đề chương (vì ta sẽ chèn tiêu đề chuẩn ở đầu Phần 1)
-            if p_i == 0 and disp.rstrip(".…:!").lower() == clean_display_text(raw_ch_title).rstrip(".…:!").lower():
+            if skip_inline_titles:
+                if _is_standalone_title_or_toc_para(disp, raw_ch_title, canon_title, book_title):
+                    continue
+                if p_i <= 1:
+                    disp = _strip_leading_title_prefix(disp, raw_ch_title, canon_title)
+                    if not disp or _is_standalone_title_or_toc_para(disp, raw_ch_title, canon_title, book_title):
+                        continue
+            elif p_i == 0 and disp.rstrip(".…:!").lower() == clean_display_text(raw_ch_title).rstrip(".…:!").lower():
                 continue
 
             sub_pairs = _split_pair_by_sentence_limit(disp, pron_rules, MAX_SEGMENT_CHARS)
             for s_disp, s_tts in sub_pairs:
                 if count_valid_letters(s_tts) < 2:
                     continue
-                is_head = bool(HEADING_PREFIX_RE.match(s_disp)) and len(s_disp) <= 140
-                valid_pairs.append((s_disp, s_tts, is_head))
+                valid_pairs.append((s_disp, s_tts, False))
 
         if not valid_pairs:
             continue
@@ -404,37 +531,38 @@ def prepare_book_parts(
                     cur_words = 0
 
         if cur_chunk:
-            # Nếu mẩu đuôi quá ngắn (< 160 từ) và đã có phần trước trong cùng chương, gộp vào phần liền trước cho tự nhiên
             if chapter_chunks and cur_words < 160:
                 chapter_chunks[-1].extend(cur_chunk)
             else:
                 chapter_chunks.append(cur_chunk)
 
         num_sub = len(chapter_chunks)
+        chapter_is_new = canon_key != last_announced_key
         for sub_i, chunk_items in enumerate(chapter_chunks, start=1):
             part_id = f"part_{global_part_idx:03d}"
             body_words = sum(len(x[0].split()) for x in chunk_items)
             est_min = max(1, int(round(body_words / 145.0)))
-            if num_sub > 1:
-                part_title = f"{ch_label} — Phần {sub_i} (~{est_min}p)"
-                heading_disp = f"{ch_label} — Phần {sub_i}."
-            else:
-                part_title = f"{ch_label} (~{est_min}p)"
-                heading_disp = f"{ch_label}."
+            part_title = f"{ch_label} — Phần {sub_i} (~{est_min}p)" if num_sub > 1 else f"{ch_label} (~{est_min}p)"
 
-            heading_tts = build_tts_text(heading_disp, pron_rules)
             seg_list: List[PreparedSegment] = []
             seg_idx = 0
-            if count_valid_letters(heading_tts) >= 2:
-                seg_list.append(
-                    PreparedSegment(
-                        seg_index=seg_idx,
-                        display_text=heading_disp.rstrip("."),
-                        tts_text=heading_tts,
-                        is_heading=True,
+
+            # Chỉ giữ thông báo tên chương ĐÚNG 1 LẦN khi chuyển sang chương mới
+            should_announce = is_multi_chapter and ((sub_i == 1 and chapter_is_new) if announce_once else True)
+            if should_announce:
+                heading_disp = f"{ch_label}."
+                heading_tts = build_tts_text(heading_disp, pron_rules)
+                if count_valid_letters(heading_tts) >= 2:
+                    seg_list.append(
+                        PreparedSegment(
+                            seg_index=seg_idx,
+                            display_text=ch_label,
+                            tts_text=heading_tts,
+                            is_heading=True,
+                        )
                     )
-                )
-                seg_idx += 1
+                    seg_idx += 1
+                last_announced_key = canon_key
 
             for s_disp, s_tts, is_h in chunk_items:
                 seg_list.append(
@@ -1195,12 +1323,17 @@ def _is_existing_voice_part_valid(
     existing_voice_entry: Optional[Dict[str, Any]],
     expected_seg_count: int,
     studio_cfg: Dict[str, Any],
+    expected_seg_texts: Optional[List[str]] = None,
 ) -> bool:
     if not existing_voice_entry or not isinstance(existing_voice_entry, dict):
         return False
     segs = existing_voice_entry.get("segments") or []
     if len(segs) != expected_seg_count:
         return False
+    if expected_seg_texts is not None:
+        old_texts = [str(s.get("display_text") or "") for s in segs]
+        if old_texts != expected_seg_texts:
+            return False
     mp3_path = AUDIO_PARTS_DIR / book_id / voice_key / f"{part_id}.mp3"
     if not mp3_path.exists() or mp3_path.stat().st_size < 1024:
         return False
@@ -1265,6 +1398,7 @@ def process_book_studio(
         chap_payload,
         pron_rules,
         max_words_per_part=int(studio_cfg.get("max_words_per_part") or 780),
+        studio_cfg=studio_cfg,
     )
     if not prepared_parts:
         raise StudioAudioError(f"Sách '{title}' không có đoạn văn bản hợp lệ nào sau khi lọc.")
@@ -1330,6 +1464,7 @@ def process_book_studio(
                 out_entry["voices"].get(v_key),
                 len(pp.segments),
                 studio_cfg,
+                expected_seg_texts=[s.display_text for s in pp.segments],
             ):
                 skipped_count += 1
             else:

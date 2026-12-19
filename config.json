@@ -157,6 +157,10 @@
                              "enabled":  true,
                              "audio_bitrate":  "96k",
                              "paragraph_pause_ms":  800,
-                             "chapter_pause_ms":  1400
+                             "chapter_pause_ms":  1400,
+                             "skip_toc_and_frontmatter":  true,
+                             "skip_inline_titles_in_tts":  true,
+                             "announce_chapter_once":  true,
+                             "reading_policy":  "Bỏ qua đọc tiêu đề phụ, mục lục, thông tin bìa/xuất bản; chỉ đọc nội dung chính; chỉ giữ lại thông báo tên chương 1 lần duy nhất khi chuyển chương mới, các phần sau đọc tuần tự liên tục đến hết."
                          }
 }

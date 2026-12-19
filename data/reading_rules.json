@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "updated_at": "2026-12-19",
+  "skip_toc_and_frontmatter": true,
+  "skip_inline_titles_in_tts": true,
+  "announce_chapter_once": true,
+  "policy_summary": "Bỏ qua đọc các tiêu đề phụ, mục lục, thông tin bìa/bản quyền/xuất bản; chỉ đọc phần nội dung chính; chỉ giữ lại thông báo tên chương đúng 1 lần duy nhất khi chuyển sang chương mới, các phần còn lại đọc tuần tự liền mạch cho đến hết sách.",
+  "toc_title_patterns": [
+    "^mục\\s+lục\\b",
+    "^table\\s+of\\s+contents\\b",
+    "^contents\\b",
+    "^trang\\s+bìa\\b",
+    "^bìa\\s+sách\\b",
+    "^bản\\s+quyền\\b",
+    "^copyright\\b",
+    "^thông\\s+tin\\s+xuất\\s+bản\\b",
+    "^nhà\\s+xuất\\s+bản\\b"
+  ]
+}
