@@ -1,0 +1,11 @@
+{
+  "state": "processing_book",
+  "pid": 13428,
+  "total_books": 241,
+  "completed_books": 1,
+  "remaining_queue": 5,
+  "current_book_id": "1a02rvjA5M5e03TQCYYLezpeAs2mpecWf",
+  "current_book_title": "Hoàng Tử Bé",
+  "updated_at": "2026-12-19T01:53:27.974203+00:00",
+  "audio_parts_mb": 93.52
+}

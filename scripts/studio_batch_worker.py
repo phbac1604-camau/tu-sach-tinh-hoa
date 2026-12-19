@@ -199,7 +199,21 @@ def run_batch_worker(
         books: List[Dict[str, Any]] = payload.get("books", []) if isinstance(payload, dict) else payload
         total_books = len(books)
 
-        # Sắp xếp ưu tiên: (1) sách đang làm dở -> (2) sách đã tách sẵn chương PDF -> (3) các cuốn còn lại theo thứ tự kho
+        # Sắp xếp ưu tiên: (0) sách đang làm dở -> (1) ước lượng khối lượng từ nhỏ đến lớn
+        # để nhanh chóng phủ sóng hàng trăm đầu sách lên Web trong khi các bộ đại trường thiên tiếp nối liền mạch.
+        def _estimate_book_words(book_obj: Dict[str, Any], bid_val: str) -> int:
+            cf = CHAPTERS_DIR / f"{bid_val}.json"
+            if cf.exists():
+                try:
+                    cd = json.loads(cf.read_text(encoding="utf-8-sig"))
+                    w = sum(len(str(c.get("text_content") or c.get("text") or "").split()) for c in (cd.get("chapters") or []))
+                    if w > 0:
+                        return w
+                except Exception:
+                    pass
+            fallback_txt = f"{book_obj.get('audio_script') or ''} {book_obj.get('summary_short') or ''} {book_obj.get('core_message') or ''}"
+            return max(100, len(fallback_txt.split()))
+
         queue: List[Dict[str, Any]] = []
         completed_count = 0
         for idx, b in enumerate(books):
@@ -210,11 +224,12 @@ def run_batch_worker(
                 completed_count += 1
                 continue
             partial = has_partial_progress(bid)
-            has_chap = (CHAPTERS_DIR / f"{bid}.json").exists()
-            priority = 0 if partial else (1 if has_chap else 2)
+            est_w = _estimate_book_words(b, bid)
+            priority = 0 if partial else 1
             queue.append(
                 {
                     "priority": priority,
+                    "est_words": est_w,
                     "order_idx": idx,
                     "book_id": bid,
                     "slug": str(b.get("slug") or bid),
@@ -222,7 +237,7 @@ def run_batch_worker(
                 }
             )
 
-        queue.sort(key=lambda x: (x["priority"], x["order_idx"]))
+        queue.sort(key=lambda x: (x["priority"], x["est_words"], x["order_idx"]))
         if max_books is not None and max_books > 0:
             queue = queue[:max_books]
 
@@ -243,12 +258,14 @@ def run_batch_worker(
         )
 
         processed_this_run = 0
+        undeployed_books = 0
+        last_deploy_ts = time.monotonic()
         failed_books: List[str] = []
 
         for q_pos, item in enumerate(queue, start=1):
             bid = item["book_id"]
             btitle = item["title"]
-            log_msg(f"--- [{q_pos}/{len(queue)}] Bắt đầu xử lý 2 giọng Studio Karaoke: '{btitle}' ({bid}) ---")
+            log_msg(f"--- [{q_pos}/{len(queue)}] Bắt đầu xử lý 2 giọng Studio Karaoke: '{btitle}' ({bid} | ~{item['est_words']:,} từ) ---")
             write_worker_status(
                 {
                     "state": "processing_book",
@@ -288,6 +305,7 @@ def run_batch_worker(
 
             completed_count += 1
             processed_this_run += 1
+            undeployed_books += 1
 
             # Cập nhật lại giao diện index.html & books_data.js ngay sau mỗi cuốn hoàn thành
             try:
@@ -296,19 +314,41 @@ def run_batch_worker(
             except Exception as exc:
                 log_msg(f"[WARN] Lỗi chạy build_web sau '{btitle}': {exc}")
 
-            # Tự động đẩy GitHub Pages (và tự động chuyển sang GitHub Releases CDN nếu audio_parts/ > 500 MB)
-            if not no_deploy and deploy_every > 0 and (processed_this_run % deploy_every == 0):
+            # Tự động đẩy GitHub Pages theo nhịp lô hoặc mỗi >= 300s (hoặc ngay sau cuốn cuối / cuốn lớn)
+            is_final_item = q_pos == len(queue)
+            elapsed_deploy = time.monotonic() - last_deploy_ts
+            should_deploy = (
+                not no_deploy
+                and undeployed_books > 0
+                and (
+                    is_final_item
+                    or (deploy_every > 0 and undeployed_books >= deploy_every)
+                    or elapsed_deploy >= 300.0
+                )
+            )
+            if should_deploy:
                 for dep_try in range(1, 4):
                     try:
                         deploy_to_github(
-                            commit_message=f"Studio Karaoke 2 giọng: hoàn tất {btitle} ({completed_count}/{total_books} cuốn)",
-                            wait_live=False,
+                            commit_message=f"Studio Karaoke 2 giọng: hoàn tất +{undeployed_books} cuốn đến '{btitle}' ({completed_count}/{total_books} cuốn)",
+                            wait_live=is_final_item,
                         )
-                        log_msg(f"[GITHUB SYNC] Đã đồng bộ '{btitle}' lên GitHub Pages thành công.")
+                        log_msg(f"[GITHUB SYNC] Đã đồng bộ '{btitle}' ({completed_count}/{total_books}) lên GitHub Pages thành công.")
+                        undeployed_books = 0
+                        last_deploy_ts = time.monotonic()
                         break
                     except Exception as exc:
                         log_msg(f"[WARN] Lỗi đẩy GitHub lần {dep_try}/3: {exc}")
                         time.sleep(4 * dep_try)
+
+        if not no_deploy and undeployed_books > 0:
+            try:
+                deploy_to_github(
+                    commit_message=f"Studio Karaoke 2 giọng: hoàn tất lô ({completed_count}/{total_books} cuốn)",
+                    wait_live=True,
+                )
+            except Exception as exc:
+                log_msg(f"[WARN] Lỗi đồng bộ cuối lô lên GitHub: {exc}")
 
         write_worker_status(
             {

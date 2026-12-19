@@ -664,7 +664,7 @@ async def _edge_tts_to_raw_mp3(
     last_exc: Optional[Exception] = None
     for attempt in range(max_retries + 1):
         try:
-            await _wait_tts_slot(0.35)
+            await _wait_tts_slot(0.25)
             comm = edge_tts.Communicate(
                 text=tts_text,
                 voice=voice_id,

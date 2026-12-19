@@ -194,9 +194,37 @@ def _patch_sync_parts_with_cloud_urls(cloud_map: Dict[str, str]) -> None:
             js_path.write_text(js_body, encoding="utf-8")
 
 
+def _ensure_release_tag(owner: str, repo: str, tag: str, shard_idx: int) -> int:
+    """Đảm bảo Release shard tồn tại và trả về số lượng asset hiện có trên Release đó."""
+    chk = run_cmd(
+        ["gh", "release", "view", tag, "--repo", f"{owner}/{repo}", "--json", "assets", "--jq", ".assets | length"],
+        check=False,
+    )
+    if chk.returncode == 0 and chk.stdout.strip().isdigit():
+        return int(chk.stdout.strip())
+    title_suffix = f" (Shard {shard_idx})" if shard_idx > 1 else ""
+    run_cmd(
+        [
+            "gh",
+            "release",
+            "create",
+            tag,
+            "--repo",
+            f"{owner}/{repo}",
+            "--title",
+            f"Kho Audio Studio Sách Nói Karaoke (2 Giọng){title_suffix}",
+            "--notes",
+            "CDN lưu trữ MP3 Sách Nói Karaoke Sync 2 giọng (Hoài My & Nam Minh) cho Tủ Sách Tinh Hoa.",
+        ],
+        check=False,
+    )
+    return 0
+
+
 def sync_studio_audio_to_github_releases() -> Dict[str, str]:
     """
-    Tự động tải các file MP3 trong `audio_parts/` lên GitHub Release `studio-audiobooks-cdn` qua `gh` CLI
+    Tự động tải các file MP3 trong `audio_parts/` lên GitHub Release CDN (`studio-audiobooks-cdn`,
+    tự động chia shard `-2`, `-3`... tối đa 850 assets/release) qua `gh` CLI theo lô 25 file/lần
     khi tổng dung lượng `audio_parts/` vượt `github_pages_max_mb` (500 MB).
     """
     cloud_map = _load_studio_cloud_map()
@@ -212,65 +240,91 @@ def sync_studio_audio_to_github_releases() -> Dict[str, str]:
         return cloud_map
     owner, repo = origin_info
 
-    rel_chk = run_cmd(["gh", "release", "view", STUDIO_CDN_RELEASE_TAG, "--repo", f"{owner}/{repo}"], check=False)
-    if rel_chk.returncode != 0:
-        run_cmd(
-            [
-                "gh",
-                "release",
-                "create",
-                STUDIO_CDN_RELEASE_TAG,
-                "--repo",
-                f"{owner}/{repo}",
-                "--title",
-                "Kho Audio Studio Sách Nói Karaoke (2 Giọng)",
-                "--notes",
-                "CDN lưu trữ MP3 Sách Nói Karaoke Sync 2 giọng (Hoài My & Nam Minh) cho Tủ Sách Tinh Hoa.",
-            ],
-            check=False,
-        )
+    pending_items: List[Tuple[Path, str, str]] = []
+    for mp3 in mp3_files:
+        rel_key = mp3.relative_to(BASE_DIR).as_posix()
+        if cloud_map.get(rel_key):
+            continue
+        parts = mp3.relative_to(AUDIO_PARTS_DIR).parts
+        if len(parts) < 3:
+            continue
+        book_id, voice_key, fname = parts[0], parts[1], parts[2]
+        safe_asset = re.sub(r"[^A-Za-z0-9._-]", "_", f"st__{book_id}__{voice_key}__{fname}")
+        pending_items.append((mp3, rel_key, safe_asset))
+
+    if not pending_items:
+        _patch_sync_parts_with_cloud_urls(cloud_map)
+        return cloud_map
+
+    MAX_ASSETS_PER_RELEASE = 850
+    BATCH_SIZE = 25
+    shard_idx = 1
+    current_tag = STUDIO_CDN_RELEASE_TAG
+    current_count = _ensure_release_tag(owner, repo, current_tag, shard_idx)
+    while current_count >= MAX_ASSETS_PER_RELEASE:
+        shard_idx += 1
+        current_tag = f"{STUDIO_CDN_RELEASE_TAG}-{shard_idx}"
+        current_count = _ensure_release_tag(owner, repo, current_tag, shard_idx)
 
     stage_dir = BASE_DIR / "work_audio" / "_cdn_stage"
     stage_dir.mkdir(parents=True, exist_ok=True)
     uploaded = 0
     try:
-        for mp3 in mp3_files:
-            rel_key = mp3.relative_to(BASE_DIR).as_posix()
-            if cloud_map.get(rel_key):
-                continue
-            parts = mp3.relative_to(AUDIO_PARTS_DIR).parts
-            if len(parts) < 3:
-                continue
-            book_id, voice_key, fname = parts[0], parts[1], parts[2]
-            safe_asset = re.sub(r"[^A-Za-z0-9._-]", "_", f"st__{book_id}__{voice_key}__{fname}")
-            staged_asset = stage_dir / safe_asset
-            shutil.copy2(mp3, staged_asset)
-            up_res = run_cmd(
-                [
-                    "gh",
-                    "release",
-                    "upload",
-                    STUDIO_CDN_RELEASE_TAG,
-                    str(staged_asset),
-                    "--repo",
-                    f"{owner}/{repo}",
-                    "--clobber",
-                ],
-                check=False,
-            )
-            staged_asset.unlink(missing_ok=True)
+        idx = 0
+        while idx < len(pending_items):
+            room = max(1, MAX_ASSETS_PER_RELEASE - current_count)
+            take = min(BATCH_SIZE, room, len(pending_items) - idx)
+            batch = pending_items[idx : idx + take]
+            idx += take
+
+            staged_pairs: List[Tuple[Path, str, str]] = []
+            for mp3, rel_key, safe_asset in batch:
+                staged_asset = stage_dir / safe_asset
+                shutil.copy2(mp3, staged_asset)
+                staged_pairs.append((staged_asset, rel_key, safe_asset))
+
+            cmd = [
+                "gh",
+                "release",
+                "upload",
+                current_tag,
+                *[str(sp[0]) for sp in staged_pairs],
+                "--repo",
+                f"{owner}/{repo}",
+                "--clobber",
+            ]
+            up_res = run_cmd(cmd, check=False)
             if up_res.returncode == 0:
-                cdn_url = f"https://github.com/{owner}/{repo}/releases/download/{STUDIO_CDN_RELEASE_TAG}/{safe_asset}"
-                cloud_map[rel_key] = cdn_url
-                uploaded += 1
-                if uploaded % 10 == 0:
-                    _save_studio_cloud_map(cloud_map)
+                for staged_asset, rel_key, safe_asset in staged_pairs:
+                    cloud_map[rel_key] = f"https://github.com/{owner}/{repo}/releases/download/{current_tag}/{safe_asset}"
+                    staged_asset.unlink(missing_ok=True)
+                    uploaded += 1
+                current_count += len(staged_pairs)
+                _save_studio_cloud_map(cloud_map)
+            else:
+                # Fallback tải từng file nếu batch gặp lỗi tạm thời
+                for staged_asset, rel_key, safe_asset in staged_pairs:
+                    one_res = run_cmd(
+                        ["gh", "release", "upload", current_tag, str(staged_asset), "--repo", f"{owner}/{repo}", "--clobber"],
+                        check=False,
+                    )
+                    staged_asset.unlink(missing_ok=True)
+                    if one_res.returncode == 0:
+                        cloud_map[rel_key] = f"https://github.com/{owner}/{repo}/releases/download/{current_tag}/{safe_asset}"
+                        uploaded += 1
+                        current_count += 1
+                _save_studio_cloud_map(cloud_map)
+
+            if current_count >= MAX_ASSETS_PER_RELEASE and idx < len(pending_items):
+                shard_idx += 1
+                current_tag = f"{STUDIO_CDN_RELEASE_TAG}-{shard_idx}"
+                current_count = _ensure_release_tag(owner, repo, current_tag, shard_idx)
     finally:
         shutil.rmtree(stage_dir, ignore_errors=True)
 
     if uploaded > 0:
         _save_studio_cloud_map(cloud_map)
-        print(f"[STUDIO CDN] Đã tải {uploaded} file MP3 lên GitHub Release `{STUDIO_CDN_RELEASE_TAG}`.", flush=True)
+        print(f"[STUDIO CDN] Đã tải {uploaded} file MP3 lên GitHub Release CDN (shard cuối: `{current_tag}`).", flush=True)
     _patch_sync_parts_with_cloud_urls(cloud_map)
     return cloud_map
 
