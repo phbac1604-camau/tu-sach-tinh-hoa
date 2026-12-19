@@ -1,11 +1,11 @@
 {
   "state": "processing_book",
-  "pid": 4892,
+  "pid": 20336,
   "total_books": 241,
   "completed_books": 1,
   "remaining_queue": 240,
   "current_book_id": "1Q1nkXlRDeykHu87zj8XHjIGPXfBWyGI7",
   "current_book_title": "1% Tài Năng Và 99% Mồ Hôi Nước Mắt",
-  "updated_at": "2026-12-19T05:22:22.347532+00:00",
-  "audio_parts_mb": 197.95
+  "updated_at": "2026-12-19T13:09:19.349883+00:00",
+  "audio_parts_mb": 415.82
 }
