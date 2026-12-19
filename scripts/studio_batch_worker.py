@@ -178,9 +178,11 @@ def has_partial_progress(book_id: str) -> bool:
 def run_batch_worker(
     *,
     max_books: Optional[int] = None,
-    concurrency: int = 4,
+    concurrency: int = 3,
     deploy_every: int = 1,
     no_deploy: bool = False,
+    priority_books: Optional[List[str]] = None,
+    checkpoint_parts: int = 12,
 ) -> int:
     if not acquire_worker_lock():
         return 0
@@ -214,10 +216,12 @@ def run_batch_worker(
             fallback_txt = f"{book_obj.get('audio_script') or ''} {book_obj.get('summary_short') or ''} {book_obj.get('core_message') or ''}"
             return max(100, len(fallback_txt.split()))
 
+        priority_map = {str(pb).strip(): i for i, pb in enumerate(priority_books or []) if str(pb).strip()}
         queue: List[Dict[str, Any]] = []
         completed_count = 0
         for idx, b in enumerate(books):
             bid = str(b.get("book_id") or b.get("drive_file_id") or b.get("slug") or "").strip()
+            slug_val = str(b.get("slug") or bid).strip()
             if not bid:
                 continue
             if is_book_dual_voice_complete(bid, expected_voices):
@@ -225,19 +229,28 @@ def run_batch_worker(
                 continue
             partial = has_partial_progress(bid)
             est_w = _estimate_book_words(b, bid)
-            priority = 0 if partial else 1
+            if bid in priority_map or slug_val in priority_map:
+                priority = -1
+                p_sub = priority_map.get(bid, priority_map.get(slug_val, 0))
+            elif partial:
+                priority = 0
+                p_sub = est_w
+            else:
+                priority = 1
+                p_sub = est_w
             queue.append(
                 {
                     "priority": priority,
+                    "p_sub": p_sub,
                     "est_words": est_w,
                     "order_idx": idx,
                     "book_id": bid,
-                    "slug": str(b.get("slug") or bid),
+                    "slug": slug_val,
                     "title": str(b.get("title") or bid),
                 }
             )
 
-        queue.sort(key=lambda x: (x["priority"], x["est_words"], x["order_idx"]))
+        queue.sort(key=lambda x: (x["priority"], x["p_sub"], x["order_idx"]))
         if max_books is not None and max_books > 0:
             queue = queue[:max_books]
 
@@ -278,6 +291,30 @@ def run_batch_worker(
                 }
             )
 
+            last_cp_synth = [0]
+
+            def _part_checkpoint_cb(p_pos: int, total_p: int, synth_cnt: int) -> None:
+                nonlocal last_deploy_ts
+                if checkpoint_parts <= 0:
+                    return
+                # synth_cnt đếm số lượt giọng (2 lượt/phần 2 giọng)
+                parts_since_cp = (synth_cnt - last_cp_synth[0]) // max(1, len(expected_voices))
+                if parts_since_cp < checkpoint_parts or p_pos >= total_p:
+                    return
+                last_cp_synth[0] = synth_cnt
+                log_msg(f"[CHECKPOINT {p_pos}/{total_p}] Đang đồng bộ tiến độ dở của '{btitle}' lên Web & GitHub...")
+                try:
+                    build_web()
+                    if not no_deploy:
+                        deploy_to_github(
+                            commit_message=f"Studio Karaoke 2 giọng: {btitle} (checkpoint phần {p_pos}/{total_p})",
+                            wait_live=False,
+                        )
+                        last_deploy_ts = time.monotonic()
+                        log_msg(f"[CHECKPOINT SYNC OK] '{btitle}' phần {p_pos}/{total_p} đã lên GitHub Pages.")
+                except Exception as cp_exc:
+                    log_msg(f"[WARN] Checkpoint sync tạm lỗi ({p_pos}/{total_p}): {cp_exc}")
+
             book_ok = False
             for attempt in range(1, 4):
                 try:
@@ -285,6 +322,7 @@ def run_batch_worker(
                         book_id=bid,
                         concurrency=concurrency,
                         force=False,
+                        on_part_checkpoint=_part_checkpoint_cb if checkpoint_parts > 0 else None,
                     )
                     log_msg(
                         f"[BOOK DONE] '{btitle}' ({bid}) | Tổng phần: {res['total_parts']} | "
@@ -396,15 +434,19 @@ def run_batch_worker(
 def main() -> int:
     parser = argparse.ArgumentParser(description="Worker chạy nền hoàn tất Sách Nói Karaoke Sync 2 giọng cho toàn bộ kho sách")
     parser.add_argument("--max-books", type=int, default=None, help="Giới hạn số sách xử lý trong phiên này")
-    parser.add_argument("--concurrency", type=int, default=4, help="Số luồng tổng hợp đoạn mỗi phần (mặc định: 4)")
+    parser.add_argument("--concurrency", type=int, default=3, help="Số luồng tổng hợp đoạn mỗi phần (mặc định: 3)")
     parser.add_argument("--deploy-every", type=int, default=1, help="Đẩy GitHub Pages sau mỗi N cuốn hoàn thành (mặc định: 1)")
     parser.add_argument("--no-deploy", action="store_true", help="Chỉ cập nhật cục bộ, không tự động git push")
+    parser.add_argument("--priority-books", nargs="*", default=None, help="Danh sách book_id hoặc slug ưu tiên chạy trước tiên")
+    parser.add_argument("--checkpoint-parts", type=int, default=12, help="Đồng bộ Web & GitHub định kỳ sau mỗi N phần với sách dài (0 = tắt)")
     args = parser.parse_args()
     return run_batch_worker(
         max_books=args.max_books,
         concurrency=args.concurrency,
         deploy_every=args.deploy_every,
         no_deploy=args.no_deploy,
+        priority_books=args.priority_books,
+        checkpoint_parts=args.checkpoint_parts,
     )
 
 

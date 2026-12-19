@@ -1220,6 +1220,7 @@ def process_book_studio(
     voice_filter: Optional[List[str]] = None,
     concurrency: int = 3,
     force: bool = False,
+    on_part_checkpoint: Optional[Any] = None,
 ) -> Dict[str, Any]:
     """
     Xử lý tạo Sách Nói Karaoke Sync đầy đủ 2 giọng (`hoai_my` & `nam_minh`) cho 1 cuốn sách,
@@ -1367,6 +1368,11 @@ def process_book_studio(
 
         asyncio.run(_run_part_voices())
         synthesized_count += len(pending_voices)
+        if on_part_checkpoint is not None:
+            try:
+                on_part_checkpoint(p_pos, len(prepared_parts), synthesized_count)
+            except Exception as cb_exc:
+                print(f"[WARN] Checkpoint callback lỗi (không ảnh hưởng âm thanh): {cb_exc}", flush=True)
 
     _write_sync_part_files(real_bid, sync_doc)
     _update_library_book_entry(real_bid, sync_doc, studio_cfg.get("default_voice_id", "hoai_my"))
